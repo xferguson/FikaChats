@@ -1,0 +1,15 @@
+{
+  "id": "cappuccino",
+  "lemma": "cappuccino",
+  "gender": "common",
+  "forms": {
+    "indefSg": "cappuccino",
+    "defSg": "cappuccinon",
+    "indefPl": "cappuccinos",
+    "defPl": "cappuccinosen"
+  },
+  "glossEn": "cappuccino",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "notes": "Loanword: gender and plural need SAOL confirmation."
+}

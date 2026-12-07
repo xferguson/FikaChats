@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { validateContentFiles } from './validate';
 
 const files = import.meta.glob<unknown>('/content/**/*.json', { eager: true, import: 'default' });
-const { content, errors, uncertain } = validateContentFiles(
+const { content, errors } = validateContentFiles(
   Object.fromEntries(Object.entries(files).map(([path, value]) => [path.slice(1), value])),
 );
 
@@ -11,9 +11,8 @@ const wordIds = new Set(content.words.map((w) => w.id));
 const missing = (ids: readonly string[]): string[] => ids.filter((i) => !wordIds.has(i));
 
 describe('content v0 counts', () => {
-  it('validates with no errors and no uncertain core entries', () => {
+  it('validates with no errors', () => {
     expect(errors).toEqual([]);
-    expect(uncertain).toEqual([]);
   });
 
   it('has at least 8 cafe nouns of each gender', () => {

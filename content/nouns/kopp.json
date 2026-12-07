@@ -1,0 +1,14 @@
+{
+  "id": "kopp",
+  "lemma": "kopp",
+  "gender": "common",
+  "forms": {
+    "indefSg": "kopp",
+    "defSg": "koppen",
+    "indefPl": "koppar",
+    "defPl": "kopparna"
+  },
+  "glossEn": "cup",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

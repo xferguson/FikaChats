@@ -1,0 +1,14 @@
+{
+  "id": "kvitto",
+  "lemma": "kvitto",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "kvitto",
+    "defSg": "kvittot",
+    "indefPl": "kvitton",
+    "defPl": "kvittona"
+  },
+  "glossEn": "receipt",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

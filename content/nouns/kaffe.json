@@ -1,0 +1,16 @@
+{
+  "id": "kaffe",
+  "lemma": "kaffe",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "kaffe",
+    "defSg": "kaffet",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "coffee",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "servingGender": "common",
+  "notes": "Lexically ett-ord (kaffet), but a serving is ordered as \"en kaffe\" (like \"en kopp kaffe\"). Needs SAOL confirmation of gender and serving usage before use."
+}

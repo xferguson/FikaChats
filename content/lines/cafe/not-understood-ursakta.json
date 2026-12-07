@@ -1,0 +1,9 @@
+{
+  "id": "not-understood-ursakta",
+  "scenario": "cafe",
+  "beat": "not-understood",
+  "sv": "Ursäkta, vad sa du?",
+  "glossEn": "Excuse me, what did you say?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

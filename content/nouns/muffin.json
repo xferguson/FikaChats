@@ -1,0 +1,15 @@
+{
+  "id": "muffin",
+  "lemma": "muffin",
+  "gender": "common",
+  "forms": {
+    "indefSg": "muffin",
+    "defSg": "muffinen",
+    "indefPl": "muffinar",
+    "defPl": "muffinarna"
+  },
+  "glossEn": "muffin",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "notes": "Loanword: plural (muffinar vs muffins) needs SAOL confirmation."
+}

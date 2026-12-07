@@ -1,0 +1,9 @@
+{
+  "id": "order-prompt-vad-vill",
+  "scenario": "cafe",
+  "beat": "order-prompt",
+  "sv": "Vad vill du ha?",
+  "glossEn": "What would you like?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

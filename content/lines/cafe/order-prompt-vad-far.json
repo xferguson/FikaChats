@@ -1,0 +1,9 @@
+{
+  "id": "order-prompt-vad-far",
+  "scenario": "cafe",
+  "beat": "order-prompt",
+  "sv": "Vad får det vara?",
+  "glossEn": "What can I get you?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

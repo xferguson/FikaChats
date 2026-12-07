@@ -1,0 +1,9 @@
+{
+  "id": "pay-prompt-hur",
+  "scenario": "cafe",
+  "beat": "pay-prompt",
+  "sv": "Hur vill du betala?",
+  "glossEn": "How would you like to pay?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

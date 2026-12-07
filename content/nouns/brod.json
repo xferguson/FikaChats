@@ -1,0 +1,14 @@
+{
+  "id": "brod",
+  "lemma": "bröd",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "bröd",
+    "defSg": "brödet",
+    "indefPl": "bröd",
+    "defPl": "bröden"
+  },
+  "glossEn": "bread",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

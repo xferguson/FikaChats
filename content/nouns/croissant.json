@@ -1,0 +1,15 @@
+{
+  "id": "croissant",
+  "lemma": "croissant",
+  "gender": "common",
+  "forms": {
+    "indefSg": "croissant",
+    "defSg": "croissanten",
+    "indefPl": "croissanter",
+    "defPl": "croissanterna"
+  },
+  "glossEn": "croissant",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "notes": "Loanword: plural form needs SAOL confirmation."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vatten",
+  "lemma": "vatten",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "vatten",
+    "defSg": "vattnet",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "water",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

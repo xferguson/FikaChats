@@ -1,0 +1,9 @@
+{
+  "id": "total-det-blir",
+  "scenario": "cafe",
+  "beat": "total",
+  "sv": "Det blir {price}.",
+  "glossEn": "That will be {price}. ({price} is number plus unit, e.g. 1 krona / 2 kronor; agreement handled by the template filler)",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

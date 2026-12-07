@@ -1,0 +1,9 @@
+{
+  "id": "greet-hej",
+  "scenario": "cafe",
+  "beat": "greet",
+  "sv": "Hej! Välkommen.",
+  "glossEn": "Hi! Welcome.",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

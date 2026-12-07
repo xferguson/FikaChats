@@ -1,0 +1,15 @@
+{
+  "id": "latte",
+  "lemma": "latte",
+  "gender": "common",
+  "forms": {
+    "indefSg": "latte",
+    "defSg": "latten",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "latte",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "notes": "Loanword: definite form, plural and gender need SAOL confirmation."
+}
