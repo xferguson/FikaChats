@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction C “Playful” · Results</title>
+    <style>
+      :root { --sky: #e9f1ff; --ink: #1d1b3a; --coral: #ff6b5b; --mint: #3cc7a0; --sun: #ffd23f; --lilac: #b9a7ff; --white: #fff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #cfdcf5; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--sky); padding: 18px 14px 20px; }
+      .card { background: var(--white); border: 3px solid var(--ink); border-radius: 20px; padding: 14px 16px; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 16px; }
+      .hero { background: var(--sun); text-align: center; padding: 22px 16px; position: relative; overflow: hidden; }
+      .hero h1 { margin: 0; font-size: 32px; font-weight: 900; }
+      .hero p { margin: 4px 0 0; font-weight: 700; }
+      .confetti { position: absolute; inset: 0; pointer-events: none; }
+      .stars { display: flex; justify-content: center; gap: 8px; margin: 12px 0 6px; }
+      .stars svg { width: 56px; height: 56px; }
+      .stars svg:nth-child(2) { transform: translateY(-8px) scale(1.1); }
+      h2 { margin: 0 0 10px; font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      h2 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 14px; }
+      .done { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+      .done .badge { background: var(--mint); border: 3px solid var(--ink); border-radius: 14px; padding: 6px 10px; font-size: 20px; }
+      .done small { display: block; color: #6a6790; font-weight: 600; }
+      .chips { display: flex; flex-direction: column; gap: 8px; }
+      .err { display: flex; align-items: center; gap: 10px; background: var(--sky); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 10px; }
+      .err .type { background: var(--coral); color: var(--white); border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border: 2px solid var(--ink); }
+      .err .type.plural { background: var(--lilac); color: var(--ink); }
+      .err .type.verb { background: var(--sun); color: var(--ink); }
+      .err b { font-size: 17px; }
+      .seed { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+      .seed code { font-family: ui-monospace, Menlo, monospace; background: var(--ink); color: var(--sun); padding: 6px 10px; border-radius: 10px; font-size: 15px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+      .actions button { min-height: 56px; border: 3px solid var(--ink); border-radius: 18px; font: inherit; font-size: 16px; font-weight: 900; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); }
+      .primary { background: var(--coral); color: var(--white) !important; }
+      .secondary { background: var(--white); }
+      .model { background: var(--sky); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; font-weight: 700; }
+      .model small { display: block; color: #6a6790; font-weight: 600; font-size: 12px; }
+      .locked { background: repeating-linear-gradient(45deg, #fff, #fff 10px, #f3f0ff 10px, #f3f0ff 20px); display: flex; align-items: center; gap: 12px; font-weight: 700; }
+      .locked .lock { font-size: 30px; }
+      .state { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6a6790; margin: 0 4px 6px; }
+      .note { text-align: center; font-size: 11px; color: #6a6790; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" stroke="#1d1b3a" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+      </defs>
+    </svg>
+    <div class="phone">
+      <section class="card hero">
+        <svg class="confetti" viewBox="0 0 400 200" aria-hidden="true">
+          <rect x="30" y="20" width="10" height="16" fill="#ff6b5b" transform="rotate(20 35 28)" />
+          <rect x="350" y="30" width="10" height="16" fill="#3cc7a0" transform="rotate(-25 355 38)" />
+          <circle cx="70" cy="160" r="6" fill="#b9a7ff" /><circle cx="330" cy="150" r="6" fill="#ff6b5b" />
+          <rect x="300" y="90" width="8" height="14" fill="#b9a7ff" transform="rotate(40 304 97)" />
+        </svg>
+        <h1 lang="sv">Snyggt!</h1>
+        <p>You finished the round</p>
+        <div class="stars" role="img" aria-label="2 of 3 stars">
+          <svg fill="#ff6b5b"><use href="#star" /></svg>
+          <svg fill="#ff6b5b"><use href="#star" /></svg>
+          <svg fill="#ffffff"><use href="#star" /></svg>
+        </div>
+        <p style="font-size: 13px">3 slips — one fewer star. Nail it for ★★★!</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">1</span> Did it work?</h2>
+        <div class="done">
+          <span class="badge" aria-hidden="true">✓</span>
+          <span>Mission done!<small>2 hot drinks + 2 sweet things · 136 of 150 kr</small></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">2</span> Was it right?</h2>
+        <div class="chips">
+          <div class="err"><span class="type">gender</span><b lang="sv">bulle</b></div>
+          <div class="err"><span class="type plural">plural</span><b lang="sv">kardemummabulle</b></div>
+          <div class="err"><span class="type verb">verb form</span><b lang="sv">vilja</b></div>
+        </div>
+      </section>
+
+      <section class="card seed"><span>Seed</span><code>4F2A-91C7</code></section>
+
+      <div class="actions">
+        <button class="secondary">↻ Same again</button>
+        <button class="primary">New round →</button>
+      </div>
+
+      <p class="state">Model answers · unlocked</p>
+      <section class="card">
+        <h2><span class="n">3</span> Say it like a local</h2>
+        <div class="model" lang="sv">Hej! Två bryggkaffe och två kanelbullar, tack.<small lang="en">Ordering</small></div>
+        <div class="model" lang="sv">Ja, det går bra.<small lang="en">Accepting the substitute</small></div>
+        <div class="model" lang="sv">Jag betalar med kort.<small lang="en">Paying</small></div>
+      </section>
+
+      <p class="state">Model answers · locked</p>
+      <section class="card locked">
+        <span class="lock" aria-hidden="true">🔒</span>
+        <span>Finish the round to unlock “Say it like a local”. Just for fun — not graded.</span>
+      </section>
+      <div class="note">Mockup · Direction C “Playful” · results screen</div>
+    </div>
+  </body>
+</html>

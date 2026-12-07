@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction B “Minimal” · App icon concept</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dfe2e6; font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; color: #1c2430; }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: #fff; padding: 24px 16px; }
+      h1 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 4px; }
+      p { margin: 0 0 16px; color: #6b7480; font-size: 14px; line-height: 1.4; }
+      h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7480; margin: 24px 0 10px; font-weight: 600; }
+      figure { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+      figcaption { font-size: 12px; color: #6b7480; }
+      .row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+      .ios { border-radius: 22.5%; }
+      .big { width: 100%; max-width: 398px; height: auto; border: 1px solid #e3e5e8; }
+      .circle { clip-path: circle(50%); }
+      .squircle { clip-path: inset(0 round 32%); }
+      .teardrop { clip-path: inset(0 round 50% 50% 12% 50%); }
+      .safe { position: relative; display: inline-block; line-height: 0; }
+      .safe::after { content: ""; position: absolute; inset: 10%; border: 2px dashed #f2c230; border-radius: 50%; }
+      .home { background: linear-gradient(160deg, #c9d6e3, #8aa2b8); border-radius: 18px; padding: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; justify-items: center; }
+      .home div { width: 56px; height: 56px; border-radius: 14px; background: rgba(255, 255, 255, 0.45); }
+      .home figcaption { color: #1c2430; font-size: 11px; }
+      .home svg { border-radius: 14px; }
+      .dark { background: #11161d; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon" viewBox="0 0 512 512">
+          <rect width="512" height="512" fill="#1f5fa8" />
+          <path d="M136 168 h240 a32 32 0 0 1 32 32 v104 a32 32 0 0 1 -32 32 h-120 l-64 52 v-52 h-56 a32 32 0 0 1 -32 -32 v-104 a32 32 0 0 1 32 -32 z" fill="#fff" />
+          <rect x="164" y="226" width="140" height="18" rx="9" fill="#f2c230" />
+          <rect x="164" y="262" width="92" height="18" rx="9" fill="#1f5fa8" opacity=".35" />
+          <path d="M330 128 c-12 -16 12 -24 0 -42 M362 128 c-12 -16 12 -24 0 -42" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="phone">
+      <h1>Icon · “Minimal”</h1>
+      <p>A plain speech bubble in Swedish blue, one yellow line of text, and a wisp of coffee steam. Flag colours, no detail that breaks down at small sizes.</p>
+
+      <h2>Sizes (actual pixels)</h2>
+      <div class="row">
+        <figure><svg class="ios" width="180" height="180"><use href="#icon" /></svg><figcaption>180 · apple-touch-icon</figcaption></figure>
+        <figure><svg width="192" height="192"><use href="#icon" /></svg><figcaption>192 · manifest</figcaption></figure>
+      </div>
+
+      <h2>512 (shown scaled to fit)</h2>
+      <figure style="display: block"><svg class="big" viewBox="0 0 512 512"><use href="#icon" /></svg><figcaption>512 · manifest / splash</figcaption></figure>
+
+      <h2>Maskable (full bleed, safe zone dashed)</h2>
+      <div class="row">
+        <figure><span class="safe"><svg width="120" height="120"><use href="#icon" /></svg></span><figcaption>Full bleed</figcaption></figure>
+        <figure><svg class="circle" width="120" height="120"><use href="#icon" /></svg><figcaption>Circle</figcaption></figure>
+        <figure><svg class="squircle" width="120" height="120"><use href="#icon" /></svg><figcaption>Squircle</figcaption></figure>
+        <figure><svg class="teardrop" width="120" height="120"><use href="#icon" /></svg><figcaption>Teardrop</figcaption></figure>
+      </div>
+
+      <h2>On a home screen</h2>
+      <div class="home">
+        <div></div>
+        <figure><svg width="56" height="56"><use href="#icon" /></svg><figcaption>FikaChats</figcaption></figure>
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <p style="margin-top: 16px; font-size: 11px; text-align: center">Mockup · Direction B “Minimal” · icon concept</p>
+    </div>
+  </body>
+</html>

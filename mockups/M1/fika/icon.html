@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction A “Fika” · App icon concept</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #e9dcc8; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #3b2416; }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: #fbf3e6; padding: 20px 16px; }
+      h1 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 4px; color: #7a4a2a; }
+      p { margin: 0 0 16px; color: #8a6a50; font-size: 14px; line-height: 1.4; }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #a08670; margin: 22px 0 8px; }
+      figure { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+      figcaption { font-size: 12px; color: #8a6a50; }
+      .row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+      .ios { border-radius: 22.5%; overflow: hidden; box-shadow: 0 4px 12px rgba(59, 36, 22, 0.25); }
+      .big { width: 100%; max-width: 398px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(59, 36, 22, 0.2); }
+      .mask { position: relative; width: 120px; height: 120px; }
+      .mask svg { width: 120px; height: 120px; }
+      .circle { clip-path: circle(50%); }
+      .squircle { clip-path: inset(0 round 32%); }
+      .teardrop { clip-path: inset(0 round 50% 50% 12% 50%); }
+      .safe { position: relative; display: inline-block; }
+      .safe::after {
+        content: "";
+        position: absolute;
+        inset: 10%;
+        border: 2px dashed #fff;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .home { background: linear-gradient(160deg, #6d8a9e, #2f4858); border-radius: 18px; padding: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; justify-items: center; }
+      .home div { width: 56px; height: 56px; border-radius: 14px; background: rgba(255, 255, 255, 0.25); }
+      .home figure figcaption { color: #fff; font-size: 11px; }
+      .home svg { border-radius: 14px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon" viewBox="0 0 512 512">
+          <rect width="512" height="512" fill="#7a4a2a" />
+          <circle cx="256" cy="276" r="150" fill="#c98a4b" />
+          <circle cx="256" cy="276" r="150" fill="none" stroke="#a86a34" stroke-width="10" />
+          <path
+            d="M256 276 a13 13 0 0 1 26 0 a26 26 0 0 1 -52 0 a39 39 0 0 1 78 0 a52 52 0 0 1 -104 0 a65 65 0 0 1 130 0 a78 78 0 0 1 -156 0 a91 91 0 0 1 182 0 a104 104 0 0 1 -208 0 a117 117 0 0 1 234 0"
+            fill="none"
+            stroke="#6b3c1f"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <g fill="#fffaf2">
+            <circle cx="210" cy="190" r="6" /><circle cx="300" cy="200" r="6" /><circle cx="330" cy="290" r="6" />
+            <circle cx="190" cy="320" r="6" /><circle cx="260" cy="360" r="6" /><circle cx="240" cy="230" r="5" />
+          </g>
+          <path d="M300 110 h76 a24 24 0 0 1 24 24 v32 a24 24 0 0 1 -24 24 h-40 l-24 22 v-22 h-12 a24 24 0 0 1 -24 -24 v-32 a24 24 0 0 1 24 -24 z" fill="#b23a48" stroke="#7a4a2a" stroke-width="10" stroke-linejoin="round" />
+          <circle cx="310" cy="150" r="8" fill="#fffaf2" /><circle cx="338" cy="150" r="8" fill="#fffaf2" /><circle cx="366" cy="150" r="8" fill="#fffaf2" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="phone">
+      <h1>Icon · “Fika”</h1>
+      <p>A cinnamon bun seen from above (pearl sugar included) with a lingonberry speech bubble. Warm, food-first, reads as “café + chat”.</p>
+
+      <h2>Sizes (actual pixels)</h2>
+      <div class="row">
+        <figure><svg class="ios" width="180" height="180"><use href="#icon" /></svg><figcaption>180 · apple-touch-icon</figcaption></figure>
+        <figure><svg width="192" height="192"><use href="#icon" /></svg><figcaption>192 · manifest</figcaption></figure>
+      </div>
+
+      <h2>512 (shown scaled to fit)</h2>
+      <figure style="display: block"><svg class="big" viewBox="0 0 512 512"><use href="#icon" /></svg><figcaption>512 · manifest / splash</figcaption></figure>
+
+      <h2>Maskable (full bleed, safe zone dashed)</h2>
+      <div class="row">
+        <figure><span class="safe"><svg width="120" height="120"><use href="#icon" /></svg></span><figcaption>Full bleed</figcaption></figure>
+        <figure><svg class="circle" width="120" height="120"><use href="#icon" /></svg><figcaption>Circle</figcaption></figure>
+        <figure><svg class="squircle" width="120" height="120"><use href="#icon" /></svg><figcaption>Squircle</figcaption></figure>
+        <figure><svg class="teardrop" width="120" height="120"><use href="#icon" /></svg><figcaption>Teardrop</figcaption></figure>
+      </div>
+
+      <h2>On a home screen</h2>
+      <div class="home">
+        <div></div><div></div>
+        <figure><svg width="56" height="56"><use href="#icon" /></svg><figcaption>FikaChats</figcaption></figure>
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <p style="margin-top: 16px; font-size: 11px; text-align: center">Mockup · Direction A “Fika” · icon concept</p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction A “Fika” · Home / scenario picker</title>
+    <style>
+      :root {
+        --cream: #fbf3e6;
+        --paper: #fffaf2;
+        --bun: #c98a4b;
+        --cinnamon: #7a4a2a;
+        --espresso: #3b2416;
+        --lingon: #b23a48;
+        --sage: #6f8f6a;
+        --line: #ead9c2;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #e9dcc8; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--espresso); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--cream); padding: 0 0 20px; }
+      header { padding: 26px 20px 8px; display: flex; justify-content: space-between; align-items: flex-start; }
+      header h1 { font-family: Georgia, serif; font-size: 30px; margin: 0; color: var(--cinnamon); }
+      header p { margin: 4px 0 0; color: #8a6a50; }
+      header button { min-width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 22px; color: var(--cinnamon); }
+      h2 { font-family: Georgia, serif; font-size: 16px; margin: 18px 20px 8px; color: #8a6a50; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; }
+      .feature {
+        margin: 0 16px;
+        background: var(--cinnamon);
+        color: var(--paper);
+        border-radius: 22px;
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature .swirl { position: absolute; right: -24px; top: -24px; width: 140px; height: 140px; opacity: 0.25; }
+      .feature h3 { font-family: Georgia, serif; font-size: 24px; margin: 0; }
+      .feature p { margin: 4px 0 14px; opacity: 0.85; }
+      .mastery { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+      .bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 250, 242, 0.2); overflow: hidden; }
+      .bar span { display: block; height: 100%; width: 62%; background: #f4c46a; }
+      .stars { color: #f4c46a; letter-spacing: 2px; }
+      .stars .off { color: rgba(255, 250, 242, 0.3); }
+      .feature button {
+        margin-top: 16px;
+        width: 100%;
+        min-height: 52px;
+        border-radius: 26px;
+        border: 0;
+        background: var(--lingon);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 16px; }
+      .soon {
+        background: var(--paper);
+        border: 1px dashed var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        min-height: 110px;
+        color: #a08670;
+      }
+      .soon .ico { font-size: 26px; filter: grayscale(0.6); opacity: 0.7; }
+      .soon b { display: block; color: #8a6a50; margin-top: 6px; }
+      .soon small { font-size: 12px; }
+      .soon .pill { display: inline-block; margin-top: 6px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--cream); }
+      .note { text-align: center; font-size: 11px; color: #8a7360; padding: 16px 10px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <header>
+        <div>
+          <h1>FikaChats</h1>
+          <p lang="sv">Dags för fika?</p>
+        </div>
+        <button aria-label="Settings">⚙</button>
+      </header>
+
+      <h2>Scenarios</h2>
+      <article class="feature">
+        <svg class="swirl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 50 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0 a20 20 0 0 1 40 0 a24 24 0 0 1 -48 0 a28 28 0 0 1 56 0" fill="none" stroke="#fffaf2" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <h3 lang="sv">På kaféet</h3>
+        <p>Order at a café · 7 rounds played</p>
+        <div class="mastery">
+          <span class="stars" aria-label="Best: 2 of 3 stars">★★<span class="off">★</span></span>
+          <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Mastery"><span></span></div>
+          <span>62%</span>
+        </div>
+        <button>Start a round</button>
+      </article>
+
+      <h2>Coming soon</h2>
+      <div class="grid">
+        <div class="soon"><span class="ico">🖼</span><b lang="sv">Beskriva en bild</b><small>Describe a picture</small><br /><span class="pill">Soon</span></div>
+        <div class="soon"><span class="ico">🗺</span><b lang="sv">Hitta vägen</b><small>Give directions</small><br /><span class="pill">Soon</span></div>
+        <div class="soon"><span class="ico">📅</span><b lang="sv">Boka en tid</b><small>Book an appointment</small><br /><span class="pill">Soon</span></div>
+        <div class="soon"><span class="ico">💬</span><b lang="sv">Småprat</b><small>Small talk</small><br /><span class="pill">Soon</span></div>
+      </div>
+      <div class="note">Mockup · Direction A “Fika” · home / scenario picker</div>
+    </div>
+  </body>
+</html>

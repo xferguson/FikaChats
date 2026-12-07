@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction B “Minimal” · Chat round</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --soft: #f4f5f3;
+        --ink: #1c2430;
+        --mute: #6b7480;
+        --line: #e3e5e8;
+        --blue: #1f5fa8;
+        --yellow: #f2c230;
+        --red: #c8413b;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dfe2e6; font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+      header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 8px 8px; border-bottom: 1px solid var(--line); }
+      header button { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 20px; color: var(--ink); }
+      header h1 { margin: 0; text-align: center; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+      header h1 small { display: block; font-weight: 400; color: var(--mute); font-size: 12px; }
+      .brief { display: flex; gap: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.4; border-bottom: 1px solid var(--line); }
+      .brief .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-top: 6px; flex: none; }
+      .brief .meter { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; color: var(--mute); font-size: 12px; white-space: nowrap; }
+      .brief .meter b { display: block; color: var(--ink); font-size: 18px; font-weight: 600; }
+      .menu { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+      .chip { flex: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+      .chip span { color: var(--mute); font-variant-numeric: tabular-nums; font-size: 12px; }
+      .chip.out { color: #a8aeb5; border-style: dashed; }
+      .chip.out span::after { content: " · slut"; }
+      .chat { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+      .msg { max-width: 82%; font-size: 16px; line-height: 1.4; }
+      .barista { align-self: flex-start; }
+      .barista .who { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+      .barista button { all: unset; display: block; cursor: pointer; padding: 10px 14px; background: var(--soft); border-radius: 4px 16px 16px 16px; }
+      .barista button:focus-visible { outline: 2px solid var(--blue); }
+      .gloss { display: block; margin-top: 6px; font-size: 13px; color: var(--mute); }
+      .me { align-self: flex-end; background: var(--blue); color: #fff; padding: 10px 14px; border-radius: 16px 4px 16px 16px; }
+      .composer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 12px 14px; }
+      .keys { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+      .keys button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; font-size: 17px; color: var(--ink); }
+      .keys .flag { margin-left: auto; font-size: 13px; padding: 0 12px; color: var(--mute); }
+      .input { display: flex; align-items: center; border: 1px solid var(--ink); border-radius: 12px; padding-left: 14px; }
+      .input input { flex: 1; border: 0; outline: 0; font-size: 16px; min-height: 48px; background: transparent; color: var(--ink); }
+      .input button { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--blue); font-weight: 600; font-size: 15px; padding: 0 14px; }
+      .note { text-align: center; font-size: 11px; color: var(--mute); padding: 10px; background: #dfe2e6; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <header>
+        <button aria-label="Back">←</button>
+        <h1 lang="sv">Café Kanel<small lang="en">Order at a café</small></h1>
+        <button aria-label="Round info">ⓘ</button>
+      </header>
+
+      <div class="brief">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Order a hot drink and something sweet for you and a friend.</span>
+        <span class="meter">Budget<b>150 kr</b></span>
+      </div>
+
+      <nav class="menu" aria-label="Menu" lang="sv">
+        <div class="chip">Bryggkaffe<span>30 kr</span></div>
+        <div class="chip">Cappuccino<span>42 kr</span></div>
+        <div class="chip out">Kanelbulle<span>35 kr</span></div>
+        <div class="chip">Kardemummabulle<span>38 kr</span></div>
+      </nav>
+
+      <main class="chat" aria-live="polite">
+        <div class="msg barista">
+          <div class="who">Barista · tap for English</div>
+          <button lang="sv">Hej! Vad får det lov att vara?</button>
+        </div>
+        <div class="msg me" lang="sv">Hej! Två kaffe och två kanelbullar, tack.</div>
+        <div class="msg barista">
+          <button lang="sv" aria-expanded="true">
+            Tyvärr är kanelbullarna slut. Vill ni ha kardemummabullar i stället?
+            <span class="gloss" lang="en">Sorry, we’re out of cinnamon buns. Would you like cardamom buns instead?</span>
+          </button>
+        </div>
+        <div class="msg me" lang="sv">Ja, gärna!</div>
+        <div class="msg barista">
+          <button lang="sv">Det blir 136 kronor. Kort eller kontant?</button>
+        </div>
+      </main>
+
+      <div class="composer">
+        <div class="keys" lang="sv">
+          <button>å</button><button>ä</button><button>ö</button>
+          <button class="flag" title="Flag: my last line was correct">Det var rätt!</button>
+        </div>
+        <div class="input">
+          <label for="msg" hidden>Your reply</label>
+          <input id="msg" lang="sv" placeholder="Skriv på svenska…" value="Kort, tack." />
+          <button>Skicka</button>
+        </div>
+      </div>
+      <div class="note">Mockup · Direction B “Minimal” · chat round in progress</div>
+    </div>
+  </body>
+</html>

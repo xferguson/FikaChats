@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction D “Warmer B” · Chat round</title>
+    <style>
+      :root {
+        --bg: #fbfaf6;
+        --card: #ffffff;
+        --ink: #1c2a3d;
+        --mute: #63707f;
+        --line: #e4e7ea;
+        --blue: #1f5fa8;
+        --blue-deep: #184d8a;
+        --blue-tint: #e8f0f9;
+        --yellow: #f2c230;
+        --yellow-tint: #fdf4d4;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dde3ea; font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+      header { background: var(--blue); color: #fff; padding: 8px 8px 14px; border-radius: 0 0 22px 22px; }
+      .bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+      .bar button { min-width: 44px; min-height: 44px; border: 0; background: none; color: #fff; font-size: 20px; }
+      .bar h1 { margin: 0; text-align: center; font-size: 17px; font-weight: 600; }
+      .bar h1 small { display: block; font-weight: 400; font-size: 12px; opacity: 0.8; }
+      .brief { margin: 8px 8px 0; background: var(--yellow-tint); color: var(--ink); border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 1.4; }
+      .brief .coin { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 13px; line-height: 1.05; }
+      .brief .coin small { display: block; font-weight: 500; font-size: 10px; }
+      .menu { margin: 14px 14px 0; background: var(--card); border-radius: 16px; padding: 4px 14px; box-shadow: 0 1px 3px rgba(28, 42, 61, 0.08); }
+      .menu h2 { margin: 8px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); }
+      .menu ul { list-style: none; margin: 0; padding: 0; }
+      .menu li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      .menu li:first-child { border-top: 0; }
+      .menu li span:last-child { font-variant-numeric: tabular-nums; color: var(--mute); }
+      .menu li.out span:first-child { color: #a3adb8; text-decoration: line-through; }
+      .menu li.out span:last-child::before { content: "slut · "; color: var(--blue); font-weight: 600; text-decoration: none; }
+      .chat { flex: 1; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+      .row { display: flex; gap: 8px; align-items: flex-end; max-width: 86%; }
+      .avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-tint); display: grid; place-items: center; }
+      .barista button { all: unset; cursor: pointer; display: block; background: var(--card); padding: 10px 14px; border-radius: 18px 18px 18px 6px; font-size: 16px; line-height: 1.4; box-shadow: 0 1px 3px rgba(28, 42, 61, 0.1); }
+      .barista button:focus-visible { outline: 2px solid var(--blue); }
+      .gloss { display: block; margin-top: 8px; padding: 6px 10px; border-left: 3px solid var(--yellow); background: var(--yellow-tint); border-radius: 0 8px 8px 0; font-size: 13px; color: #4a5562; }
+      .hint { font-size: 11px; color: var(--mute); margin: -6px 0 0 42px; }
+      .me { align-self: flex-end; max-width: 80%; background: var(--blue); color: #fff; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 16px; line-height: 1.4; }
+      .composer { position: sticky; bottom: 0; background: var(--card); padding: 8px 12px 14px; border-radius: 22px 22px 0 0; box-shadow: 0 -2px 10px rgba(28, 42, 61, 0.08); }
+      .keys { display: flex; gap: 6px; margin-bottom: 8px; }
+      .keys button { min-width: 44px; min-height: 44px; border: 0; background: var(--blue-tint); color: var(--blue-deep); border-radius: 12px; font-size: 18px; font-weight: 600; }
+      .keys .flag { margin-left: auto; font-size: 13px; padding: 0 12px; background: var(--yellow-tint); color: var(--ink); font-weight: 500; }
+      .input { display: flex; gap: 8px; }
+      .input input { flex: 1; min-height: 48px; border: 1.5px solid var(--line); border-radius: 24px; padding: 0 16px; font-size: 16px; background: var(--bg); color: var(--ink); }
+      .input input:focus { outline: 2px solid var(--blue); }
+      .input button { min-width: 48px; min-height: 48px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 18px; font-weight: 700; }
+      .note { text-align: center; font-size: 11px; color: var(--mute); padding: 10px; background: #dde3ea; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="cup" viewBox="0 0 40 40">
+          <path d="M9 15 h18 v8 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8 z" fill="#1f5fa8" />
+          <path d="M27 17 h2 a4 4 0 0 1 0 8 h-2" fill="none" stroke="#1f5fa8" stroke-width="2.5" />
+          <circle cx="15" cy="21" r="1.4" fill="#fff" /><circle cx="21" cy="21" r="1.4" fill="#fff" />
+          <path d="M15 25 q3 2.5 6 0" fill="none" stroke="#f2c230" stroke-width="1.6" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="phone">
+      <header>
+        <div class="bar">
+          <button aria-label="Back">←</button>
+          <h1 lang="sv">Café Kanel<small lang="en">Round 3 · Order at a café</small></h1>
+          <button aria-label="Round info">ⓘ</button>
+        </div>
+        <div class="brief">
+          <span class="coin">150 kr<small>budget</small></span>
+          <span>Order a hot drink and something sweet for you and a friend.</span>
+        </div>
+      </header>
+
+      <section class="menu" aria-label="Menu">
+        <h2 lang="sv">Meny</h2>
+        <ul lang="sv">
+          <li><span>Bryggkaffe</span><span>30 kr</span></li>
+          <li><span>Cappuccino</span><span>42 kr</span></li>
+          <li class="out"><span>Kanelbulle</span><span>35 kr</span></li>
+          <li><span>Kardemummabulle</span><span>38 kr</span></li>
+        </ul>
+      </section>
+
+      <main class="chat" aria-live="polite">
+        <div class="row barista">
+          <span class="avatar" aria-hidden="true"><svg width="30" height="30"><use href="#cup" /></svg></span>
+          <button lang="sv">Hej! Vad får det lov att vara?</button>
+        </div>
+        <p class="hint">Tap a line for English</p>
+        <div class="me" lang="sv">Hej! Två kaffe och två kanelbullar, tack.</div>
+        <div class="row barista">
+          <span class="avatar" aria-hidden="true"><svg width="30" height="30"><use href="#cup" /></svg></span>
+          <button lang="sv" aria-expanded="true">
+            Tyvärr är kanelbullarna slut. Vill ni ha kardemummabullar i stället?
+            <span class="gloss" lang="en">Sorry, we’re out of cinnamon buns. Would you like cardamom buns instead?</span>
+          </button>
+        </div>
+        <div class="me" lang="sv">Ja, gärna!</div>
+        <div class="row barista">
+          <span class="avatar" aria-hidden="true"><svg width="30" height="30"><use href="#cup" /></svg></span>
+          <button lang="sv">Det blir 136 kronor. Kort eller kontant?</button>
+        </div>
+      </main>
+
+      <div class="composer">
+        <div class="keys" lang="sv">
+          <button>å</button><button>ä</button><button>ö</button>
+          <button class="flag" title="Flag: my last line was correct">⚑ Det var rätt!</button>
+        </div>
+        <div class="input">
+          <label for="msg" hidden>Your reply</label>
+          <input id="msg" lang="sv" placeholder="Skriv på svenska…" value="Kort, tack." />
+          <button aria-label="Send">➤</button>
+        </div>
+      </div>
+      <div class="note">Mockup · Direction D “Warmer B” · chat round in progress</div>
+    </div>
+  </body>
+</html>

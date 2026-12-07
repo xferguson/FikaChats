@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction B “Minimal” · Results</title>
+    <style>
+      :root { --bg: #fff; --soft: #f4f5f3; --ink: #1c2430; --mute: #6b7480; --line: #e3e5e8; --blue: #1f5fa8; --yellow: #f2c230; --green: #2e7d5b; --red: #c8413b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dfe2e6; font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--bg); padding: 0 20px 20px; }
+      .top { padding: 36px 0 20px; border-bottom: 1px solid var(--line); }
+      .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
+      h1 { font-size: 34px; letter-spacing: -0.02em; margin: 6px 0 14px; font-weight: 700; }
+      .stars { display: flex; gap: 6px; }
+      .stars i { width: 34px; height: 34px; display: block; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: var(--yellow); }
+      .stars i.off { background: var(--line); }
+      .stars + p { color: var(--mute); font-size: 14px; margin: 8px 0 0; }
+      section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+      h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); margin: 0 0 10px; font-weight: 600; }
+      .outcome { display: flex; justify-content: space-between; align-items: baseline; }
+      .outcome b { font-size: 18px; color: var(--green); }
+      .outcome span { color: var(--mute); font-variant-numeric: tabular-nums; }
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      td { padding: 10px 0; border-top: 1px solid var(--line); }
+      tr:first-child td { border-top: 0; }
+      td.type { color: var(--mute); width: 40%; }
+      td.word { font-weight: 600; }
+      td.word::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin: 0 8px 2px 0; }
+      .seed { display: flex; justify-content: space-between; align-items: center; }
+      .seed code { font-family: ui-monospace, Menlo, monospace; font-size: 16px; letter-spacing: 0.05em; }
+      .seed button { min-height: 44px; border: 0; background: none; color: var(--blue); font-size: 14px; }
+      .actions { display: flex; flex-direction: column; gap: 10px; padding: 18px 0; }
+      .actions button { min-height: 52px; border-radius: 12px; font-size: 16px; font-weight: 600; }
+      .primary { background: var(--ink); color: #fff; border: 0; }
+      .secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--ink); }
+      .model { padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+      .model:first-of-type { border: 0; }
+      .model small { display: block; color: var(--mute); font-size: 12px; }
+      .lockbox { display: flex; justify-content: space-between; align-items: center; background: var(--soft); border-radius: 12px; padding: 14px; color: var(--mute); font-size: 14px; }
+      .lockbox svg { flex: none; }
+      .state { font-size: 10px; color: #a8aeb5; text-transform: uppercase; letter-spacing: 0.1em; }
+      .note { text-align: center; font-size: 11px; color: var(--mute); padding: 16px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="top">
+        <div class="eyebrow" lang="sv">Café Kanel · Klart</div>
+        <h1 lang="sv">Bra jobbat.</h1>
+        <div class="stars" role="img" aria-label="2 of 3 stars"><i></i><i></i><i class="off"></i></div>
+        <p>Completed with 3 errors (2 stars: ≤ 3 errors)</p>
+      </div>
+
+      <section>
+        <h2>Task</h2>
+        <div class="outcome"><b>✓ Done</b><span>136 / 150 kr</span></div>
+        <small style="color: var(--mute)">2 hot drinks, 2 sweet things</small>
+      </section>
+
+      <section>
+        <h2>Grammar · by word and type</h2>
+        <table>
+          <tr><td class="type">Gender</td><td class="word" lang="sv">bulle</td></tr>
+          <tr><td class="type">Plural</td><td class="word" lang="sv">kardemummabulle</td></tr>
+          <tr><td class="type">Verb form</td><td class="word" lang="sv">vilja</td></tr>
+        </table>
+      </section>
+
+      <section class="seed">
+        <div><h2 style="margin: 0 0 4px">Seed</h2><code>4F2A-91C7</code></div>
+        <button>Copy</button>
+      </section>
+
+      <div class="actions">
+        <button class="primary">New round</button>
+        <button class="secondary">Retry same round</button>
+      </div>
+
+      <section>
+        <h2>Natural phrasing <span class="state">· unlocked</span></h2>
+        <div class="model" lang="sv">Hej! Två bryggkaffe och två kanelbullar, tack.<small lang="en">Ordering</small></div>
+        <div class="model" lang="sv">Ja, det går bra.<small lang="en">Accepting the substitute</small></div>
+        <div class="model" lang="sv">Jag betalar med kort.<small lang="en">Paying</small></div>
+      </section>
+
+      <section style="border: 0">
+        <h2>Natural phrasing <span class="state">· locked state</span></h2>
+        <div class="lockbox">
+          <span>Finish the round to see model answers. Not graded.</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#6b7480" stroke-width="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#6b7480" stroke-width="2" /></svg>
+        </div>
+      </section>
+      <div class="note">Mockup · Direction B “Minimal” · results screen</div>
+    </div>
+  </body>
+</html>
