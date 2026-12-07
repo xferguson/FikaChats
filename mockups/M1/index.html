@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · FikaChats visual directions</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #ececec; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #222; }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: #fff; padding: 22px 16px; }
+      h1 { margin: 0 0 6px; font-size: 24px; }
+      .lead { margin: 0 0 18px; color: #555; font-size: 14px; line-height: 1.45; }
+      .dir { border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+      .dir h2 { margin: 0; font-size: 20px; }
+      .dir p { margin: 4px 0 12px; font-size: 14px; line-height: 1.4; }
+      .swatches { display: flex; gap: 6px; margin-bottom: 12px; }
+      .swatches i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.15); }
+      .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .links a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; }
+      .a { background: #fbf3e6; color: #3b2416; }
+      .a h2 { font-family: Georgia, serif; color: #7a4a2a; }
+      .a a { background: #7a4a2a; color: #fffaf2; }
+      .b { background: #fff; border: 1px solid #1c2430; color: #1c2430; }
+      .b a { border: 1px solid #1c2430; color: #1c2430; }
+      .b a:first-child { background: #1f5fa8; color: #fff; border-color: #1f5fa8; }
+      .c { background: #e9f1ff; border: 3px solid #1d1b3a; box-shadow: 4px 4px 0 #1d1b3a; color: #1d1b3a; font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; }
+      .c h2 { font-weight: 900; }
+      .c a { background: #ffd23f; color: #1d1b3a; border: 3px solid #1d1b3a; }
+      .foot { font-size: 12px; color: #777; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <h1>FikaChats · pick a direction</h1>
+      <p class="lead">
+        Three visual directions for M1. Each one shows the same four things: a chat round in progress, the
+        results screen, the home / scenario picker, and an app icon concept. The Swedish lines are the
+        same in all three, so you can compare the look and nothing else.
+      </p>
+
+      <section class="dir a">
+        <h2>A · Fika</h2>
+        <p>Warm café: cream paper, cinnamon brown, lingonberry red, serif headings. Cosy and food-first.</p>
+        <div class="swatches"><i style="background: #fbf3e6"></i><i style="background: #c98a4b"></i><i style="background: #7a4a2a"></i><i style="background: #b23a48"></i><i style="background: #6f8f6a"></i></div>
+        <div class="links">
+          <a href="fika/chat.html">Chat round</a><a href="fika/results.html">Results</a>
+          <a href="fika/home.html">Home</a><a href="fika/icon.html">Icon</a>
+        </div>
+      </section>
+
+      <section class="dir b">
+        <h2>B · Minimal</h2>
+        <p>Clean Scandinavian: white space, hairlines, ink text, Swedish blue and one touch of yellow.</p>
+        <div class="swatches"><i style="background: #fff"></i><i style="background: #f4f5f3"></i><i style="background: #1c2430"></i><i style="background: #1f5fa8"></i><i style="background: #f2c230"></i></div>
+        <div class="links">
+          <a href="minimal/chat.html">Chat round</a><a href="minimal/results.html">Results</a>
+          <a href="minimal/home.html">Home</a><a href="minimal/icon.html">Icon</a>
+        </div>
+      </section>
+
+      <section class="dir c">
+        <h2>C · Playful</h2>
+        <p>Bright and bouncy: thick outlines, sticker shadows, coral, mint and sunshine yellow, a barista character.</p>
+        <div class="swatches"><i style="background: #e9f1ff"></i><i style="background: #ff6b5b"></i><i style="background: #3cc7a0"></i><i style="background: #ffd23f"></i><i style="background: #b9a7ff"></i></div>
+        <div class="links">
+          <a href="playful/chat.html">Chat round</a><a href="playful/results.html">Results</a>
+          <a href="playful/home.html">Home</a><a href="playful/icon.html">Icon</a>
+        </div>
+      </section>
+
+      <p class="foot">
+        Mixing is fine, e.g. “B’s layout with A’s colours” or “C’s icon with B’s screens”. The choice is
+        recorded in <code>mockups/M1/DECISION.md</code>. All the data shown is illustrative: the menu,
+        prices, errors and seed are placeholders, not content.
+      </p>
+    </div>
+  </body>
+</html>

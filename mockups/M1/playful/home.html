@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction C “Playful” · Home / scenario picker</title>
+    <style>
+      :root { --sky: #e9f1ff; --ink: #1d1b3a; --coral: #ff6b5b; --mint: #3cc7a0; --sun: #ffd23f; --lilac: #b9a7ff; --white: #fff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #cfdcf5; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--sky); padding: 18px 14px 20px; }
+      header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+      header h1 { margin: 0; font-size: 26px; font-weight: 900; }
+      header button { margin-left: auto; min-width: 44px; min-height: 44px; border: 3px solid var(--ink); border-radius: 14px; background: var(--white); font-size: 20px; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
+      .greet { font-size: 20px; font-weight: 800; margin: 0 0 14px; }
+      .cafe { background: var(--coral); color: var(--white); border: 3px solid var(--ink); border-radius: 24px; padding: 18px; box-shadow: 5px 5px 0 var(--ink); position: relative; }
+      .cafe .tag { position: absolute; top: -12px; right: 16px; background: var(--sun); color: var(--ink); border: 3px solid var(--ink); border-radius: 10px; padding: 2px 10px; font-weight: 900; font-size: 13px; transform: rotate(4deg); }
+      .cafe h2 { margin: 0; font-size: 28px; font-weight: 900; }
+      .cafe p { margin: 2px 0 12px; font-weight: 700; opacity: 0.95; }
+      .cafe .art { float: right; width: 84px; height: 84px; margin: -4px -4px 0 8px; }
+      .mastery { background: var(--white); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 12px; clear: both; }
+      .mastery .top { display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+      .track { margin-top: 8px; height: 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--sky); overflow: hidden; }
+      .track span { display: block; height: 100%; width: 62%; background: var(--mint); border-right: 3px solid var(--ink); }
+      .cafe button { margin-top: 14px; width: 100%; min-height: 56px; border: 3px solid var(--ink); border-radius: 18px; background: var(--sun); color: var(--ink); font: inherit; font-size: 18px; font-weight: 900; box-shadow: 4px 4px 0 var(--ink); }
+      h3 { font-size: 16px; font-weight: 900; margin: 26px 0 10px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .soon { background: var(--white); border: 3px dashed #8e8bb3; border-radius: 18px; padding: 12px; min-height: 112px; color: #6a6790; font-weight: 700; position: relative; }
+      .soon .e { font-size: 28px; filter: grayscale(1); opacity: 0.6; }
+      .soon b { display: block; color: var(--ink); opacity: 0.6; }
+      .soon small { font-size: 12px; }
+      .soon .lock { position: absolute; top: 8px; right: 10px; font-size: 14px; }
+      .note { text-align: center; font-size: 11px; color: #6a6790; padding-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <header>
+        <svg width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#ffd23f" /><path d="M140 220 h200 v90 a90 90 0 0 1 -90 90 h-20 a90 90 0 0 1 -90 -90 z" fill="#ff6b5b" stroke="#1d1b3a" stroke-width="22" stroke-linejoin="round" /><path d="M340 240 h20 a40 40 0 0 1 0 80 h-24" fill="none" stroke="#1d1b3a" stroke-width="22" /><circle cx="205" cy="290" r="14" fill="#1d1b3a" /><circle cx="275" cy="290" r="14" fill="#1d1b3a" /><path d="M210 335 q30 24 60 0" fill="none" stroke="#1d1b3a" stroke-width="16" stroke-linecap="round" /></svg>
+        <h1>FikaChats</h1>
+        <button aria-label="Settings">⚙</button>
+      </header>
+      <p class="greet"><span lang="sv">Hej hej!</span> Ready to chat?</p>
+
+      <article class="cafe">
+        <span class="tag">Open now</span>
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#ffd23f" stroke="#1d1b3a" stroke-width="4" />
+          <path d="M50 50 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0 a15 15 0 0 1 30 0 a18 18 0 0 1 -36 0 a21 21 0 0 1 42 0 a24 24 0 0 1 -48 0 a27 27 0 0 1 54 0" fill="none" stroke="#1d1b3a" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <h2 lang="sv">På kaféet</h2>
+        <p>Order at a café · 7 rounds</p>
+        <div class="mastery">
+          <div class="top"><span>Mastery</span><span>★★☆ · 62%</span></div>
+          <div class="track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Mastery"><span></span></div>
+        </div>
+        <button>Let’s go!</button>
+      </article>
+
+      <h3>Coming soon</h3>
+      <div class="grid">
+        <div class="soon"><span class="lock">🔒</span><span class="e">🖼</span><b lang="sv">Beskriva en bild</b><small>Describe a picture</small></div>
+        <div class="soon"><span class="lock">🔒</span><span class="e">🗺</span><b lang="sv">Hitta vägen</b><small>Give directions</small></div>
+        <div class="soon"><span class="lock">🔒</span><span class="e">📅</span><b lang="sv">Boka en tid</b><small>Book an appointment</small></div>
+        <div class="soon"><span class="lock">🔒</span><span class="e">💬</span><b lang="sv">Småprat</b><small>Small talk</small></div>
+      </div>
+      <div class="note">Mockup · Direction C “Playful” · home / scenario picker</div>
+    </div>
+  </body>
+</html>
