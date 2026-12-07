@@ -1,6 +1,15 @@
 # M1 decision
 
-**Status:** pending. Waiting for the user to choose a direction.
+**Status:** pending. Candidate: **F**. Waiting for the user to approve it.
+
+## Round 3: candidate
+
+Round 2 feedback: "E is the way to go. I love the level of playfulness and the extra illustrations. I'd just like to see it with both the butter yellow and more usage of a Swedish yellow / a color palette closer to D."
+
+- **F · E in D's palette** (`f-swedish/`): E's style unchanged (the playfulness, menu tiles, cup barista, tilted mission card, café scene, soft shadows, rounded type and no outlines), recoloured towards D. It uses strong Swedish blue (#1F5FA8), true flag yellow (#FECC02) alongside butter yellow (#F6D36B), and navy text. Icon: a butter-yellow smiling "Hej!" cup with a flag-yellow rim and speech bubble, on Swedish blue.
+
+## Earlier rounds
+
 
 Options (see `mockups/M1/index.html`).
 
