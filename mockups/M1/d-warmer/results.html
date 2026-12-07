@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction D “Warmer B” · Results</title>
+    <style>
+      :root { --bg: #fbfaf6; --card: #fff; --ink: #1c2a3d; --mute: #63707f; --line: #e4e7ea; --blue: #1f5fa8; --blue-deep: #184d8a; --blue-tint: #e8f0f9; --yellow: #f2c230; --yellow-tint: #fdf4d4; --green: #2e7d5b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #dde3ea; font-family: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--bg); padding-bottom: 20px; }
+      .hero { background: var(--blue); color: #fff; padding: 30px 20px 26px; border-radius: 0 0 28px 28px; text-align: center; }
+      .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
+      .hero h1 { font-size: 32px; margin: 6px 0 12px; letter-spacing: -0.02em; }
+      .stars { display: flex; gap: 8px; justify-content: center; }
+      .stars i { width: 38px; height: 38px; display: block; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: var(--yellow); }
+      .stars i.off { background: rgba(255, 255, 255, 0.25); }
+      .hero p { margin: 10px 0 0; font-size: 14px; opacity: 0.9; }
+      .card { background: var(--card); margin: 14px; border-radius: 18px; padding: 16px; box-shadow: 0 1px 3px rgba(28, 42, 61, 0.08); }
+      h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin: 0 0 10px; font-weight: 700; }
+      .outcome { display: flex; gap: 12px; align-items: center; }
+      .tick { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-tint); color: var(--blue); display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+      .outcome small { display: block; color: var(--mute); }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li.err { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      li.err:first-child { border-top: 0; }
+      .type { min-width: 86px; text-align: center; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--yellow-tint); color: #6b5200; }
+      .seed { display: flex; justify-content: space-between; align-items: center; }
+      .seed code { font-family: ui-monospace, Menlo, monospace; font-size: 16px; background: var(--blue-tint); color: var(--blue-deep); padding: 6px 10px; border-radius: 10px; }
+      .seed button { min-height: 44px; border: 0; background: none; color: var(--blue); font-size: 14px; font-weight: 600; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 14px; }
+      .actions button { min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 600; }
+      .primary { background: var(--yellow); color: var(--ink); border: 0; }
+      .secondary { background: var(--card); color: var(--blue); border: 1.5px solid var(--blue); }
+      .model { padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+      .model:first-of-type { border-top: 0; }
+      .model small { display: block; color: var(--mute); font-size: 12px; }
+      .lockbox { display: flex; gap: 12px; align-items: center; color: var(--mute); font-size: 14px; background: var(--blue-tint); }
+      .state { font-size: 10px; color: #98a2ad; text-transform: uppercase; letter-spacing: 0.1em; margin: 20px 18px -6px; }
+      .note { text-align: center; font-size: 11px; color: var(--mute); padding: 14px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <section class="hero">
+        <div class="eyebrow" lang="sv">Café Kanel · Klart</div>
+        <h1 lang="sv">Bra jobbat!</h1>
+        <div class="stars" role="img" aria-label="2 of 3 stars"><i></i><i></i><i class="off"></i></div>
+        <p>2 stars: completed with 3 errors (≤ 3 allowed)</p>
+      </section>
+
+      <section class="card">
+        <h2>① Did it work?</h2>
+        <div class="outcome">
+          <span class="tick" aria-hidden="true">✓</span>
+          <span><b>Task done</b><small>2 hot drinks + 2 sweet things · 136 of 150 kr</small></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>② Was it right? · by word and type</h2>
+        <ul>
+          <li class="err"><span class="type">gender</span><b lang="sv">bulle</b></li>
+          <li class="err"><span class="type">plural</span><b lang="sv">kardemummabulle</b></li>
+          <li class="err"><span class="type">verb form</span><b lang="sv">vilja</b></li>
+        </ul>
+      </section>
+
+      <section class="card seed">
+        <span><h2 style="margin: 0 0 6px">Seed</h2><code>4F2A-91C7</code></span>
+        <button>Copy</button>
+      </section>
+
+      <div class="actions">
+        <button class="secondary">↻ Retry same</button>
+        <button class="primary">New round</button>
+      </div>
+
+      <p class="state">Model answers · unlocked</p>
+      <section class="card">
+        <h2>③ How a Swede might say it</h2>
+        <div class="model" lang="sv">Hej! Två bryggkaffe och två kanelbullar, tack.<small lang="en">Ordering</small></div>
+        <div class="model" lang="sv">Ja, det går bra.<small lang="en">Accepting the substitute</small></div>
+        <div class="model" lang="sv">Jag betalar med kort.<small lang="en">Paying</small></div>
+      </section>
+
+      <p class="state">Model answers · locked</p>
+      <section class="card lockbox">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#1f5fa8" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1f5fa8" stroke-width="2" /></svg>
+        <span>Finish the round to see model answers. They are not graded.</span>
+      </section>
+      <div class="note">Mockup · Direction D “Warmer B” · results screen</div>
+    </div>
+  </body>
+</html>

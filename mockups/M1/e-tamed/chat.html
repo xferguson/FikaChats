@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M1 · Direction E “Tamed C” · Chat round</title>
+    <style>
+      :root {
+        --sky: #eef4fb;
+        --cream: #fffdf7;
+        --navy: #23395d;
+        --mute: #6b7a90;
+        --blue: #2d6cb5;
+        --blue-soft: #d9e8f8;
+        --butter: #f6d36b;
+        --butter-soft: #fff4cc;
+        --blush: #f6c9bd;
+        --shadow: 0 6px 18px rgba(35, 57, 93, 0.1);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #d5e0ee; font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; color: var(--navy); }
+      .phone { max-width: 430px; min-width: 375px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, var(--sky) 0%, var(--cream) 70%); display: flex; flex-direction: column; }
+      header { display: flex; align-items: center; gap: 10px; padding: 12px 14px 6px; }
+      header button { min-width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--shadow); font-size: 18px; color: var(--navy); }
+      header h1 { margin: 0; font-size: 21px; font-weight: 800; }
+      header h1 small { display: block; font-size: 12px; font-weight: 600; color: var(--mute); }
+      header .round { margin-left: auto; background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; }
+      .brief { margin: 8px 16px 0; background: var(--butter-soft); border-radius: 22px; padding: 12px 14px 12px 60px; position: relative; box-shadow: var(--shadow); transform: rotate(-0.8deg); font-size: 15px; line-height: 1.4; font-weight: 600; }
+      .brief svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%) rotate(-8deg); }
+      .brief .pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6b00; margin-bottom: 2px; }
+      .menu { display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 6px; scrollbar-width: none; }
+      .item { flex: none; width: 104px; background: #fff; border-radius: 20px; padding: 10px; box-shadow: var(--shadow); font-weight: 700; font-size: 13px; text-align: center; position: relative; }
+      .item .art { height: 44px; border-radius: 14px; background: var(--blue-soft); display: grid; place-items: center; margin-bottom: 6px; font-size: 24px; }
+      .item small { display: block; color: var(--mute); font-weight: 600; }
+      .item.out { opacity: 0.55; }
+      .item.out::after { content: "slut"; position: absolute; top: -6px; right: 8px; background: var(--blue); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; transform: rotate(6deg); }
+      .chat { flex: 1; padding: 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+      .row { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; }
+      .face { flex: none; width: 40px; height: 40px; }
+      .barista button { all: unset; display: block; cursor: pointer; background: #fff; padding: 11px 15px; border-radius: 22px 22px 22px 8px; box-shadow: var(--shadow); font-size: 16px; font-weight: 600; line-height: 1.4; }
+      .barista button:focus-visible { outline: 3px solid var(--butter); }
+      .gloss { display: block; margin-top: 8px; padding: 7px 10px; background: var(--butter-soft); border-radius: 14px; font-size: 13px; font-weight: 600; color: #5b6578; }
+      .me { align-self: flex-end; max-width: 80%; background: var(--blue); color: #fff; padding: 11px 15px; border-radius: 22px 22px 8px 22px; font-size: 16px; font-weight: 600; line-height: 1.4; box-shadow: 0 6px 16px rgba(45, 108, 181, 0.25); }
+      .hint { margin: -4px 0 0 48px; font-size: 11px; color: var(--mute); font-weight: 600; }
+      .composer { position: sticky; bottom: 0; padding: 10px 12px 14px; background: rgba(255, 253, 247, 0.95); border-radius: 26px 26px 0 0; box-shadow: 0 -6px 18px rgba(35, 57, 93, 0.08); }
+      .keys { display: flex; gap: 8px; margin-bottom: 8px; }
+      .keys button { min-width: 46px; min-height: 46px; border: 0; border-radius: 16px; background: var(--butter-soft); font: inherit; font-size: 19px; font-weight: 800; color: var(--navy); }
+      .keys .flag { margin-left: auto; font-size: 13px; padding: 0 12px; background: var(--blue-soft); color: var(--blue); }
+      .input { display: flex; gap: 8px; }
+      .input input { flex: 1; min-height: 50px; border: 0; border-radius: 25px; padding: 0 18px; font: inherit; font-size: 16px; font-weight: 600; background: #fff; box-shadow: inset 0 0 0 1.5px #dbe3ee; color: var(--navy); }
+      .input input:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--blue); }
+      .input button { min-width: 50px; min-height: 50px; border: 0; border-radius: 50%; background: var(--butter); color: var(--navy); font-size: 20px; font-weight: 800; box-shadow: 0 4px 12px rgba(246, 211, 107, 0.6); }
+      .note { text-align: center; font-size: 11px; color: var(--mute); padding: 10px; background: #d5e0ee; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="barista" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="19" fill="#d9e8f8" />
+          <path d="M9 15 h18 v8 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8 z" fill="#f6d36b" />
+          <path d="M27 17 h2 a4 4 0 0 1 0 8 h-2" fill="none" stroke="#f6d36b" stroke-width="2.5" />
+          <circle cx="15" cy="21" r="1.4" fill="#23395d" /><circle cx="21" cy="21" r="1.4" fill="#23395d" />
+          <circle cx="13" cy="24" r="1.3" fill="#f6c9bd" /><circle cx="23" cy="24" r="1.3" fill="#f6c9bd" />
+          <path d="M15.5 25 q2.5 2 5 0" fill="none" stroke="#23395d" stroke-width="1.3" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="phone">
+      <header>
+        <button aria-label="Back">←</button>
+        <h1 lang="sv">Café Kanel<small lang="en">Order at a café</small></h1>
+        <span class="round" aria-label="Round 3" lang="sv">Runda 3</span>
+      </header>
+
+      <div class="brief">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f6d36b" /><circle cx="20" cy="20" r="13" fill="none" stroke="#fff4cc" stroke-width="2" /><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#8a6b00">kr</text></svg>
+        <span class="pill">Your mission</span><br />
+        You have <b>150 kr</b>. Get a hot drink and something sweet for you and a friend.
+      </div>
+
+      <div class="menu" lang="sv" aria-label="Menu">
+        <div class="item"><div class="art">☕</div>Bryggkaffe<small>30 kr</small></div>
+        <div class="item"><div class="art">🥛</div>Cappuccino<small>42 kr</small></div>
+        <div class="item out"><div class="art">🥯</div>Kanelbulle<small>35 kr</small></div>
+        <div class="item"><div class="art">🥐</div>Kardemumma&shy;bulle<small>38 kr</small></div>
+      </div>
+
+      <main class="chat" aria-live="polite">
+        <div class="row barista">
+          <svg class="face"><use href="#barista" /></svg>
+          <button lang="sv">Hej! Vad får det lov att vara?</button>
+        </div>
+        <p class="hint">Tap a line for English</p>
+        <div class="me" lang="sv">Hej! Två kaffe och två kanelbullar, tack.</div>
+        <div class="row barista">
+          <svg class="face"><use href="#barista" /></svg>
+          <button lang="sv" aria-expanded="true">
+            Tyvärr är kanelbullarna slut. Vill ni ha kardemummabullar i stället?
+            <span class="gloss" lang="en">Sorry, we’re out of cinnamon buns. Would you like cardamom buns instead?</span>
+          </button>
+        </div>
+        <div class="me" lang="sv">Ja, gärna!</div>
+        <div class="row barista">
+          <svg class="face"><use href="#barista" /></svg>
+          <button lang="sv">Det blir 136 kronor. Kort eller kontant?</button>
+        </div>
+      </main>
+
+      <div class="composer">
+        <div class="keys" lang="sv">
+          <button>å</button><button>ä</button><button>ö</button>
+          <button class="flag" title="Flag: my last line was correct">⚑ Det var rätt!</button>
+        </div>
+        <div class="input">
+          <label for="msg" hidden>Your reply</label>
+          <input id="msg" lang="sv" placeholder="Skriv på svenska…" value="Kort, tack." />
+          <button aria-label="Send">↑</button>
+        </div>
+      </div>
+      <div class="note">Mockup · Direction E “Tamed C” · chat round in progress</div>
+    </div>
+  </body>
+</html>
