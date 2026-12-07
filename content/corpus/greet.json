@@ -1,0 +1,77 @@
+{
+  "id": "greet",
+  "intent": "greet",
+  "accept": [
+    {
+      "text": "Hej",
+      "note": "Standard greeting"
+    },
+    {
+      "text": "Hej!",
+      "note": "Greeting with punctuation"
+    },
+    {
+      "text": "Hej hej",
+      "note": "Doubled greeting"
+    },
+    {
+      "text": "Hejsan",
+      "note": "Informal greeting"
+    },
+    {
+      "text": "Tjena",
+      "note": "Informal greeting"
+    },
+    {
+      "text": "Hallå",
+      "note": "Informal greeting"
+    },
+    {
+      "text": "God morgon",
+      "note": "Time-of-day greeting"
+    },
+    {
+      "text": "God dag",
+      "note": "Daytime greeting"
+    },
+    {
+      "text": "God eftermiddag",
+      "note": "Time-of-day greeting"
+    },
+    {
+      "text": "God kväll",
+      "note": "Time-of-day greeting"
+    },
+    {
+      "text": "Hej, hur mår du?",
+      "note": "Greeting + how are you"
+    },
+    {
+      "text": "Hej, hur är det?",
+      "note": "Greeting + how is it"
+    },
+    {
+      "text": "hej på dig",
+      "note": "Lowercase greeting + på dig"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Adjö för alltid",
+      "note": "Farewell, not a greeting"
+    },
+    {
+      "text": "Hello",
+      "note": "English greeting"
+    },
+    {
+      "text": "Var är toaletten i Paris?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "qwerty",
+      "note": "Keyboard mash"
+    }
+  ],
+  "errors": []
+}

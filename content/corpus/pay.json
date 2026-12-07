@@ -1,0 +1,96 @@
+{
+  "id": "pay",
+  "intent": "pay",
+  "accept": [
+    {
+      "text": "Jag vill betala",
+      "note": "Jag vill + betala"
+    },
+    {
+      "text": "Jag vill betala, tack",
+      "note": "Jag vill betala + tack"
+    },
+    {
+      "text": "Jag betalar med kort",
+      "note": "Jag betalar med + kort"
+    },
+    {
+      "text": "Jag betalar med kort, tack",
+      "note": "Jag betalar med kort + tack"
+    },
+    {
+      "text": "Jag betalar kontant",
+      "note": "Jag betalar kontant"
+    },
+    {
+      "text": "Kan jag betala med kort?",
+      "note": "Kan jag betala med kort"
+    },
+    {
+      "text": "Kan jag betala med Swish?",
+      "note": "Kan jag betala med Swish"
+    },
+    {
+      "text": "Får jag betala, tack?",
+      "note": "Får jag betala"
+    },
+    {
+      "text": "Kan jag få notan, tack?",
+      "note": "Kan jag få notan (definite)"
+    },
+    {
+      "text": "Hur mycket blir det?",
+      "note": "Asking for the total"
+    },
+    {
+      "text": "Hur mycket kostar det?",
+      "note": "Asking for the price"
+    },
+    {
+      "text": "Betala med kort, tack",
+      "note": "Imperative-style + tack"
+    },
+    {
+      "text": "Jag betalar med Swish",
+      "note": "Jag betalar med Swish"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "Pay by card please",
+      "note": "English instead of Swedish"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Kan jag betala med en kort?",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "en"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få en notan?",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "notan"
+        }
+      ]
+    }
+  ]
+}
