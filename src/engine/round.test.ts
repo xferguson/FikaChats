@@ -1,0 +1,153 @@
+import { describe, expect, it } from 'vitest';
+import { miniContent } from '../test/fixtures/miniContent';
+import type { Parse } from '../parser/types';
+import type { Content } from '../content/validate';
+import type { ParseResult, ParsedIntent } from './types';
+import { rngFromSeed } from './rng';
+import { startRound, step, summarise } from './round';
+import { cafeScenario } from './scenarios/cafe';
+
+const line = (id: string, beat: string) => ({
+  id,
+  scenario: 'cafe',
+  beat,
+  sv: `sv-${id}`,
+  glossEn: `en-${id}`,
+  source: 'test fixture',
+  confidence: 'verified' as const,
+});
+
+const content: Content = {
+  ...miniContent,
+  lines: [
+    line('greet-1', 'greet'),
+    line('order-1', 'order'),
+    line('pay-1', 'pay'),
+    line('bye-1', 'bye'),
+    line('clarify-1', 'clarify'),
+  ],
+};
+
+const understood = (...intents: ParsedIntent[]): ParseResult => ({
+  kind: 'understood',
+  intents,
+  errors: [],
+  tokens: [],
+});
+const notUnderstood: ParseResult = { kind: 'not-understood', tokens: [], reason: 'stub' };
+
+const item = cafeScenario.menu[0]?.nounId ?? '';
+const stubs: Record<string, ParseResult> = {
+  greet: understood({ intent: 'greet', slots: [] }),
+  order: understood({
+    intent: 'order',
+    slots: [
+      { slot: 'item', value: item, quantity: 2 },
+      { slot: 'item', value: 'not-on-menu' },
+    ],
+  }),
+  pay: understood({ intent: 'pay', slots: [] }),
+  gender: {
+    kind: 'understood',
+    intents: [{ intent: 'greet', slots: [] }],
+    errors: [{ type: 'gender', word: 'bulle' }],
+    tokens: [],
+  },
+};
+const parse: Parse = (input) => stubs[input] ?? notUnderstood;
+const deps = { parse, content };
+const start = () => startRound(cafeScenario, rngFromSeed('K7Q2'), content);
+
+describe('startRound', () => {
+  it('begins at greet with a barista greeting from content', () => {
+    const s = start();
+    expect(s.beat).toBe('greet');
+    expect(s.status).toBe('in-progress');
+    expect(s.turns[0]).toMatchObject({ speaker: 'barista', text: 'sv-greet-1' });
+    expect(s.round.seed).toBe('K7Q2');
+    expect(s.order).toEqual([]);
+  });
+});
+
+describe('step', () => {
+  it('advances on the expected intent and appends learner + barista turns', () => {
+    const s0 = start();
+    const snapshot = JSON.stringify(s0);
+    const s1 = step(s0, 'greet', deps);
+    expect(JSON.stringify(s0)).toBe(snapshot);
+    expect(s1.beat).toBe('order');
+    expect(s1.turns.slice(-2).map((t) => t.speaker)).toEqual(['learner', 'barista']);
+    expect(s1.turns.at(-2)?.parse?.kind).toBe('understood');
+    expect(s1.turns.at(-1)?.text).toBe('sv-order-1');
+  });
+
+  it('adds order lines only for menu items', () => {
+    const s = step(step(start(), 'greet', deps), 'order', deps);
+    expect(s.order).toEqual([{ nounId: item, quantity: 2 }]);
+    expect(s.beat).toBe('pay');
+  });
+
+  it('counts a miss and says clarify on not-understood input', () => {
+    const s0 = step(start(), 'greet', deps);
+    const s1 = step(s0, 'blah', deps);
+    expect(s1.misses).toBe(1);
+    expect(s1.beat).toBe('order');
+    expect(s1.turns.at(-1)).toMatchObject({ speaker: 'barista', text: 'sv-clarify-1' });
+    expect(step(s1, 'blah', deps).misses).toBe(2);
+  });
+
+  it('treats an understood but unexpected intent as a miss', () => {
+    const s = step(start(), 'pay', deps);
+    expect(s.misses).toBe(1);
+    expect(s.beat).toBe('greet');
+  });
+
+  it('resets misses on progress and completes after pay', () => {
+    let s = step(start(), 'blah', deps);
+    s = step(s, 'greet', deps);
+    expect(s.misses).toBe(0);
+    s = step(step(s, 'order', deps), 'pay', deps);
+    expect(s.status).toBe('completed');
+    expect(s.beat).toBe('done');
+    expect(s.turns.at(-1)?.text).toBe('sv-bye-1');
+  });
+
+  it('ignores input once completed', () => {
+    let s = start();
+    for (const i of ['greet', 'order', 'pay']) s = step(s, i, deps);
+    expect(step(s, 'greet', deps)).toBe(s);
+  });
+
+  it('does not order when no valid items are given', () => {
+    const s0 = step(start(), 'greet', deps);
+    const only: Parse = () =>
+      understood({ intent: 'order', slots: [{ slot: 'item', value: 'nope' }] });
+    const s1 = step(s0, 'x', { parse: only, content });
+    expect(s1.misses).toBe(1);
+    expect(s1.order).toEqual([]);
+  });
+
+  it('works when content has no lines for a beat', () => {
+    const s = step(start(), 'greet', { parse, content: { ...content, lines: [] } });
+    expect(s.beat).toBe('order');
+  });
+});
+
+describe('summarise', () => {
+  it('reports completion, errors and stars', () => {
+    let s = step(start(), 'gender', deps);
+    expect(summarise(s, '2026-01-01T00:00:00Z')).toMatchObject({
+      taskCompleted: false,
+      stars: 0,
+      errors: [{ type: 'gender', word: 'bulle' }],
+    });
+    for (const i of ['order', 'order', 'pay']) s = step(s, i, deps);
+    expect(summarise(s, '2026-01-01T00:00:00Z')).toMatchObject({
+      scenarioId: cafeScenario.id,
+      seed: 'K7Q2',
+      taskCompleted: true,
+      stars: 1,
+      completedAt: '2026-01-01T00:00:00Z',
+    });
+  });
+});
