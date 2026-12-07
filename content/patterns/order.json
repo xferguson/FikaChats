@@ -1,0 +1,12 @@
+{
+  "id": "order",
+  "intent": "order",
+  "patterns": [
+    "{item}",
+    "jag vill ha {item}",
+    "jag tar {item}",
+    "kan jag få {item}",
+    "får jag {item}",
+    "jag skulle vilja ha {item}"
+  ]
+}
