@@ -1,0 +1,381 @@
+{
+  "id": "order",
+  "intent": "order",
+  "accept": [
+    {
+      "text": "Jag vill ha en kaffe",
+      "note": "Jag vill ha + en-word"
+    },
+    {
+      "text": "Jag vill ha en kaffe, tack",
+      "note": "Jag vill ha + tack"
+    },
+    {
+      "text": "Jag vill gärna ha en kaffe",
+      "note": "Jag vill gärna ha (gärna inserted)"
+    },
+    {
+      "text": "Jag vill ha en kanelbulle och en kaffe",
+      "note": "Jag vill ha + och list"
+    },
+    {
+      "text": "Jag vill ha en kanelbulle och en kaffe, tack",
+      "note": "Jag vill ha + och list + tack"
+    },
+    {
+      "text": "Jag vill ha två kanelbullar",
+      "note": "Jag vill ha + numeral + plural"
+    },
+    {
+      "text": "Jag vill ha ett glas vatten",
+      "note": "Jag vill ha + ett-word (ett glas vatten)"
+    },
+    {
+      "text": "Jag vill ha en kopp te, tack",
+      "note": "Jag vill ha + container en kopp te"
+    },
+    {
+      "text": "Kan jag få en kaffe?",
+      "note": "Kan jag få + en-word"
+    },
+    {
+      "text": "Kan jag få en kaffe, tack?",
+      "note": "Kan jag få + tack"
+    },
+    {
+      "text": "Kan jag få en latte och en croissant?",
+      "note": "Kan jag få + och list"
+    },
+    {
+      "text": "Kan jag få tre kanelbullar, tack?",
+      "note": "Kan jag få + numeral + plural + tack"
+    },
+    {
+      "text": "Kan jag få ett glas mjölk?",
+      "note": "Kan jag få + ett glas + mass noun"
+    },
+    {
+      "text": "Kan jag få en kopp kaffe, snälla?",
+      "note": "Kan jag få + snälla"
+    },
+    {
+      "text": "Kan jag få en smörgås och ett glas juice?",
+      "note": "Kan jag få + en/ett mixed genders"
+    },
+    {
+      "text": "Jag tar en kanelbulle",
+      "note": "Jag tar + en-word"
+    },
+    {
+      "text": "Jag tar en kanelbulle, tack",
+      "note": "Jag tar + tack"
+    },
+    {
+      "text": "Jag tar en cappuccino och en muffin",
+      "note": "Jag tar + och list"
+    },
+    {
+      "text": "Jag tar två kakor",
+      "note": "Jag tar + numeral + irregular plural"
+    },
+    {
+      "text": "Jag tar ett glas vatten",
+      "note": "Jag tar + ett-word"
+    },
+    {
+      "text": "Jag skulle vilja ha en latte",
+      "note": "Jag skulle vilja ha + en-word"
+    },
+    {
+      "text": "Jag skulle vilja ha en latte, tack",
+      "note": "Jag skulle vilja ha + tack"
+    },
+    {
+      "text": "Jag skulle vilja ha en kaffe och en kanelbulle",
+      "note": "Jag skulle vilja ha + och list"
+    },
+    {
+      "text": "Jag skulle vilja ha två chokladbollar, tack",
+      "note": "Jag skulle vilja ha + numeral + tack"
+    },
+    {
+      "text": "Jag skulle gärna vilja ha en kaffe",
+      "note": "Jag skulle gärna vilja ha (gärna inserted)"
+    },
+    {
+      "text": "En kaffe, tack",
+      "note": "En ..., tack"
+    },
+    {
+      "text": "En latte, tack",
+      "note": "En ..., tack"
+    },
+    {
+      "text": "En kanelbulle och en kaffe, tack",
+      "note": "En ... och en ..., tack"
+    },
+    {
+      "text": "Ett glas vatten, tack",
+      "note": "Ett ..., tack"
+    },
+    {
+      "text": "Två kaffe, tack",
+      "note": "Numeral + serving noun without plural ending (kaffe), tack"
+    },
+    {
+      "text": "Två kanelbullar, tack",
+      "note": "Numeral + plural, tack"
+    },
+    {
+      "text": "Tre kakor, tack",
+      "note": "Numeral + irregular plural, tack"
+    },
+    {
+      "text": "Kaffe, tack",
+      "note": "Bare noun, tack"
+    },
+    {
+      "text": "Kanelbulle, tack",
+      "note": "Bare noun, tack"
+    },
+    {
+      "text": "En kopp te, tack",
+      "note": "En kopp + mass noun, tack"
+    },
+    {
+      "text": "Får jag be om en kaffe?",
+      "note": "Får jag be om + en-word"
+    },
+    {
+      "text": "Får jag be om en kanelbulle, tack?",
+      "note": "Får jag be om + tack"
+    },
+    {
+      "text": "Får jag be om ett glas vatten?",
+      "note": "Får jag be om + ett glas"
+    },
+    {
+      "text": "Får jag be om två kanelbullar och en kaffe?",
+      "note": "Får jag be om + numeral + och list"
+    },
+    {
+      "text": "Idag vill jag ha en kaffe",
+      "note": "Fronted adverbial (idag) + inverted word order"
+    },
+    {
+      "text": "Idag tar jag en kanelbulle",
+      "note": "Fronted adverbial (idag) + Jag tar"
+    },
+    {
+      "text": "Då tar jag en latte, tack",
+      "note": "Fronted adverbial (då) + tack"
+    },
+    {
+      "text": "Nu vill jag ha en kopp te",
+      "note": "Fronted adverbial (nu) + inverted word order"
+    },
+    {
+      "text": "Först en kaffe, tack",
+      "note": "Fronted adverbial (först) + noun phrase"
+    },
+    {
+      "text": "Jag vill ha en kanelbulle också",
+      "note": "Trailing också"
+    },
+    {
+      "text": "jag tar en cappuccino",
+      "note": "Lowercase, no punctuation"
+    },
+    {
+      "text": "kan jag få en kanelbulle",
+      "note": "Lowercase, no question mark"
+    },
+    {
+      "text": "Jag vill ha en kaffe och en kanelbulle och en muffin",
+      "note": "Chained och list of three"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Var ligger tågstationen?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "Vad är klockan?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "Jag gillar hundar",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur mycket snö blir det imorgon?",
+      "note": "Off-topic weather question"
+    },
+    {
+      "text": "asdfgh",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "???",
+      "note": "Punctuation only"
+    },
+    {
+      "text": "Can I have a coffee please",
+      "note": "English instead of Swedish"
+    },
+    {
+      "text": "Jag vill ha en bil",
+      "note": "Well-formed but not a café item"
+    },
+    {
+      "text": "Jag vill ha",
+      "note": "Verb phrase with no object"
+    },
+    {
+      "text": "Kaffe kaffe kaffe kaffe",
+      "note": "Repetition without structure"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Jag vill ha ett kanelbulle",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha ett latte, tack",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få en vatten?",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "en"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar en glas vatten",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "en"
+        }
+      ]
+    },
+    {
+      "text": "Ett kanelbulle, tack",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha en kanelbullen",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "kanelbullen"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få en kanelbullen, tack?",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "kanelbullen"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar en kaffet",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "kaffet"
+        }
+      ]
+    },
+    {
+      "text": "Får jag be om en smörgåsen?",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "smörgåsen"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha två kanelbulle",
+      "expect": [
+        {
+          "type": "number",
+          "word": "kanelbulle"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få två kaka?",
+      "expect": [
+        {
+          "type": "number",
+          "word": "kaka"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar tre kanelbulle, tack",
+      "expect": [
+        {
+          "type": "number",
+          "word": "kanelbulle"
+        }
+      ]
+    },
+    {
+      "text": "Två chokladboll, tack",
+      "expect": [
+        {
+          "type": "number",
+          "word": "chokladboll"
+        }
+      ]
+    },
+    {
+      "text": "Jag skulle vilja ha två smörgås",
+      "expect": [
+        {
+          "type": "number",
+          "word": "smörgås"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha ett kanelbullen",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        },
+        {
+          "type": "definiteness",
+          "word": "kanelbullen"
+        }
+      ]
+    }
+  ]
+}
