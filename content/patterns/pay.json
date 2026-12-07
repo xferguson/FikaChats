@@ -1,0 +1,9 @@
+{
+  "id": "pay",
+  "intent": "pay",
+  "patterns": [
+    "{method=kort}",
+    "jag betalar med {method=kort}",
+    "jag vill betala med {method=kort}"
+  ]
+}

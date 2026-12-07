@@ -1,0 +1,96 @@
+/* Minimal structural styles for the chat UI. Restyled by the theme task (#23). */
+.chat {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.chat--empty {
+  color: var(--muted);
+  padding: 16px;
+}
+.bubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+.bubble--barista {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.bubble--learner {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.bubble__body {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--muted);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  min-height: 44px;
+}
+.bubble--learner .bubble__body {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.bubble__button {
+  cursor: pointer;
+}
+.bubble__gloss {
+  font-size: 0.85em;
+  color: var(--muted);
+  padding: 4px 6px;
+}
+.chat__end {
+  height: 0;
+}
+.task-brief {
+  padding: 8px 12px;
+}
+.task-brief__toggle,
+.composer__key,
+.composer__send {
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.composer__send,
+.composer__key[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.task-brief__text {
+  margin: 4px 0 0;
+}
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+}
+.composer__keys,
+.composer__row {
+  display: flex;
+  gap: 6px;
+}
+.composer__input {
+  flex: 1;
+  min-height: 44px;
+  font: inherit;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--muted);
+  resize: none;
+}
