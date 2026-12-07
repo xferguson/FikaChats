@@ -1,6 +1,6 @@
 # M1 decision
 
-**Status:** pending. Candidate: **F**. Waiting for the user to approve it.
+**Status:** approved. Chosen direction: **F**.
 
 ## Round 3: candidate
 
@@ -24,5 +24,6 @@ Round 1:
 - **B · Minimal** (`minimal/`): clean Scandinavian look with white space, ink, Swedish blue and a little yellow. Icon: a blue speech bubble with steam.
 - **C · Playful** (`playful/`): thick outlines, sticker shadows, coral, mint and yellow, and a barista character. Icon: a smiling cup saying "Hej!".
 
-Chosen direction: _to be filled in when the user approves_ (direction, any mix-and-match notes,
-icon choice).
+Chosen direction: **F · E in D's palette** (`f-swedish/`), approved by the user.
+Icon: the smiling "Hej!" cup from `f-swedish/icon.html`: butter-yellow cup, flag-yellow rim and
+speech bubble, on Swedish blue. No mix-and-match changes. Tasks T4.1 and T4.2 build from `f-swedish/`.
