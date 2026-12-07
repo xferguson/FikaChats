@@ -1,0 +1,152 @@
+/**
+ * Dialogue state machine. Pure: parsing is injected, randomness comes from the seeded RNG,
+ * time is passed in. Barista line text comes from content (`lines`), selected by beat.
+ */
+import type { Content } from '../content/validate';
+import type { Parse } from '../parser/types';
+import { pick, rngAt } from './rng';
+import type {
+  GrammarError,
+  Goal,
+  MenuItem,
+  OrderLine,
+  ParsedIntent,
+  RngState,
+  RoundResult,
+  RoundState,
+  Turn,
+} from './types';
+
+export interface ScenarioBeat {
+  readonly beat: string;
+  /** Intent the learner must express to leave this beat. */
+  readonly intent: string;
+}
+
+export interface Scenario {
+  readonly id: string;
+  readonly menu: readonly MenuItem[];
+  readonly goal: Goal;
+}
+
+export interface StepDeps {
+  readonly parse: Parse;
+  readonly content: Content;
+}
+
+/** The café dialogue flow. After the last beat the round completes. */
+export const CAFE_BEATS: readonly ScenarioBeat[] = [
+  { beat: 'greet', intent: 'greet' },
+  { beat: 'order', intent: 'order' },
+  { beat: 'pay', intent: 'pay' },
+];
+
+const CLARIFY_BEAT = 'clarify';
+const CLOSING_BEAT = 'bye';
+const DONE_BEAT = 'done';
+const ORDER_INTENT = 'order';
+const ITEM_SLOT = 'item';
+
+const baristaTurn = (
+  content: Content,
+  scenarioId: string,
+  beat: string,
+  rng: RngState,
+): readonly Turn[] => {
+  const candidates = content.lines.filter((l) => l.scenario === scenarioId && l.beat === beat);
+  const [chosen] = pick(rng, candidates);
+  return chosen ? [{ speaker: 'barista', text: chosen.sv, glossEn: chosen.glossEn }] : [];
+};
+
+export const startRound = (scenario: Scenario, rng: RngState, content: Content): RoundState => {
+  const first = CAFE_BEATS[0]?.beat ?? DONE_BEAT;
+  return {
+    round: { scenarioId: scenario.id, seed: rng.seed, menu: scenario.menu, goal: scenario.goal },
+    beat: first,
+    turns: baristaTurn(content, scenario.id, first, rng),
+    order: [],
+    misses: 0,
+    status: CAFE_BEATS.length === 0 ? 'completed' : 'in-progress',
+  };
+};
+
+const addToOrder = (
+  order: readonly OrderLine[],
+  menu: readonly MenuItem[],
+  intent: ParsedIntent,
+): readonly OrderLine[] =>
+  intent.slots
+    .filter((s) => s.slot === ITEM_SLOT && menu.some((m) => m.nounId === s.value && m.available))
+    .reduce<readonly OrderLine[]>((acc, s) => {
+      const qty = s.quantity ?? 1;
+      return acc.some((l) => l.nounId === s.value)
+        ? acc.map((l) => (l.nounId === s.value ? { ...l, quantity: l.quantity + qty } : l))
+        : [...acc, { nounId: s.value, quantity: qty }];
+    }, order);
+
+export const step = (state: RoundState, input: string, deps: StepDeps): RoundState => {
+  if (state.status === 'completed') return state;
+  const index = CAFE_BEATS.findIndex((b) => b.beat === state.beat);
+  const current = CAFE_BEATS[index];
+  if (!current) return state;
+
+  const rng = rngAt(state.round.seed, state.turns.length);
+  const parsed = deps.parse(input.trim(), {
+    content: deps.content,
+    expectedIntents: [current.intent],
+  });
+  const learner: Turn = { speaker: 'learner', text: input.trim(), parse: parsed };
+
+  const matched =
+    parsed.kind === 'understood'
+      ? parsed.intents.find((i) => i.intent === current.intent)
+      : undefined;
+  const newOrder =
+    matched && current.intent === ORDER_INTENT
+      ? addToOrder(state.order, state.round.menu, matched)
+      : state.order;
+  const accepted =
+    matched !== undefined && (current.intent !== ORDER_INTENT || newOrder !== state.order);
+
+  if (!accepted) {
+    return {
+      ...state,
+      turns: [
+        ...state.turns,
+        learner,
+        ...baristaTurn(deps.content, state.round.scenarioId, CLARIFY_BEAT, rng),
+      ],
+      misses: state.misses + 1,
+    };
+  }
+
+  const next = CAFE_BEATS[index + 1];
+  const nextBeat = next?.beat ?? DONE_BEAT;
+  return {
+    ...state,
+    beat: nextBeat,
+    order: newOrder,
+    misses: 0,
+    status: next ? 'in-progress' : 'completed',
+    turns: [
+      ...state.turns,
+      learner,
+      ...baristaTurn(deps.content, state.round.scenarioId, next ? next.beat : CLOSING_BEAT, rng),
+    ],
+  };
+};
+
+export const summarise = (state: RoundState, completedAt: string): RoundResult => {
+  const errors: readonly GrammarError[] = state.turns.flatMap((t) =>
+    t.parse?.kind === 'understood' ? t.parse.errors : [],
+  );
+  const taskCompleted = state.status === 'completed' && state.order.length > 0;
+  return {
+    scenarioId: state.round.scenarioId,
+    seed: state.round.seed,
+    taskCompleted,
+    errors,
+    stars: taskCompleted ? 1 : 0,
+    completedAt,
+  };
+};
