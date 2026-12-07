@@ -108,12 +108,29 @@ for (const [name, [color, description]] of Object.entries(LABELS)) {
     ]);
 }
 
-// Existing task issues
+// Existing task issues. The list endpoint can lag right after creation, so also probe the
+// numbers just above the highest one listed (direct GETs are consistent) until one 404s.
 const numberById = new Map();
-for (const issue of listAll(`repos/${repo}/issues?state=all`)) {
-  if (issue.pull_request) continue;
+const record = (issue) => {
+  if (issue.pull_request) return;
   const m = /^\[([A-Z]\d+(?:\.\d+)?)\]/.exec(issue.title);
-  if (m) numberById.set(m[1], issue.number);
+  if (m && !numberById.has(m[1])) numberById.set(m[1], issue.number);
+};
+const listed = listAll(`repos/${repo}/issues?state=all`);
+[...listed].sort((a, b) => a.number - b.number).forEach(record);
+for (let n = Math.max(0, ...listed.map((i) => i.number)) + 1; ; n++) {
+  let issue;
+  try {
+    issue = JSON.parse(
+      execFileSync('gh', ['api', `repos/${repo}/issues/${n}`], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }),
+    );
+  } catch {
+    break; // 404: no more issues
+  }
+  record(issue);
 }
 
 // Create in dependency order so "Depends on" can reference real numbers.
