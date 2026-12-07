@@ -1,0 +1,21 @@
+# Parser
+
+Pure pipeline: `normalise` → `tokenise` → `buildLexicon(content)` → intent patterns → `ParseResult`.
+`parse` never throws; unknown input yields `not-understood` with a developer-facing `reason`.
+Politeness/filler words from `content/words` (e.g. "tack") are ignored when matching.
+Intents not in `ctx.expectedIntents` are `not-understood`. `errors` is always `[]` in v0.
+
+## Pattern mini-language
+
+Patterns live in `content/patterns/*.json` (`{ id, intent, patterns: string[] }`). A pattern is
+space-separated elements matched against the whole normalised utterance (lower-case, no punctuation):
+
+| Element          | Meaning                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `word`           | that exact word                                                                                        |
+| `[word]`         | optional word                                                                                          |
+| `*`              | filler: zero or more arbitrary words                                                                   |
+| `{item}`         | optional article/numeral/digits then any noun form; slot `item` = noun id, with `quantity` (default 1) |
+| `{slot=literal}` | the word `literal`; emits slot `slot` with value `literal` (e.g. `{method=kort}`)                      |
+
+The first matching pattern per intent wins. Agreement (e.g. `en` vs `ett`) is not checked here (T2.1).
