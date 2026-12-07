@@ -127,6 +127,30 @@ describe('step', () => {
     expect(s1.order).toEqual([]);
   });
 
+  it('merges repeated items and defaults quantity to 1', () => {
+    const s0 = step(start(), 'greet', deps);
+    const twice: Parse = () =>
+      understood({
+        intent: 'order',
+        slots: [
+          { slot: 'item', value: item },
+          { slot: 'item', value: item, quantity: 2 },
+        ],
+      });
+    expect(step(s0, 'x', { parse: twice, content }).order).toEqual([{ nounId: item, quantity: 3 }]);
+  });
+
+  it('ignores unavailable items and states with an unknown beat', () => {
+    const s0 = step(start(), 'greet', deps);
+    const closed = {
+      ...s0,
+      round: { ...s0.round, menu: s0.round.menu.map((m) => ({ ...m, available: false })) },
+    };
+    expect(step(closed, 'order', deps).order).toEqual([]);
+    const odd = { ...s0, beat: 'nonsense' };
+    expect(step(odd, 'greet', deps)).toBe(odd);
+  });
+
   it('works when content has no lines for a beat', () => {
     const s = step(start(), 'greet', { parse, content: { ...content, lines: [] } });
     expect(s.beat).toBe('order');
