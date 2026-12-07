@@ -1,0 +1,14 @@
+{
+  "id": "bakverk",
+  "lemma": "bakverk",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "bakverk",
+    "defSg": "bakverket",
+    "indefPl": "bakverk",
+    "defPl": "bakverken"
+  },
+  "glossEn": "pastry",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

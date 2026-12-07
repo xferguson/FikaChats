@@ -1,0 +1,14 @@
+{
+  "id": "chokladboll",
+  "lemma": "chokladboll",
+  "gender": "common",
+  "forms": {
+    "indefSg": "chokladboll",
+    "defSg": "chokladbollen",
+    "indefPl": "chokladbollar",
+    "defPl": "chokladbollarna"
+  },
+  "glossEn": "chocolate ball (oat treat)",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

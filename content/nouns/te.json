@@ -1,0 +1,16 @@
+{
+  "id": "te",
+  "lemma": "te",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "te",
+    "defSg": "teet",
+    "indefPl": "te",
+    "defPl": "teerna"
+  },
+  "glossEn": "tea",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
+  "confidence": "uncertain",
+  "servingGender": "common",
+  "notes": "Lexically ett-ord (teet); \"ett te\" and \"en te\" are both heard when ordering a serving. Needs SAOL/svenska.se confirmation before use."
+}

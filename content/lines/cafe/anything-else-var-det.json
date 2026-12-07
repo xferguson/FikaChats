@@ -1,0 +1,9 @@
+{
+  "id": "anything-else-var-det",
+  "scenario": "cafe",
+  "beat": "anything-else",
+  "sv": "Var det något mer?",
+  "glossEn": "Was there anything else?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

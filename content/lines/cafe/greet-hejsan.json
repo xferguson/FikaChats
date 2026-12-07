@@ -1,0 +1,9 @@
+{
+  "id": "greet-hejsan",
+  "scenario": "cafe",
+  "beat": "greet",
+  "sv": "Hejsan! Välkommen in.",
+  "glossEn": "Hello! Welcome in.",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

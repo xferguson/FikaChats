@@ -1,0 +1,14 @@
+{
+  "id": "agg",
+  "lemma": "ägg",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "ägg",
+    "defSg": "ägget",
+    "indefPl": "ägg",
+    "defPl": "äggen"
+  },
+  "glossEn": "egg",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

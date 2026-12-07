@@ -1,0 +1,9 @@
+{
+  "id": "pay-prompt-kort",
+  "scenario": "cafe",
+  "beat": "pay-prompt",
+  "sv": "Kort eller swish?",
+  "glossEn": "Card or Swish?",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}

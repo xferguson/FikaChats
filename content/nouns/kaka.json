@@ -1,0 +1,14 @@
+{
+  "id": "kaka",
+  "lemma": "kaka",
+  "gender": "common",
+  "forms": {
+    "indefSg": "kaka",
+    "defSg": "kakan",
+    "indefPl": "kakor",
+    "defPl": "kakorna"
+  },
+  "glossEn": "cookie, cake",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

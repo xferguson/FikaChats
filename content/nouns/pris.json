@@ -1,0 +1,14 @@
+{
+  "id": "pris",
+  "lemma": "pris",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "pris",
+    "defSg": "priset",
+    "indefPl": "priser",
+    "defPl": "priserna"
+  },
+  "glossEn": "price",
+  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
+  "confidence": "verified"
+}

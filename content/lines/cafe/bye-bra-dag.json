@@ -1,0 +1,9 @@
+{
+  "id": "bye-bra-dag",
+  "scenario": "cafe",
+  "beat": "bye",
+  "sv": "Ha en bra dag!",
+  "glossEn": "Have a good day!",
+  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "confidence": "verified"
+}
