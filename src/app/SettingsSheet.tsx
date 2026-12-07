@@ -1,0 +1,49 @@
+export interface SettingsSheetProps {
+  readonly open: boolean;
+  readonly buildLabel: string;
+  readonly onClose: () => void;
+  readonly onCheckUpdate: () => void;
+  readonly onClearData: () => void;
+  /** Injected so the component stays testable (defaults to window.confirm in App). */
+  readonly confirm: (message: string) => boolean;
+}
+
+export const SettingsSheet = ({
+  open,
+  buildLabel,
+  onClose,
+  onCheckUpdate,
+  onClearData,
+  confirm,
+}: SettingsSheetProps) => {
+  if (!open) return null;
+
+  const clearData = () => {
+    if (confirm('Rensa all lokal data? Dina resultat raderas.')) onClearData();
+  };
+
+  return (
+    <div class="sheet-backdrop">
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="sheet__header">
+          <h2 id="settings-title">Inställningar</h2>
+          <button type="button" class="button" onClick={onClose}>
+            Stäng
+          </button>
+        </header>
+        <dl class="sheet__info">
+          <dt>Version</dt>
+          <dd>{buildLabel}</dd>
+        </dl>
+        <div class="sheet__actions">
+          <button type="button" class="button" onClick={onCheckUpdate}>
+            Sök efter uppdatering
+          </button>
+          <button type="button" class="button button--danger" onClick={clearData}>
+            Rensa lokal data
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+};

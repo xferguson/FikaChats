@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Placeholder icon: coffee cup + speech bubble. Replaced in T4.2 after mockup approval. -->
+  <rect width="512" height="512" fill="#3b2a20"/>
+  <g style="transform-origin: 256px 256px; transform: scale(var(--s, 1))">
+    <path d="M300 92h120a36 36 0 0 1 36 36v64a36 36 0 0 1-36 36h-58l-34 30v-30h-28a36 36 0 0 1-36-36v-64a36 36 0 0 1 36-36z" fill="#f2c14e"/>
+    <text x="360" y="182" font-family="Georgia, serif" font-size="78" font-weight="700" text-anchor="middle" fill="#3b2a20">å</text>
+    <path d="M96 250h236v72a96 96 0 0 1-96 96h-44a96 96 0 0 1-96-96z" fill="#f7f1e8"/>
+    <path d="M332 270h18a44 44 0 0 1 0 88h-24" fill="none" stroke="#f7f1e8" stroke-width="22"/>
+    <rect x="80" y="420" width="268" height="20" rx="10" fill="#f7f1e8"/>
+  </g>
+</svg>
