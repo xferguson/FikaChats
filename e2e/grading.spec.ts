@@ -12,12 +12,12 @@ const playRound = async (page: Page, order: string) => {
   await expect(page.getByRole('heading', { name: 'Klart!' })).toBeVisible();
 };
 
-// Seed P6 takes the plain path (no clarifying question, no out-of-stock twist).
+// Seed PJ takes the plain path (no clarifying question, no out-of-stock twist).
 // Gender errors name the article (see src/grading/agreement.ts), so the wrong article is "ett".
 test('a gender error shows "gender: ett" and 2 stars; the corrected retry gets 3; both persist', async ({
   page,
 }) => {
-  await page.goto('./?seed=P6');
+  await page.goto('./?seed=PJ');
   await page.getByRole('button', { name: 'Start' }).click();
   await playRound(page, 'Jag vill ha ett kanelbulle');
 
