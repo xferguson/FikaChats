@@ -7,7 +7,7 @@
     "pluralOrDefinite": "små"
   },
   "glossEn": "small, little",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Irregular: plural is \"små\"; the definite singular is \"lilla\" (not stored in this schema), so pluralOrDefinite holds \"små\"."
+  "source": "SAOL https://svenska.se/saol/?id=52425&sok=liten: en liten, ett litet, de små (den/det lilla)",
+  "confidence": "verified",
+  "notes": "SAOL: liten, litet, best. lille/lilla, pl. små. The schema slot pluralOrDefinite holds \"små\" (plural); the definite singular \"lilla\" (\"den lilla kakan\") has no slot and no content or parser rule uses it yet, so no schema change is proposed here."
 }

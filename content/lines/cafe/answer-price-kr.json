@@ -4,7 +4,7 @@
   "beat": "answer-price",
   "sv": "{item} kostar {price} kr.",
   "glossEn": "{item} costs {price} kr.",
-  "source": "Standard service phrase; svenska.se entries are not retrievable (JS-rendered) in the authoring session, so not checked",
+  "source": "Not confirmed: abbreviation \"kr\" not found in SAOL on svenska.se",
   "confidence": "uncertain",
-  "notes": "Needs a SAOL/svenska.se spot-check (kosta)."
+  "notes": "The abbreviation \"kr\" (for kronor) is not listed as an entry in SAOL (svenska.se search for \"kr\" returns no matching entry); kosta and krona are confirmed (see answer-price-kostar). Left uncertain until the abbreviation is confirmed; answer-price-kostar covers this beat."
 }

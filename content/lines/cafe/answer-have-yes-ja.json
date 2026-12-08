@@ -4,7 +4,6 @@
   "beat": "answer-have-yes",
   "sv": "Ja, det har vi.",
   "glossEn": "Yes, we have that.",
-  "source": "Standard service phrase; svenska.se entries are not retrievable (JS-rendered) in the authoring session, so not checked",
-  "confidence": "uncertain",
-  "notes": "Needs a spot-check."
+  "source": "SAOL https://svenska.se/saol/?id=39718&sok=ja (ja); SAOL https://svenska.se/saol/?id=30812&sok=ha (har); SAOL https://svenska.se/saol/?id=108466&sok=vi (vi); Free combination of attested words",
+  "confidence": "verified"
 }

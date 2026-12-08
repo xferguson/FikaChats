@@ -1,0 +1,9 @@
+{
+  "id": "not-understood-vad-sade",
+  "scenario": "cafe",
+  "beat": "not-understood",
+  "sv": "Vad sade du?",
+  "glossEn": "What did you say?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (exact example \"vad sade du?\")",
+  "confidence": "verified"
+}

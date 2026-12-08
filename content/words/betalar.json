@@ -2,8 +2,8 @@
   "id": "betalar",
   "form": "betalar",
   "pos": "verb",
+  "lemma": "betala",
   "glossEn": "pay (present)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "lemma": "betala"
+  "source": "SAOL https://svenska.se/saol/?id=365017&sok=betala: verb betala, presens aktiv \"betalar\"",
+  "confidence": "verified"
 }

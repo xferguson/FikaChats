@@ -4,6 +4,6 @@
   "beat": "order-prompt",
   "sv": "Vad vill du ha?",
   "glossEn": "What would you like?",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
   "confidence": "verified"
 }

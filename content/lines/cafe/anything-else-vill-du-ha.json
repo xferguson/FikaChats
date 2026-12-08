@@ -1,0 +1,9 @@
+{
+  "id": "anything-else-vill-du-ha",
+  "scenario": "cafe",
+  "beat": "anything-else",
+  "sv": "Vill du ha något mer?",
+  "glossEn": "Would you like anything else?",
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon). Free combination of attested words",
+  "confidence": "verified"
+}
