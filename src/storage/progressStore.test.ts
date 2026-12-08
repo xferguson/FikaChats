@@ -99,4 +99,22 @@ describe('migrate', () => {
     expect(migrate(1, 1, 2, migrations).ok).toBe(false);
     expect(migrate(1, 3, 1, migrations).ok).toBe(false);
   });
+
+  it('round-trips miss log entries and drops corrupt ones', () => {
+    const storage = makeStorage();
+    const store = createProgressStore(storage);
+    const miss = {
+      text: 'qwxzy',
+      scenarioId: 'cafe',
+      beat: 'order',
+      seed: 'K7Q2',
+      missedAt: '2026-01-01T00:00:00.000Z',
+    };
+    expect(store.loadMisses()).toEqual([]);
+    expect(store.saveMiss(miss)).toEqual({ ok: true });
+    expect(store.loadMisses()).toEqual([miss]);
+    const key = storage.key(0) ?? '';
+    storage.setItem(key, JSON.stringify({ version: 1, data: [{ nope: 1 }] }));
+    expect(createProgressStore(storage).loadMisses()).toEqual([]);
+  });
 });

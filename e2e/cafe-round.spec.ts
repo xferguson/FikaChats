@@ -34,3 +34,19 @@ test('gibberish gets a clarification and the round continues', async ({ page }) 
   await say(page, 'Jag betalar med kort');
   await expect(page.getByRole('heading', { name: 'Klart!' })).toBeVisible();
 });
+
+test('three gibberish inputs escalate: Förlåt?, rephrase, English nudge', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await say(page, 'Hej');
+  const barista = page.locator('[data-speaker="barista"]');
+  const before = await barista.count();
+  for (let i = 1; i <= 3; i += 1) {
+    await say(page, 'qwxzy');
+    await expect(barista).toHaveCount(before + i);
+  }
+  const [first, second, third] = (await barista.allTextContents()).slice(-3);
+  expect(first).not.toBe(second);
+  expect(third).toMatch(/^Tell the barista/);
+  await expect(page.locator('[lang="en"]', { hasText: 'Tell the barista' })).toBeVisible();
+});

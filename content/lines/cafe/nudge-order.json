@@ -1,0 +1,10 @@
+{
+  "id": "nudge-order",
+  "scenario": "cafe",
+  "beat": "nudge-order",
+  "sv": "Vad får det vara?",
+  "glossEn": "Tell the barista what you would like from the menu.",
+  "source": "Same text as content/lines/cafe/order-prompt-vad-far.json (verification inherited from that entry)",
+  "confidence": "verified",
+  "notes": "sv repeats existing entry order-prompt-vad-far (no new Swedish claim); the UI shows only glossEn, an English description of what is expected that does not give the answer."
+}

@@ -25,7 +25,7 @@ const content: Content = {
     line('order-1', 'order'),
     line('pay-1', 'pay'),
     line('bye-1', 'bye'),
-    line('clarify-1', 'clarify'),
+    line('clarify-1', 'not-understood'),
     line('size-1', 'size'),
     line('here-1', 'here-or-togo'),
     line('milk-1', 'milk'),

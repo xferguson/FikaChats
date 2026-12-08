@@ -9,6 +9,7 @@
 import type { Content } from '../../content/validate';
 import type { Parse } from '../../parser/types';
 import { isSolvable } from '../goals';
+import { escalate } from '../misses';
 import { nextFloat, pick, rngAt } from '../rng';
 import type {
   ItemCategory,
@@ -46,7 +47,6 @@ export interface Branch {
 
 const ORDER_BEAT = 'order';
 const PAY_BEAT = 'pay';
-const CLARIFY_BEAT = 'clarify';
 const OUT_OF_STOCK_BEAT = 'out-of-stock';
 const ITEM_PLACEHOLDER = '{item}';
 
@@ -205,10 +205,15 @@ export const stepBranch = (
       ? parsed.intents.find((i) => i.intent === branch.intent)
       : undefined;
   if (!answer) {
+    const misses = state.misses + 1;
     return {
       ...state,
-      misses: state.misses + 1,
-      turns: [...state.turns, learner, ...say(CLARIFY_BEAT, rng)],
+      misses,
+      turns: [
+        ...state.turns,
+        learner,
+        ...escalate(misses, state.beat, deps.content, rng, state.round.scenarioId),
+      ],
     };
   }
   const next = branch.next(answer);

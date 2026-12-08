@@ -1,0 +1,10 @@
+{
+  "id": "nudge-greet",
+  "scenario": "cafe",
+  "beat": "nudge-greet",
+  "sv": "Hej! Välkommen.",
+  "glossEn": "Try greeting the barista.",
+  "source": "Same text as content/lines/cafe/greet-hej.json (verification inherited from that entry)",
+  "confidence": "verified",
+  "notes": "sv repeats existing entry greet-hej (no new Swedish claim); the UI shows only glossEn, an English description of what is expected that does not give the answer."
+}

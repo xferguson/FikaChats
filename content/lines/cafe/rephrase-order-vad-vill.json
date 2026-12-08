@@ -1,0 +1,10 @@
+{
+  "id": "rephrase-order-vad-vill",
+  "scenario": "cafe",
+  "beat": "rephrase-order",
+  "sv": "Vad vill du ha?",
+  "glossEn": "What would you like?",
+  "source": "Same text as content/lines/cafe/order-prompt-vad-vill.json (verification inherited from that entry)",
+  "confidence": "verified",
+  "notes": "Swedish text identical to existing entry order-prompt-vad-vill; no new Swedish claim. Beat-specific rephrase of the question."
+}
