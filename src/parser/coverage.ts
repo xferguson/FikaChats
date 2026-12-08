@@ -6,7 +6,7 @@ import type { Content } from '../content/validate';
 import type { Parse } from './types';
 
 /** Gated thresholds. Raise over time; never lower. */
-export const MIN_ACCEPT_RATE = 0.8;
+export const MIN_ACCEPT_RATE = 0.85;
 export const MIN_REJECT_PRECISION = 0.95;
 
 export interface CaseFailure {
