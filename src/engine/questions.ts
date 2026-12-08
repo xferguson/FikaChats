@@ -51,8 +51,6 @@ export const answerQuestion = (intent: ParsedIntent, ctx: QuestionContext): read
   const svName = capitalise(noun?.forms.defSg ?? entry.nounId);
   const enName = capitalise(`the ${noun?.glossEn ?? entry.nounId}`);
   return lineTurn(ctx, BEAT_PRICE, (t, gloss) =>
-    t
-      .replaceAll('{item}', gloss ? enName : svName)
-      .replaceAll('{price}', String(entry.price)),
+    t.replaceAll('{item}', gloss ? enName : svName).replaceAll('{price}', String(entry.price)),
   );
 };

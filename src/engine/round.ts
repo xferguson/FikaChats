@@ -4,6 +4,7 @@
  */
 import type { Content } from '../content/validate';
 import type { Parse } from '../parser/types';
+import { answerQuestion, QUESTION_INTENTS } from './questions';
 import { pick, rngAt } from './rng';
 import type {
   GrammarError,
@@ -93,9 +94,23 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
   const rng = rngAt(state.round.seed, state.turns.length);
   const parsed = deps.parse(input.trim(), {
     content: deps.content,
-    expectedIntents: [current.intent],
+    expectedIntents: [current.intent, ...QUESTION_INTENTS],
   });
   const learner: Turn = { speaker: 'learner', text: input.trim(), parse: parsed };
+
+  const question =
+    parsed.kind === 'understood'
+      ? parsed.intents.find((i) => QUESTION_INTENTS.includes(i.intent))
+      : undefined;
+  if (question) {
+    const answer = answerQuestion(question, {
+      menu: state.round.menu,
+      scenarioId: state.round.scenarioId,
+      content: deps.content,
+      rng,
+    });
+    return { ...state, turns: [...state.turns, learner, ...answer] };
+  }
 
   const matched =
     parsed.kind === 'understood'
