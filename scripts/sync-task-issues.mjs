@@ -27,8 +27,21 @@ const LABELS = {
   'touches-deps': ['5319e7', 'May change package.json / lockfile'],
   content: ['0e8a16', 'Swedish content; verify against SAOL'],
   mockup: ['c5def5', 'Design mockups'],
+  'user-action': [
+    'e99695',
+    'Needs the user to do something agents cannot; never claimed by agents',
+  ],
   ...Object.fromEntries(
-    [0, 1, 2, 3, 4, 5].map((n) => [`slice:${n}`, ['1d76db', `Tracer-bullet slice ${n}`]]),
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [
+      `slice:${n}`,
+      ['1d76db', `Tracer-bullet slice ${n}`],
+    ]),
+  ),
+  ...Object.fromEntries(
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [
+      `batch:${n}`,
+      ['bfd4f2', `Run together with "do batch ${n}"`],
+    ]),
   ),
 };
 
@@ -149,7 +162,11 @@ const visit = (task, stack = []) => {
     '---',
     `Depends on: ${deps.length ? deps.join(', ') : 'none'}`,
   ].join('\n');
-  const labels = [`slice:${task.slice}`, ...task.labels];
+  const labels = [
+    `slice:${task.slice}`,
+    ...(task.batch === undefined ? [] : [`batch:${task.batch}`]),
+    ...task.labels,
+  ];
   const title = `[${task.id}] ${task.title}`;
   console.log(
     `issue: create ${title}  (${labels.join(', ')}; depends ${deps.join(', ') || 'none'})`,

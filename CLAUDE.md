@@ -146,6 +146,21 @@ When the user says **"what's next"** (or similar):
 5. If a task turns out to need splitting or new work appears: create a new task file and issue
    (`scripts/sync-task-issues.mjs`) in its own small PR. Don't expand the current PR's scope.
 
+### "Do batch N"
+
+Tasks carry a `batch:N` label (and `batch:` in the task file). When the user says **"do batch N"**
+(possibly several, e.g. "do batch 1 and batch 3"):
+
+1. Refresh `main` (§1) and run `scripts/whats-next.sh`. Take every item tagged `[batch N]` in READY.
+   Items tagged `[batch N]` under BLOCKED are waiting on dependencies: run them as a second wave as soon
+   as their dependencies have merged (re-run the script after each merge).
+2. Claim, spawn sub-agents (Sonnet, worktrees) and watch PRs exactly as in "What's next?" steps 3. Run at
+   most four agents at once; the plan's 5-hour usage limit is real, so if agents report a rate limit, wait
+   for the reset and resume them with SendMessage.
+3. Items under **YOUR ACTION NEEDED** (label `user-action`) are never claimed by agents. If a batch's
+   READY items are blocked by one, say which and stop; do not work around it.
+4. When a batch is done, report merged PRs, numbers the tasks asked for, and anything that needs the user.
+
 ## 9. Avoiding merge conflicts (parallel agents and sessions)
 
 - **No shared status files.** Status lives only in GitHub issue labels and state. Task files in

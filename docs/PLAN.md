@@ -71,6 +71,23 @@ The app does not replace Memrise, the grammar book, LingQ or the Coffee Breaks b
 | 3     | Real information-gap rounds (menu, goals, twists, Q&A)  | T3.1–T3.7                                 |
 | 4     | Approved visual design + final icon                     | T4.1–T4.2                                 |
 | 5     | Scenario picker, mastery, install hint                  | T5.1–T5.3                                 |
+| 6     | Quality: stable e2e, pay totals, grading and parser     | T6.1–T6.5                                 |
+| 7     | Self-verification of Swedish content (no native check)  | U1 (user action), T7.1                    |
+| 8     | Text-to-speech play buttons                             | T8.1                                      |
+| 9     | More scenarios: engine, realistic menu, bakery, lunch   | T9.1–T9.5                                 |
+
+### Batches for slices 6–9
+
+Run with "do batch N" (see CLAUDE.md §8). `U1` and `T9.5` need the user and are never claimed by agents.
+
+| Batch | Contents                                                           | Waits on                       |
+| ----- | ------------------------------------------------------------------ | ------------------------------ |
+| 0     | U1: user allows Swedish reference hosts in the environment network | the user                       |
+| 1     | T6.1, T6.3, T6.4, T8.1 in parallel; then T6.2 (needs T6.1)         | nothing                        |
+| 2     | T7.1 self-verify uncertain and free-combination lines              | U1                             |
+| 3     | T9.1 + T9.2 in parallel; then T9.3 + T9.4 in parallel              | U1, batch 1 (T6.1, T6.2, T6.4) |
+| 4     | T6.5 QA playthrough of the production build                        | batches 1–3                    |
+| 5     | T9.5 planning session with the user (interactive, no sub-agents)   | the user                       |
 
 ### Dependency graph
 
