@@ -1,18 +1,55 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { loadContent as loadBundledContent } from '../content/load';
+import type { ValidationResult } from '../content/validate';
+import { seedFromNumber } from '../engine/rng';
+import { summarise } from '../engine/round';
+import { cafeScenario } from '../engine/scenarios/cafe';
+import type { RoundResult } from '../engine/types';
+import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
+import { createProgressStore } from '../storage/progressStore';
+import type { ProgressStore } from '../storage/types';
 import { currentBuild, formatBuildInfo } from './buildInfo';
+import { CafeScreen } from './CafeScreen';
+import { EndScreen } from './EndScreen';
 import { SettingsSheet } from './SettingsSheet';
+import { StartScreen } from './StartScreen';
+import './app.css';
+
+type Screen =
+  | { readonly name: 'start' }
+  | { readonly name: 'cafe'; readonly seed: string }
+  | { readonly name: 'end'; readonly result: RoundResult };
+
+// Shell-level entropy for a fresh round seed (the pure core never reads Math.random).
+const freshSeed = (): string => seedFromNumber(Math.floor(Math.random() * 0x100000000));
 
 export interface AppProps {
   /** Injectable for tests; production uses the real service-worker hook. */
   readonly useUpdate?: () => AppUpdate;
+  /** Injectable for tests; production loads the bundled content. */
+  readonly loadContent?: () => ValidationResult;
+  /** Injectable for tests; production uses localStorage. */
+  readonly store?: ProgressStore;
+  readonly newSeed?: () => string;
+  readonly now?: () => string;
 }
 
-export const App = ({ useUpdate = useAppUpdate }: AppProps) => {
+export const App = ({
+  useUpdate = useAppUpdate,
+  loadContent = loadBundledContent,
+  store: injectedStore,
+  newSeed = freshSeed,
+  now = () => new Date().toISOString(),
+}: AppProps) => {
   const pwa = useUpdate();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const loaded = useMemo(loadContent, [loadContent]);
+  const store = useMemo(() => injectedStore ?? createProgressStore(localStorage), [injectedStore]);
+  const [screen, setScreen] = useState<Screen>({ name: 'start' });
+  const [playedCount, setPlayedCount] = useState(() => store.loadResults().length);
   const buildLabel = formatBuildInfo(currentBuild);
 
   return (
@@ -28,17 +65,37 @@ export const App = ({ useUpdate = useAppUpdate }: AppProps) => {
           ⚙
         </button>
       </header>
-      <main class="splash">
-        <img class="splash__icon" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" />
-        <h1>FikaChats</h1>
-        <p class="splash__tagline" lang="sv">
-          Öva svenska i riktiga situationer.
-        </p>
-        <p class="splash__soon" lang="sv">
-          Kaféet öppnar snart — kommer snart!
-        </p>
-        <p class="splash__en">Swedish situational practice. Coming soon.</p>
-      </main>
+      {loaded.errors.length > 0 ? (
+        <main class="error-state" role="alert" lang="sv">
+          <h1>Något gick fel</h1>
+          <p>Innehållet kunde inte laddas. Försök igen senare.</p>
+        </main>
+      ) : screen.name === 'start' ? (
+        <StartScreen
+          playedCount={playedCount}
+          onStart={() => setScreen({ name: 'cafe', seed: newSeed() })}
+        />
+      ) : screen.name === 'cafe' ? (
+        <CafeScreen
+          key={screen.seed}
+          content={loaded.content}
+          parse={parse}
+          scenario={cafeScenario}
+          seed={screen.seed}
+          onComplete={(state) => {
+            const result = summarise(state, now());
+            store.saveResult(result);
+            setPlayedCount(store.loadResults().length);
+            setScreen({ name: 'end', result });
+          }}
+        />
+      ) : (
+        <EndScreen
+          taskCompleted={screen.result.taskCompleted}
+          seed={screen.result.seed}
+          onAgain={() => setScreen({ name: 'cafe', seed: newSeed() })}
+        />
+      )}
       <footer class="footer">{buildLabel}</footer>
       <SettingsSheet
         open={settingsOpen}
