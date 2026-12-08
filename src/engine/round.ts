@@ -4,6 +4,7 @@
  */
 import type { Content } from '../content/validate';
 import type { Parse } from '../parser/types';
+import { escalate } from './misses';
 import { pick, rngAt } from './rng';
 import type {
   GrammarError,
@@ -41,7 +42,6 @@ export const CAFE_BEATS: readonly ScenarioBeat[] = [
   { beat: 'pay', intent: 'pay' },
 ];
 
-const CLARIFY_BEAT = 'clarify';
 const CLOSING_BEAT = 'bye';
 const DONE_BEAT = 'done';
 const ORDER_INTENT = 'order';
@@ -109,14 +109,15 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
     matched !== undefined && (current.intent !== ORDER_INTENT || newOrder !== state.order);
 
   if (!accepted) {
+    const misses = state.misses + 1;
     return {
       ...state,
       turns: [
         ...state.turns,
         learner,
-        ...baristaTurn(deps.content, state.round.scenarioId, CLARIFY_BEAT, rng),
+        ...escalate(misses, state.beat, deps.content, rng, state.round.scenarioId),
       ],
-      misses: state.misses + 1,
+      misses,
     };
   }
 

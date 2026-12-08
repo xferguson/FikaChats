@@ -3,6 +3,7 @@ import type { Content } from '../content/validate';
 import { rngFromSeed } from '../engine/rng';
 import { type Scenario, startRound, step } from '../engine/round';
 import type { RoundState } from '../engine/types';
+import type { MissedInput } from '../storage/types';
 import type { Parse } from '../parser/types';
 import { ChatView, Composer, TaskBrief } from '../ui/chat';
 
@@ -13,9 +14,18 @@ export interface CafeScreenProps {
   readonly seed: string;
   /** Called once with the final state when the round completes. */
   readonly onComplete: (state: RoundState) => void;
+  /** Called for every misunderstood input (logged for parser coverage work). */
+  readonly onMiss?: (miss: Omit<MissedInput, 'missedAt'>) => void;
 }
 
-export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeScreenProps) => {
+export const CafeScreen = ({
+  content,
+  parse,
+  scenario,
+  seed,
+  onComplete,
+  onMiss,
+}: CafeScreenProps) => {
   const [state, setState] = useState<RoundState>(() =>
     startRound(scenario, rngFromSeed(seed), content),
   );
@@ -27,6 +37,9 @@ export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeS
   const submit = (text: string) => {
     const next = step(state, text, { parse, content });
     setState(next);
+    if (next.misses > state.misses) {
+      onMiss?.({ text: text.trim(), scenarioId: state.round.scenarioId, beat: state.beat, seed });
+    }
     if (next.status === 'completed') onComplete(next);
   };
 
