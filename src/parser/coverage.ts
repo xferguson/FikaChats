@@ -104,13 +104,34 @@ export const computeCoverage = (content: Content, parse: Parse): CoverageReport 
   };
 };
 
+/**
+ * Returns the raw content files with every `confidence: "uncertain"` flipped to "verified".
+ * Used only to measure parser coverage: uncertain nouns are excluded from rounds, but their
+ * absence must not hide (or fake) gaps in the patterns. Does not mutate its input.
+ */
+export const includeUncertain = (
+  files: Readonly<Record<string, unknown>>,
+): Readonly<Record<string, unknown>> =>
+  Object.fromEntries(
+    Object.entries(files).map(([path, raw]) => [
+      path,
+      typeof raw === 'object' &&
+      raw !== null &&
+      'confidence' in raw &&
+      raw.confidence === 'uncertain'
+        ? { ...raw, confidence: 'verified' }
+        : raw,
+    ]),
+  );
+
 const pct = (x: number): string => `${(x * 100).toFixed(1)}%`;
 const list = (items: readonly CaseFailure[]): string =>
   items.length === 0
     ? '_none_\n'
     : items.map((f) => `- [${f.intent}] "${f.text}" (${f.detail})`).join('\n') + '\n';
 
-export const formatReport = (r: CoverageReport): string =>
+/** `production` (optional): the same metrics with uncertain content excluded, as the app sees it. */
+export const formatReport = (r: CoverageReport, production?: CoverageReport): string =>
   [
     '# Parser coverage report',
     '',
@@ -119,6 +140,12 @@ export const formatReport = (r: CoverageReport): string =>
     `| Accept rate | ${pct(r.accept.rate)} | ${r.accept.passed}/${r.accept.total} | >= ${pct(MIN_ACCEPT_RATE)} |`,
     `| Reject precision | ${pct(r.reject.precision)} | ${r.reject.passed}/${r.reject.total} | >= ${pct(MIN_REJECT_PRECISION)} |`,
     `| Error recall | ${pct(r.errors.recall)} | ${r.errors.detected}/${r.errors.expected} | not gated (T2.1) |`,
+    ...(production === undefined
+      ? []
+      : [
+          '',
+          `Production content (uncertain entries excluded): accept rate ${pct(production.accept.rate)} (${production.accept.passed}/${production.accept.total}), reject precision ${pct(production.reject.precision)}. Not gated; rises as uncertain entries are verified.`,
+        ]),
     '',
     '## False "Förlåt?" (accept phrases not understood)',
     list(r.accept.failures),

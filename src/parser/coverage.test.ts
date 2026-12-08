@@ -4,6 +4,7 @@ import { miniContent } from '../test/fixtures/miniContent';
 import {
   computeCoverage,
   formatReport,
+  includeUncertain,
   MIN_ACCEPT_RATE,
   MIN_REJECT_PRECISION,
   type CoverageReport,
@@ -11,9 +12,13 @@ import {
 import { parse } from './parse';
 
 const files = import.meta.glob<unknown>('/content/**/*.json', { eager: true, import: 'default' });
-const real = validateContentFiles(
-  Object.fromEntries(Object.entries(files).map(([path, value]) => [path.slice(1), value])),
+const rawFiles = Object.fromEntries(
+  Object.entries(files).map(([path, value]) => [path.slice(1), value]),
 );
+/** Production view: uncertain entries excluded, exactly as in the app. */
+const real = validateContentFiles(rawFiles);
+/** Parser view: uncertain entries included, so unverified nouns do not mask pattern gaps. */
+const parserView = validateContentFiles(includeUncertain(rawFiles));
 
 describe('computeCoverage (unit)', () => {
   const corpus = [
@@ -58,24 +63,36 @@ describe('computeCoverage (unit)', () => {
   });
 
   it('formats a markdown report', () => {
-    const md = formatReport(report);
+    const md = formatReport(report, report);
     expect(md).toContain('# Parser coverage report');
     expect(md).toContain('Accept rate');
     expect(md).toContain('Blorp');
   });
 });
 
+describe('includeUncertain', () => {
+  it('marks uncertain entries verified without mutating the input', () => {
+    const input = { 'content/nouns/x.json': { id: 'x', confidence: 'uncertain', notes: 'n' } };
+    const out = includeUncertain(input);
+    expect(out['content/nouns/x.json']).toEqual({ id: 'x', confidence: 'verified', notes: 'n' });
+    expect(input['content/nouns/x.json'].confidence).toBe('uncertain');
+    expect(includeUncertain({ a: 3, b: null })).toEqual({ a: 3, b: null });
+  });
+});
+
 describe('parser coverage on real content', () => {
   it('content validates', () => {
     expect(real.errors).toEqual([]);
+    expect(parserView.errors).toEqual([]);
   });
 
-  const report: CoverageReport = computeCoverage(real.content, parse);
+  const report: CoverageReport = computeCoverage(parserView.content, parse);
+  const production: CoverageReport = computeCoverage(real.content, parse);
 
   if (process.env['PARSER_REPORT'] !== undefined) {
     it('writes the report', () => {
       mkdirSync('coverage', { recursive: true });
-      writeFileSync('coverage/parser-report.md', formatReport(report));
+      writeFileSync('coverage/parser-report.md', formatReport(report, production));
     });
   }
 

@@ -1,5 +1,18 @@
 {
   "id": "greet",
   "intent": "greet",
-  "patterns": ["hej", "hej hej", "hejsan", "hallå"]
+  "patterns": [
+    "hej",
+    "hej hej",
+    "hejsan",
+    "hallå",
+    "tjena",
+    "god morgon",
+    "god dag",
+    "god eftermiddag",
+    "god kväll",
+    "hej hur mår du",
+    "hej hur är det",
+    "hej på dig"
+  ]
 }

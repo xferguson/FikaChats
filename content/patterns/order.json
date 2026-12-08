@@ -2,11 +2,15 @@
   "id": "order",
   "intent": "order",
   "patterns": [
-    "{item}",
-    "jag vill ha {item}",
-    "jag tar {item}",
-    "kan jag få {item}",
-    "får jag {item}",
-    "jag skulle vilja ha {item}"
+    "{items} [också]",
+    "först {items}",
+    "jag vill ha {items} [också]",
+    "jag tar {items} [också]",
+    "kan jag få {items}",
+    "får jag {items}",
+    "får jag be om {items}",
+    "jag skulle vilja ha {items} [också]",
+    "* vill jag ha {items}",
+    "* tar jag {items}"
   ]
 }
