@@ -1,0 +1,59 @@
+import { useState } from 'preact/hooks';
+import type { Content } from '../content/validate';
+import { rngFromSeed } from '../engine/rng';
+import { type Scenario, startRound, step } from '../engine/round';
+import type { RoundState } from '../engine/types';
+import type { Parse } from '../parser/types';
+import { ChatView, Composer, TaskBrief } from '../ui/chat';
+
+export interface CafeScreenProps {
+  readonly content: Content;
+  readonly parse: Parse;
+  readonly scenario: Scenario;
+  readonly seed: string;
+  /** Called once with the final state when the round completes. */
+  readonly onComplete: (state: RoundState) => void;
+}
+
+export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeScreenProps) => {
+  const [state, setState] = useState<RoundState>(() =>
+    startRound(scenario, rngFromSeed(seed), content),
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const lemma = (nounId: string): string =>
+    content.nouns.find((n) => n.id === nounId)?.lemma ?? nounId;
+
+  const submit = (text: string) => {
+    const next = step(state, text, { parse, content });
+    setState(next);
+    if (next.status === 'completed') onComplete(next);
+  };
+
+  return (
+    <main class="cafe">
+      <TaskBrief briefEn={state.round.goal.briefEn} />
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((o) => !o)}
+      >
+        Meny
+      </button>
+      {menuOpen ? (
+        <ul class="menu-card" aria-label="Meny" lang="sv">
+          {state.round.menu
+            .filter((m) => m.available)
+            .map((m) => (
+              <li key={m.nounId}>
+                {lemma(m.nounId)} — {m.price} kr
+              </li>
+            ))}
+        </ul>
+      ) : null}
+      <ChatView turns={state.turns} />
+      <Composer onSubmit={submit} disabled={state.status === 'completed'} />
+    </main>
+  );
+};
