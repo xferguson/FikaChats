@@ -86,6 +86,7 @@ export const App = ({
         <ScenarioPicker
           entries={scenarioEntries}
           playedCount={playedCount}
+          results={store.loadResults()}
           onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       ) : screen.name === 'cafe' ? (
