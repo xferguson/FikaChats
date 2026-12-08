@@ -5,6 +5,7 @@ import { seedFromNumber } from '../engine/rng';
 import { summarise } from '../engine/round';
 import { cafeScenario } from '../engine/scenarios/cafe';
 import type { RoundResult } from '../engine/types';
+import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
@@ -83,7 +84,8 @@ export const App = ({
           scenario={cafeScenario}
           seed={screen.seed}
           onComplete={(state) => {
-            const result = summarise(state, now());
+            const base = summarise(state, now());
+            const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
             store.saveResult(result);
             setPlayedCount(store.loadResults().length);
             setScreen({ name: 'end', result });
@@ -91,9 +93,9 @@ export const App = ({
         />
       ) : (
         <EndScreen
-          taskCompleted={screen.result.taskCompleted}
-          seed={screen.result.seed}
-          onAgain={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          result={screen.result}
+          onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
+          onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       )}
       <footer class="footer">{buildLabel}</footer>
