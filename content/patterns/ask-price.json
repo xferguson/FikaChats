@@ -1,0 +1,10 @@
+{
+  "id": "ask-price",
+  "intent": "ask-price",
+  "patterns": [
+    "vad kostar {item}",
+    "hur mycket kostar {item}",
+    "vad är priset på {item}",
+    "hur mycket är {item}"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "answer-have-no-slut",
+  "scenario": "cafe",
+  "beat": "answer-have-no",
+  "sv": "Nej, tyvärr, det finns inte i dag.",
+  "glossEn": "No, sorry, we do not have it today.",
+  "source": "Standard service phrase; svenska.se entries are not retrievable (JS-rendered) in the authoring session, so not checked",
+  "confidence": "uncertain",
+  "notes": "Needs a SAOL/svenska.se spot-check (tyvärr, i dag)."
+}
