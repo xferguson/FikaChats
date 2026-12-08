@@ -1,0 +1,15 @@
+{
+  "id": "socker",
+  "lemma": "socker",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "socker",
+    "defSg": "sockret",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "sugar",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Mass noun; no plural used."
+}

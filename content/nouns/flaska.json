@@ -1,0 +1,15 @@
+{
+  "id": "flaska",
+  "lemma": "flaska",
+  "gender": "common",
+  "forms": {
+    "indefSg": "flaska",
+    "defSg": "flaskan",
+    "indefPl": "flaskor",
+    "defPl": "flaskorna"
+  },
+  "glossEn": "bottle",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+}

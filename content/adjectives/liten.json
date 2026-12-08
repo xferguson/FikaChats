@@ -1,0 +1,13 @@
+{
+  "id": "liten",
+  "lemma": "liten",
+  "forms": {
+    "common": "liten",
+    "neuter": "litet",
+    "pluralOrDefinite": "små"
+  },
+  "glossEn": "small, little",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Irregular: plural is \"små\"; the definite singular is \"lilla\" (not stored in this schema), so pluralOrDefinite holds \"små\"."
+}
