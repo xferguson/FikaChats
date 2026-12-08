@@ -110,13 +110,28 @@
   max-width: 24rem;
 }
 .picker__card {
-  border: 1px solid currentColor;
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow);
 }
 .picker__card h2 {
   margin: 0;
+  color: var(--blue);
+  font-weight: 800;
+}
+.picker__card p {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--mute);
+  font-weight: 600;
 }
 .picker__card button {
-  min-height: 44px;
+  min-height: 54px;
+  width: 100%;
+}
+.primary-button:disabled {
+  background: var(--blue-soft);
+  color: var(--mute);
+  box-shadow: none;
+  cursor: default;
 }
