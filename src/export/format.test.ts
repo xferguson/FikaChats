@@ -3,8 +3,20 @@ import type { FlaggedInput } from '../storage/types';
 import { formatFlagsJson, formatFlagsText } from './format';
 
 const flags: readonly FlaggedInput[] = [
-  { text: 'x1', scenarioId: 's', beat: 'order', seed: 'seed-1', flaggedAt: '2026-12-08T10:00:00.000Z' },
-  { text: 'x2', scenarioId: 's', beat: 'pay', seed: 'seed-2', flaggedAt: '2026-12-08T10:05:00.000Z' },
+  {
+    text: 'x1',
+    scenarioId: 's',
+    beat: 'order',
+    seed: 'seed-1',
+    flaggedAt: '2026-12-08T10:00:00.000Z',
+  },
+  {
+    text: 'x2',
+    scenarioId: 's',
+    beat: 'pay',
+    seed: 'seed-2',
+    flaggedAt: '2026-12-08T10:05:00.000Z',
+  },
 ];
 
 describe('export format', () => {

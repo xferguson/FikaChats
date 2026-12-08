@@ -106,4 +106,11 @@ export const createProgressStore = (storage: Storage): SafeProgressStore => ({
   saveResult: (result) => append<RoundResult>(storage, RESULTS_KEY, ResultsSchema, result),
   loadFlags: () => readList<FlaggedInput>(storage, FLAGS_KEY, FlagsSchema),
   saveFlag: (flag) => append<FlaggedInput>(storage, FLAGS_KEY, FlagsSchema, flag),
+  clearFlags: () => {
+    try {
+      storage.removeItem(FLAGS_KEY);
+    } catch {
+      /* best effort */
+    }
+  },
 });

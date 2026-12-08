@@ -5,6 +5,7 @@ import { type Scenario, startRound, step } from '../engine/round';
 import type { RoundState } from '../engine/types';
 import type { Parse } from '../parser/types';
 import { ChatView, Composer, TaskBrief } from '../ui/chat';
+import { FlagButton } from '../ui/debug/FlagButton';
 
 export interface CafeScreenProps {
   readonly content: Content;
@@ -13,9 +14,18 @@ export interface CafeScreenProps {
   readonly seed: string;
   /** Called once with the final state when the round completes. */
   readonly onComplete: (state: RoundState) => void;
+  /** Called when the learner flags a "Förlåt?" reply as wrongly rejecting valid Swedish. */
+  readonly onFlag?: (input: { readonly text: string; readonly beat: string }) => void;
 }
 
-export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeScreenProps) => {
+export const CafeScreen = ({
+  content,
+  parse,
+  scenario,
+  seed,
+  onComplete,
+  onFlag,
+}: CafeScreenProps) => {
   const [state, setState] = useState<RoundState>(() =>
     startRound(scenario, rngFromSeed(seed), content),
   );
@@ -29,6 +39,10 @@ export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeS
     setState(next);
     if (next.status === 'completed') onComplete(next);
   };
+
+  // A miss means the last step rejected the learner's input (the barista replies "Förlåt?").
+  const lastLearner = [...state.turns].reverse().find((t) => t.speaker === 'learner');
+  const flaggable = onFlag !== undefined && state.misses > 0 ? lastLearner?.text : undefined;
 
   return (
     <main class="cafe">
@@ -53,6 +67,12 @@ export const CafeScreen = ({ content, parse, scenario, seed, onComplete }: CafeS
         </ul>
       ) : null}
       <ChatView turns={state.turns} />
+      {flaggable !== undefined ? (
+        <FlagButton
+          key={state.turns.length}
+          onFlag={() => onFlag?.({ text: flaggable, beat: state.beat })}
+        />
+      ) : null}
       <Composer onSubmit={submit} disabled={state.status === 'completed'} />
     </main>
   );

@@ -16,7 +16,7 @@ const props = (over = {}) => ({
   flags: [flag],
   onClose: vi.fn(),
   onClear: vi.fn(),
-  copy: vi.fn(async (_text: string) => {}),
+  copy: vi.fn<(text: string) => Promise<void>>(async () => {}),
   ...over,
 });
 
@@ -39,7 +39,7 @@ describe('ParserDataSheet', () => {
   });
 
   it('copies as JSON and as text', async () => {
-    const copy = vi.fn(async (_text: string) => {});
+    const copy = vi.fn<(text: string) => Promise<void>>(async () => {});
     render(<ParserDataSheet {...props({ copy })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Kopiera som JSON' }));
     await waitFor(() => expect(copy).toHaveBeenCalledOnce());

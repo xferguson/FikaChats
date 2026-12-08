@@ -18,4 +18,6 @@ export interface ProgressStore {
   readonly saveResult: (result: RoundResult) => void;
   readonly loadFlags: () => readonly FlaggedInput[];
   readonly saveFlag: (flag: FlaggedInput) => void;
+  /** Remove all flagged inputs (debug export "Clear"). */
+  readonly clearFlags?: () => void;
 }

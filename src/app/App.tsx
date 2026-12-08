@@ -10,11 +10,12 @@ import { UpdateBanner } from '../pwa/UpdateBanner';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
 import { createProgressStore } from '../storage/progressStore';
-import type { ProgressStore } from '../storage/types';
+import type { FlaggedInput, ProgressStore } from '../storage/types';
 import { currentBuild, formatBuildInfo } from './buildInfo';
 import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
 import { SettingsSheet } from './SettingsSheet';
+import { ParserDataSheet } from '../ui/debug/ParserDataSheet';
 import { StartScreen } from './StartScreen';
 import './app.css';
 
@@ -48,6 +49,8 @@ export const App = ({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const loaded = useMemo(loadContent, [loadContent]);
   const store = useMemo(() => injectedStore ?? createProgressStore(localStorage), [injectedStore]);
+  const [parserDataOpen, setParserDataOpen] = useState(false);
+  const [flags, setFlags] = useState<readonly FlaggedInput[]>(() => store.loadFlags());
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
   const [playedCount, setPlayedCount] = useState(() => store.loadResults().length);
   const buildLabel = formatBuildInfo(currentBuild);
@@ -82,6 +85,16 @@ export const App = ({
           parse={parse}
           scenario={cafeScenario}
           seed={screen.seed}
+          onFlag={({ text, beat }) => {
+            store.saveFlag({
+              text,
+              scenarioId: cafeScenario.id,
+              beat,
+              seed: screen.seed,
+              flaggedAt: now(),
+            });
+            setFlags(store.loadFlags());
+          }}
           onComplete={(state) => {
             const result = summarise(state, now());
             store.saveResult(result);
@@ -103,7 +116,22 @@ export const App = ({
         onClose={() => setSettingsOpen(false)}
         onCheckUpdate={pwa.checkForUpdate}
         onClearData={() => clearAppData(localStorage)}
+        onOpenParserData={() => {
+          setFlags(store.loadFlags());
+          setSettingsOpen(false);
+          setParserDataOpen(true);
+        }}
         confirm={(message) => window.confirm(message)}
+      />
+      <ParserDataSheet
+        open={parserDataOpen}
+        flags={flags}
+        onClose={() => setParserDataOpen(false)}
+        onClear={() => {
+          store.clearFlags?.();
+          setFlags(store.loadFlags());
+        }}
+        copy={(text) => navigator.clipboard.writeText(text)}
       />
     </div>
   );
