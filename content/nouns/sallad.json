@@ -1,0 +1,15 @@
+{
+  "id": "sallad",
+  "lemma": "sallad",
+  "gender": "common",
+  "forms": {
+    "indefSg": "sallad",
+    "defSg": "salladen",
+    "indefPl": "sallader",
+    "defPl": "salladerna"
+  },
+  "glossEn": "salad",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+}
