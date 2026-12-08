@@ -15,7 +15,7 @@ const playRound = async (page: Page) => {
 test('results show stars and seed; retry reproduces the same menu and barista lines', async ({
   page,
 }) => {
-  await page.goto('./');
+  await page.goto('./?seed=BBBB');
   await page.getByRole('button', { name: 'Start' }).click();
   const firstLine1 = await page.locator('[lang="sv"]').first().innerText();
   await page.getByRole('button', { name: 'Meny' }).click();
