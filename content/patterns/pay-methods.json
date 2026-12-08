@@ -1,0 +1,16 @@
+{
+  "id": "pay-methods",
+  "intent": "pay",
+  "patterns": [
+    "{method=kontant}",
+    "med {method=kort}",
+    "med {method=swish}",
+    "med {method=kontant}",
+    "jag betalar med {method=kontant}",
+    "jag vill betala {method=kontant}",
+    "jag vill betala med {method=kontant}",
+    "kan jag betala med {method=kontant}",
+    "kan jag betala {method=kontant}",
+    "betala med {method=kontant}"
+  ]
+}
