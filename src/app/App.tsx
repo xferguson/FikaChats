@@ -17,7 +17,8 @@ import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
 import { SettingsSheet } from './SettingsSheet';
 import { ParserDataSheet } from '../ui/debug/ParserDataSheet';
-import { StartScreen } from './StartScreen';
+import { scenarioEntries } from '../engine/scenarios';
+import { ScenarioPicker } from '../ui/picker/ScenarioPicker';
 import './app.css';
 
 type Screen =
@@ -76,9 +77,10 @@ export const App = ({
           <p>Innehållet kunde inte laddas. Försök igen senare.</p>
         </main>
       ) : screen.name === 'start' ? (
-        <StartScreen
+        <ScenarioPicker
+          entries={scenarioEntries}
           playedCount={playedCount}
-          onStart={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       ) : screen.name === 'cafe' ? (
         <CafeScreen
