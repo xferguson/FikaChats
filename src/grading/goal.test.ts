@@ -79,17 +79,25 @@ describe('totalLine', () => {
     confidence: 'verified' as const,
   });
   const content = {
-    lines: [mk('a', 'total', 'Det blir {price} Xs.'), mk('b', 'total-one', 'Det blir {price} X.')],
+    lines: [
+      mk('a', 'total', 'Det blir {price}.'),
+      mk('b', 'price', '{price} Xs'),
+      mk('c', 'price-one', '{price} X'),
+    ],
   } as unknown as Content;
   const rng = rngFromSeed('seed');
 
-  it('uses the plural template for amounts other than 1', () => {
+  it('uses the plural price template for amounts other than 1', () => {
     expect(totalLine(content, 'cafe', 74, rng)?.text).toBe('Det blir 74 Xs.');
   });
-  it('uses the singular template for 1', () => {
+  it('uses the singular price template for 1', () => {
     expect(totalLine(content, 'cafe', 1, rng)?.text).toBe('Det blir 1 X.');
   });
-  it('returns undefined when no template exists', () => {
+  it('falls back to bare digits without a price template', () => {
+    const bare = { lines: [mk('a', 'total', 'Det blir {price}.')] } as unknown as Content;
+    expect(totalLine(bare, 'cafe', 74, rng)?.text).toBe('Det blir 74.');
+  });
+  it('returns undefined when no total template exists', () => {
     expect(totalLine({ lines: [] } as unknown as Content, 'cafe', 5, rng)).toBeUndefined();
   });
 });
