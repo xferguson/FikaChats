@@ -1,0 +1,12 @@
+{
+  "id": "cafe-greet-hej",
+  "scenario": "cafe",
+  "beat": "greet",
+  "sv": [
+    "Hej!",
+    "Hejsan!"
+  ],
+  "glossEn": "Hi! / Hello there!",
+  "source": "SAOL https://svenska.se/saol/?id=32105&sok=hej (hej: hälsningsord); SAOL https://svenska.se/saol/?id=32134&sok=hejsan (hejsan: interjektion)",
+  "confidence": "verified"
+}
