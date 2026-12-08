@@ -35,8 +35,7 @@
 
   /* Type */
   --font:
-    ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto,
-    sans-serif;
+    ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 
   /* Semantic aliases (kept for screens written against the earlier placeholder theme) */
   --bg: var(--cream);

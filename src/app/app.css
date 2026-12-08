@@ -1,14 +1,33 @@
 .primary-button {
-  min-height: 44px;
-  min-width: 160px;
+  min-height: 54px;
+  min-width: 200px;
   padding: 0 1.5rem;
   border: 0;
   border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--blue);
+  color: var(--white);
   font: inherit;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-blue);
   cursor: pointer;
+}
+
+.primary-button:focus-visible,
+.button:focus-visible,
+.icon-button:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 2px;
+}
+
+.splash__tagline {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.splash__en {
+  font-weight: 600;
 }
 
 .cafe {
@@ -21,22 +40,59 @@
 .menu-toggle {
   align-self: flex-start;
   min-height: 44px;
-  margin: 0 1rem;
+  margin: 0.25rem 1rem;
   padding: 0 1rem;
-  border: 1px solid var(--muted);
-  border-radius: var(--radius);
-  background: transparent;
-  color: inherit;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--blue-soft);
+  color: var(--blue);
   font: inherit;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  cursor: pointer;
 }
 
+/* Illustrated menu tiles */
 .menu-card {
-  margin: 0.5rem 1rem;
-  padding: 0.75rem 1rem;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0.25rem 0;
+  padding: 0.5rem 1rem 0.75rem;
   list-style: none;
-  border: 1px solid var(--muted);
+  scrollbar-width: none;
+}
+
+.menu-tile {
+  flex: none;
+  width: 104px;
+  padding: 10px;
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.menu-tile:nth-child(even) .menu-tile__art {
+  background: var(--butter-soft);
+}
+
+.menu-tile__art {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+}
+
+.menu-tile__price {
+  display: block;
+  color: var(--mute);
+  font-weight: 600;
 }
 
 .error-state {
