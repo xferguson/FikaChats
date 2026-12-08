@@ -18,6 +18,9 @@ const word = z.string().min(1);
 
 export const Gender = z.enum(['common', 'neuter']); // en-ord / ett-ord
 
+/** What a menu item is, used by the goal generator (drinks and pastries). */
+export const ItemCategory = z.enum(['hot-drink', 'cold-drink', 'sweet', 'savoury']);
+
 export const NounEntry = z.strictObject({
   id,
   lemma: word,
@@ -34,6 +37,8 @@ export const NounEntry = z.strictObject({
    * e.g. kaffe is inflected "kaffet" but a cup is ordered as "en kaffe".
    */
   servingGender: Gender.optional(),
+  /** Menu category; only categorised nouns can appear on a generated menu. */
+  category: ItemCategory.optional(),
   glossEn: word,
   ...provenance,
 });
@@ -128,6 +133,7 @@ export const CorpusFile = z.strictObject({
   errors: z.array(z.strictObject({ text: word, expect: z.array(CorpusError).min(1) })).default([]),
 });
 
+export type ItemCategory = z.infer<typeof ItemCategory>;
 export type NounEntry = z.infer<typeof NounEntry>;
 export type AdjectiveEntry = z.infer<typeof AdjectiveEntry>;
 export type BaristaLine = z.infer<typeof BaristaLine>;
