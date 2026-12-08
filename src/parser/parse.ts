@@ -1,3 +1,4 @@
+import { checkAgreement } from '../grading/agreement';
 import type { ParseResult, ParsedIntent, Token } from '../engine/types';
 import { buildLexicon } from './lexicon';
 import { matchPattern } from './patterns';
@@ -13,7 +14,7 @@ const notUnderstood = (tokens: readonly Token[], reason: string): ParseResult =>
 /**
  * normalise → tokenise → lexicon → intent patterns. Pure and total: never throws.
  * Politeness/filler words ("tack") are tolerated anywhere by being ignored when matching.
- * `errors` is always empty in v0 (agreement checking is T2.1).
+ * Understood input is checked for gender, definiteness and number errors (T2.1).
  */
 export const parse: Parse = (input, ctx) => {
   const tokens = tokenise(input);
@@ -41,7 +42,12 @@ export const parse: Parse = (input, ctx) => {
 
   const expected = matched.find((m) => ctx.expectedIntents.includes(m.intent));
   if (expected !== undefined) {
-    return { kind: 'understood', intents: [expected], errors: [], tokens };
+    return {
+      kind: 'understood',
+      intents: [expected],
+      errors: checkAgreement(tokens, ctx.content),
+      tokens,
+    };
   }
   const [other] = matched;
   return notUnderstood(

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
 import type { AppUpdate } from '../pwa/useAppUpdate';
+import { loadContent } from '../content/load';
 import { App } from './App';
 
 const fakeUpdate = (overrides: Partial<AppUpdate> = {}): (() => AppUpdate) => {
@@ -16,10 +17,33 @@ const fakeUpdate = (overrides: Partial<AppUpdate> = {}): (() => AppUpdate) => {
 };
 
 describe('App (splash)', () => {
-  it('shows the app name and coming-soon message', () => {
+  it('shows the start screen with the app name', () => {
     render(<App useUpdate={fakeUpdate()} />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FikaChats');
-    expect(screen.getByText(/kommer snart/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
+  });
+
+  it('shows an error state when content fails validation', () => {
+    const bad = {
+      content: loadContent().content,
+      errors: [{ path: 'x', message: 'bad' }],
+      uncertain: [],
+    };
+    render(<App useUpdate={fakeUpdate()} loadContent={() => bad} />);
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+
+  it('plays a round and saves the result', () => {
+    const saveResult = vi.fn(() => ({ ok: true as const }));
+    const store = { loadResults: () => [], saveResult, loadFlags: () => [], saveFlag: vi.fn() };
+    render(<App useUpdate={fakeUpdate()} store={store} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    for (const line of ['Hej', 'Jag vill ha en kanelbulle', 'Jag betalar med kort']) {
+      fireEvent.input(screen.getByLabelText('Ditt svar'), { target: { value: line } });
+      fireEvent.click(screen.getByRole('button', { name: /skicka/i }));
+    }
+    expect(screen.getByRole('heading', { name: 'Klart!' })).toBeInTheDocument();
+    expect(saveResult).toHaveBeenCalledOnce();
   });
 
   it('shows the build info in the footer', () => {

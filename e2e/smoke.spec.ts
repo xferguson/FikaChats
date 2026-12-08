@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('splash page loads with name, message and build info', async ({ page }) => {
+test('start screen loads with name, start button and build info', async ({ page }) => {
   await page.goto('./');
   await expect(page).toHaveTitle('FikaChats');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('FikaChats');
-  await expect(page.getByText(/kommer snart/i)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toContainText(/^v\d+\.\d+\.\d+ · /);
 });
 
