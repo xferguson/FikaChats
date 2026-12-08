@@ -3,7 +3,20 @@
   "intent": "pay",
   "patterns": [
     "{method=kort}",
+    "{method=swish}",
     "jag betalar med {method=kort}",
-    "jag vill betala med {method=kort}"
+    "jag betalar med {method=swish}",
+    "jag betalar {method=kontant}",
+    "jag vill betala med {method=kort}",
+    "jag vill betala med {method=swish}",
+    "kan jag betala med {method=kort}",
+    "kan jag betala med {method=swish}",
+    "betala med {method=kort}",
+    "betala med {method=swish}",
+    "jag vill betala",
+    "får jag betala",
+    "kan jag få notan",
+    "hur mycket blir det",
+    "hur mycket kostar det"
   ]
 }

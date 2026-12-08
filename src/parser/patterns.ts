@@ -10,6 +10,7 @@ type Element =
   | { readonly kind: 'optional'; readonly word: string }
   | { readonly kind: 'filler' }
   | { readonly kind: 'item' }
+  | { readonly kind: 'items' }
   | { readonly kind: 'fixed'; readonly slot: string; readonly value: string };
 
 export const compilePattern = (pattern: string): readonly Element[] =>
@@ -20,6 +21,7 @@ export const compilePattern = (pattern: string): readonly Element[] =>
     .map((part): Element => {
       if (part === '*') return { kind: 'filler' };
       if (part === '{item}') return { kind: 'item' };
+      if (part === '{items}') return { kind: 'items' };
       const fixed = /^\{(\w+)=(.+)\}$/u.exec(part);
       if (fixed?.[1] !== undefined && fixed[2] !== undefined)
         return { kind: 'fixed', slot: fixed[1], value: fixed[2] };
@@ -45,6 +47,7 @@ const matchItem = (
   const first = norms[at];
   let quantity = 1;
   let nounAt = at;
+  let determined = false;
   if (first !== undefined && /^\d+$/u.test(first)) {
     quantity = Number(first);
     nounAt = at + 1;
@@ -54,13 +57,40 @@ const matchItem = (
     if (numeric !== undefined) {
       quantity = numeric;
       nounAt = at + 1;
+      determined = true;
     } else if (find(lexicon, first, 'article')) {
       nounAt = at + 1;
+      determined = true;
     }
   }
   const noun = find(lexicon, norms[nounAt], 'noun');
   if (noun === undefined) return undefined;
-  return { slot: { slot: 'item', value: noun.entryId, quantity }, used: nounAt + 1 - at };
+  // Container + substance ("ett glas vatten"): the substance is the item.
+  const substance = determined ? find(lexicon, norms[nounAt + 1], 'noun') : undefined;
+  const chosen = substance ?? noun;
+  return {
+    slot: { slot: 'item', value: chosen.entryId, quantity },
+    used: nounAt + (substance === undefined ? 1 : 2) - at,
+  };
+};
+
+/** `{items}`: one item, or several joined by "och". Returns every item and the tokens used. */
+const matchItems = (
+  norms: readonly string[],
+  at: number,
+  content: Content,
+  lexicon: Lexicon,
+): { readonly slots: readonly SlotValue[]; readonly used: number } | undefined => {
+  const slots: SlotValue[] = [];
+  let cursor = at;
+  for (;;) {
+    const item = matchItem(norms, cursor, content, lexicon);
+    if (item === undefined) return undefined;
+    slots.push(item.slot);
+    cursor += item.used;
+    if (norms[cursor] !== 'och') return { slots, used: cursor - at };
+    cursor += 1;
+  }
 };
 
 const matchFrom = (
@@ -97,6 +127,12 @@ const matchFrom = (
       if (item === undefined) return undefined;
       const result = rest(ei + 1, ti + item.used);
       return result && [item.slot, ...result];
+    }
+    case 'items': {
+      const items = matchItems(norms, ti, content, lexicon);
+      if (items === undefined) return undefined;
+      const result = rest(ei + 1, ti + items.used);
+      return result && [...items.slots, ...result];
     }
   }
 };
