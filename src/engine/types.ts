@@ -9,9 +9,9 @@
  *   - src/grading/*.ts         agreement + stars        (T2.1, T2.2)
  *   - src/storage/*.ts         persistence adapter      (T1.6)
  */
-import type { GrammarErrorType } from '../content/schema';
+import type { GrammarErrorType, ItemCategory } from '../content/schema';
 
-export type { GrammarErrorType };
+export type { GrammarErrorType, ItemCategory };
 
 /* ---------- Randomness (pure, state-passing) ---------- */
 
@@ -93,10 +93,18 @@ export interface MenuItem {
   readonly available: boolean;
 }
 
+/** Machine-checkable goal requirement: at least `quantity` items of `category`. */
+export interface GoalRequirement {
+  readonly category: ItemCategory;
+  readonly quantity: number;
+}
+
 export interface Goal {
   /** Short English task brief, e.g. "You have 80 kr. Get a hot drink and something sweet." */
   readonly briefEn: string;
   readonly budget?: number;
+  /** Present on generated goals (T3.1). */
+  readonly requirements?: readonly GoalRequirement[];
 }
 
 export interface Round {
