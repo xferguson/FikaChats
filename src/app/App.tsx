@@ -5,6 +5,7 @@ import { seedFromNumber } from '../engine/rng';
 import { summarise } from '../engine/round';
 import { cafeScenario } from '../engine/scenarios/cafe';
 import type { RoundResult } from '../engine/types';
+import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
@@ -15,7 +16,8 @@ import { currentBuild, formatBuildInfo } from './buildInfo';
 import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
 import { SettingsSheet } from './SettingsSheet';
-import { StartScreen } from './StartScreen';
+import { scenarioEntries } from '../engine/scenarios';
+import { ScenarioPicker } from '../ui/picker/ScenarioPicker';
 import './app.css';
 
 type Screen =
@@ -71,9 +73,10 @@ export const App = ({
           <p>Innehållet kunde inte laddas. Försök igen senare.</p>
         </main>
       ) : screen.name === 'start' ? (
-        <StartScreen
+        <ScenarioPicker
+          entries={scenarioEntries}
           playedCount={playedCount}
-          onStart={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       ) : screen.name === 'cafe' ? (
         <CafeScreen
@@ -82,8 +85,10 @@ export const App = ({
           parse={parse}
           scenario={cafeScenario}
           seed={screen.seed}
+          onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
           onComplete={(state) => {
-            const result = summarise(state, now());
+            const base = summarise(state, now());
+            const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
             store.saveResult(result);
             setPlayedCount(store.loadResults().length);
             setScreen({ name: 'end', result });
@@ -91,9 +96,9 @@ export const App = ({
         />
       ) : (
         <EndScreen
-          taskCompleted={screen.result.taskCompleted}
-          seed={screen.result.seed}
-          onAgain={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          result={screen.result}
+          onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
+          onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       )}
       <footer class="footer">{buildLabel}</footer>

@@ -13,9 +13,20 @@ export interface FlaggedInput {
   readonly flaggedAt: string;
 }
 
+/** A misunderstood input, logged for parser coverage work. */
+export interface MissedInput {
+  readonly text: string;
+  readonly scenarioId: string;
+  readonly beat: string;
+  readonly seed: string;
+  readonly missedAt: string;
+}
+
 export interface ProgressStore {
   readonly loadResults: () => readonly RoundResult[];
   readonly saveResult: (result: RoundResult) => void;
   readonly loadFlags: () => readonly FlaggedInput[];
   readonly saveFlag: (flag: FlaggedInput) => void;
+  readonly loadMisses?: () => readonly MissedInput[];
+  readonly saveMiss?: (miss: MissedInput) => void;
 }
