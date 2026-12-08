@@ -82,6 +82,7 @@ export const App = ({
           parse={parse}
           scenario={cafeScenario}
           seed={screen.seed}
+          onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
           onComplete={(state) => {
             const result = summarise(state, now());
             store.saveResult(result);

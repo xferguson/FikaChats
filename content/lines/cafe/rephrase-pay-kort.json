@@ -1,0 +1,10 @@
+{
+  "id": "rephrase-pay-kort",
+  "scenario": "cafe",
+  "beat": "rephrase-pay",
+  "sv": "Kort eller swish?",
+  "glossEn": "Card or Swish?",
+  "source": "Same text as content/lines/cafe/pay-prompt-kort.json (verification inherited from that entry)",
+  "confidence": "verified",
+  "notes": "Swedish text identical to existing entry pay-prompt-kort; no new Swedish claim. Beat-specific rephrase of the question."
+}

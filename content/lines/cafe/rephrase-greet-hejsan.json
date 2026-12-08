@@ -1,0 +1,10 @@
+{
+  "id": "rephrase-greet-hejsan",
+  "scenario": "cafe",
+  "beat": "rephrase-greet",
+  "sv": "Hejsan! Välkommen in.",
+  "glossEn": "Hello! Welcome in.",
+  "source": "Same text as content/lines/cafe/greet-hejsan.json (verification inherited from that entry)",
+  "confidence": "verified",
+  "notes": "Swedish text identical to existing entry greet-hejsan; no new Swedish claim. Beat-specific rephrase of the question."
+}
