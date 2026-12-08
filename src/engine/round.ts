@@ -52,8 +52,7 @@ const ORDER_INTENT = 'order';
 const ITEM_SLOT = 'item';
 
 /** Content beat whose lines open the given dialogue beat. */
-const lineBeat = (beat: string): string =>
-  CAFE_BEATS.find((b) => b.beat === beat)?.line ?? beat;
+const lineBeat = (beat: string): string => CAFE_BEATS.find((b) => b.beat === beat)?.line ?? beat;
 
 const baristaTurn = (
   content: Content,
@@ -61,7 +60,9 @@ const baristaTurn = (
   beat: string,
   rng: RngState,
 ): readonly Turn[] => {
-  const candidates = content.lines.filter((l) => l.scenario === scenarioId && l.beat === lineBeat(beat));
+  const candidates = content.lines.filter(
+    (l) => l.scenario === scenarioId && l.beat === lineBeat(beat),
+  );
   const [chosen] = pick(rng, candidates);
   return chosen ? [{ speaker: 'barista', text: chosen.sv, glossEn: chosen.glossEn }] : [];
 };
