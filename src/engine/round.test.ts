@@ -24,7 +24,9 @@ const content: Content = {
     line('order-1', 'order'),
     line('pay-1', 'pay'),
     line('bye-1', 'bye'),
-    line('clarify-1', 'clarify'),
+    line('clarify-1', 'not-understood'),
+    line('rephrase-1', 'rephrase-order'),
+    line('nudge-1', 'nudge-order'),
   ],
 };
 
@@ -93,7 +95,14 @@ describe('step', () => {
     expect(s1.misses).toBe(1);
     expect(s1.beat).toBe('order');
     expect(s1.turns.at(-1)).toMatchObject({ speaker: 'barista', text: 'sv-clarify-1' });
-    expect(step(s1, 'blah', deps).misses).toBe(2);
+    const s2 = step(s1, 'blah', deps);
+    expect(s2.misses).toBe(2);
+    expect(s2.turns.at(-1)?.text).toBe('sv-rephrase-1');
+    const s3 = step(s2, 'blah', deps);
+    expect(s3.turns.at(-1)).toMatchObject({ text: 'en-nudge-1', lang: 'en' });
+    const s4 = step(s3, 'Jag vill ha en kanelbulle', { ...deps, parse: () => notUnderstood });
+    expect(s4.misses).toBe(4);
+    expect(s4.turns.at(-1)?.text).toBe('en-nudge-1');
   });
 
   it('treats an understood but unexpected intent as a miss', () => {

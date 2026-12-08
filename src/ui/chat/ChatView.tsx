@@ -14,7 +14,7 @@ interface BubbleProps {
 function Bubble({ turn }: BubbleProps) {
   const [showGloss, setShowGloss] = useState(false);
   const text = (
-    <span lang="sv" class="bubble__text">
+    <span lang={turn.lang ?? 'sv'} class="bubble__text">
       {turn.text}
     </span>
   );
