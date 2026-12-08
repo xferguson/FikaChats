@@ -63,7 +63,7 @@
   ],
   "errors": [
     {
-      "text": "Jag tar ett stor",
+      "text": "Jag tar ett storlek",
       "expect": [
         {
           "type": "gender",
@@ -72,11 +72,11 @@
       ]
     },
     {
-      "text": "Jag vill ha ett liten",
+      "text": "Jag vill ha en storleken",
       "expect": [
         {
-          "type": "gender",
-          "word": "ett"
+          "type": "definiteness",
+          "word": "storleken"
         }
       ]
     }

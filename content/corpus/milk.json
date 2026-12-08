@@ -72,7 +72,7 @@
       ]
     },
     {
-      "text": "Jag vill ha mjölken",
+      "text": "Jag vill ha en mjölken",
       "expect": [
         {
           "type": "definiteness",
