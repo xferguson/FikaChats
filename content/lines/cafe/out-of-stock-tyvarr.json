@@ -4,7 +4,6 @@
   "beat": "out-of-stock",
   "sv": "Tyvärr, {item} är slut.",
   "glossEn": "Sorry, the {item} is sold out.",
-  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
-  "confidence": "uncertain",
-  "notes": "{item} is replaced by the noun's definite plural (or definite singular if it has none) from content/nouns. Please confirm idiom ('vara slut'), then set verified."
+  "source": "https://svenska.se/saol/?id=85882 (SAOL \"slut\", \"till ända, förbi\": \"maten är slut\"); the placeholder is filled with the definite form from content/nouns",
+  "confidence": "verified"
 }

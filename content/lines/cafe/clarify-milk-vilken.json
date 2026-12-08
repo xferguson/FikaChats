@@ -4,7 +4,7 @@
   "beat": "milk",
   "sv": "Vilken mjölk vill du ha?",
   "glossEn": "Which milk would you like?",
-  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
+  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
   "confidence": "uncertain",
-  "notes": "Common café phrasing written from the author's lexical knowledge; please confirm idiom, then set verified."
+  "notes": "The question \"Vilken mjölk vill du ha?\" is not attested as a phrase in SAOL or SO (svenska.se searches checked); the words are ordinary. A more usual café wording may exist; left uncertain until a source is found."
 }
