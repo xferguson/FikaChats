@@ -65,4 +65,28 @@ describe('App (splash)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sök efter uppdatering' }));
     expect(checkForUpdate).toHaveBeenCalledOnce();
   });
+
+  it('flags a rejected input and lists it under Parser-data', () => {
+    const flags: unknown[] = [];
+    const store = {
+      loadResults: () => [],
+      saveResult: vi.fn(),
+      loadFlags: () => flags as never,
+      saveFlag: (f: unknown) => {
+        flags.push(f);
+        return { ok: true as const };
+      },
+    };
+    render(<App useUpdate={fakeUpdate()} store={store} newSeed={() => 'SEED'} now={() => 'T'} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.input(screen.getByLabelText('Ditt svar'), { target: { value: 'qwxzy' } });
+    fireEvent.click(screen.getByRole('button', { name: /skicka/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Det var rätt!' }));
+    expect(flags).toEqual([
+      { text: 'qwxzy', scenarioId: 'cafe', beat: 'greet', seed: 'SEED', flaggedAt: 'T' },
+    ]);
+    fireEvent.click(screen.getByRole('button', { name: 'Inställningar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Parser-data' }));
+    expect(screen.getByRole('dialog', { name: 'Parser-data' })).toHaveTextContent('qwxzy');
+  });
 });
