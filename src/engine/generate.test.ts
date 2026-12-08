@@ -107,3 +107,57 @@ describe('goals', () => {
     expect(satisfies(order(2, 3), menu, goal, cats)).toBe(false);
   });
 });
+
+describe('generateRound edge cases', () => {
+  const categorisedNouns = content.nouns.filter((n) => n.category !== undefined);
+
+  it('returns undefined when fewer than 5 nouns are categorised', () => {
+    expect(
+      generateRound(rngFromSeed('X'), { ...content, nouns: categorisedNouns.slice(0, 4) }),
+    ).toBeUndefined();
+  });
+
+  it('returns undefined when no goal template fits the available categories', () => {
+    const onlyDrinks = categorisedNouns.map((n) => ({ ...n, category: 'cold-drink' as const }));
+    expect(generateRound(rngFromSeed('X'), { ...content, nouns: onlyDrinks })).toBeUndefined();
+  });
+
+  it('uses every category when all are present', () => {
+    const rich = categorisedNouns.map((n, i) => ({
+      ...n,
+      category: (['hot-drink', 'cold-drink', 'sweet', 'savoury'] as const)[i % 4],
+    }));
+    const kinds = new Set<string>();
+    for (let i = 0; i < 100; i++) {
+      const round = generateRound(rngFromSeed(seedFromNumber(i)), { ...content, nouns: rich });
+      expect(round).toBeDefined();
+      for (const r of round?.goal.requirements ?? []) kinds.add(r.category);
+    }
+    expect(kinds.size).toBe(4);
+  });
+});
+
+describe('goals edge cases', () => {
+  const menu = [{ nounId: 'a', price: 30, available: true }];
+  const cats = new Map<string, 'sweet'>([['a', 'sweet']]);
+
+  it('treats a goal without requirements or budget as trivially solvable', () => {
+    expect(isSolvable(menu, { briefEn: '' }, cats)).toBe(true);
+  });
+
+  it('is unsolvable when a required category is missing from the menu', () => {
+    const goal = { briefEn: '', requirements: [{ category: 'savoury' as const, quantity: 1 }] };
+    expect(cheapestCost(menu, goal, cats)).toBeUndefined();
+    expect(isSolvable(menu, goal, cats)).toBe(false);
+  });
+
+  it('rejects orders with unknown or uncategorised items', () => {
+    expect(satisfies([{ nounId: 'zzz', quantity: 1 }], menu, { briefEn: '' }, cats)).toBe(false);
+    const noCat = new Map<string, undefined>([['a', undefined]]);
+    expect(satisfies([{ nounId: 'a', quantity: 1 }], menu, { briefEn: '' }, noCat)).toBe(false);
+  });
+
+  it('accepts any budget when none is set', () => {
+    expect(satisfies([{ nounId: 'a', quantity: 9 }], menu, { briefEn: '' }, cats)).toBe(true);
+  });
+});
