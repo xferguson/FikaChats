@@ -8,6 +8,8 @@ import type { RoundResult, RoundState } from '../engine/types';
 import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
+import { useInstallHint } from '../pwa/install';
+import { InstallHint } from '../ui/install/InstallHint';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
 import { createProgressStore } from '../storage/progressStore';
@@ -50,6 +52,7 @@ export const App = ({
   now = () => new Date().toISOString(),
 }: AppProps) => {
   const pwa = useUpdate();
+  const install = useInstallHint(localStorage);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const loaded = useMemo(loadContent, [loadContent]);
   const store = useMemo(() => injectedStore ?? createProgressStore(localStorage), [injectedStore]);
@@ -63,6 +66,7 @@ export const App = ({
   return (
     <div class="app">
       <UpdateBanner needRefresh={pwa.needRefresh} onUpdate={pwa.update} onDismiss={pwa.dismiss} />
+      <InstallHint kind={install.kind} onInstall={install.install} onDismiss={install.dismiss} />
       <header class="topbar">
         <button
           type="button"
