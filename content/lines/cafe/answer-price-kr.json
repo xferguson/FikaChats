@@ -1,0 +1,10 @@
+{
+  "id": "answer-price-kr",
+  "scenario": "cafe",
+  "beat": "answer-price",
+  "sv": "{item} kostar {price} kr.",
+  "glossEn": "{item} costs {price} kr.",
+  "source": "Standard service phrase; svenska.se entries are not retrievable (JS-rendered) in the authoring session, so not checked",
+  "confidence": "uncertain",
+  "notes": "Needs a SAOL/svenska.se spot-check (kosta)."
+}
