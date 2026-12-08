@@ -24,7 +24,7 @@ test('play a full café round, then the result persists across reload', async ({
 });
 
 test('gibberish gets a clarification and the round continues', async ({ page }) => {
-  await page.goto('./?seed=P6');
+  await page.goto('./?seed=PA');
   await page.getByRole('button', { name: 'Start' }).click();
   await say(page, 'Hej');
   await say(page, 'qwxzy');

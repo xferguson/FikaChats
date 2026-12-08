@@ -24,6 +24,8 @@ export interface ScenarioBeat {
   readonly beat: string;
   /** Intent the learner must express to leave this beat. */
   readonly intent: string;
+  /** Content beat holding the barista line that opens this beat (defaults to `beat`). */
+  readonly line?: string;
 }
 
 export interface Scenario {
@@ -40,8 +42,8 @@ export interface StepDeps {
 /** The café dialogue flow. After the last beat the round completes. */
 export const CAFE_BEATS: readonly ScenarioBeat[] = [
   { beat: 'greet', intent: 'greet' },
-  { beat: 'order', intent: 'order' },
-  { beat: 'pay', intent: 'pay' },
+  { beat: 'order', intent: 'order', line: 'order-prompt' },
+  { beat: 'pay', intent: 'pay', line: 'pay-prompt' },
 ];
 
 const CLOSING_BEAT = 'bye';
@@ -49,13 +51,18 @@ const DONE_BEAT = 'done';
 const ORDER_INTENT = 'order';
 const ITEM_SLOT = 'item';
 
+/** Content beat whose lines open the given dialogue beat. */
+const lineBeat = (beat: string): string => CAFE_BEATS.find((b) => b.beat === beat)?.line ?? beat;
+
 const baristaTurn = (
   content: Content,
   scenarioId: string,
   beat: string,
   rng: RngState,
 ): readonly Turn[] => {
-  const candidates = content.lines.filter((l) => l.scenario === scenarioId && l.beat === beat);
+  const candidates = content.lines.filter(
+    (l) => l.scenario === scenarioId && l.beat === lineBeat(beat),
+  );
   const [chosen] = pick(rng, candidates);
   return chosen ? [{ speaker: 'barista', text: chosen.sv, glossEn: chosen.glossEn }] : [];
 };
