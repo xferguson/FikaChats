@@ -6,6 +6,7 @@ import type { RoundState } from '../engine/types';
 import type { MissedInput } from '../storage/types';
 import type { Parse } from '../parser/types';
 import { ChatView, Composer, TaskBrief } from '../ui/chat';
+import { FlagButton } from '../ui/debug/FlagButton';
 
 export interface CafeScreenProps {
   readonly content: Content;
@@ -14,6 +15,8 @@ export interface CafeScreenProps {
   readonly seed: string;
   /** Called once with the final state when the round completes. */
   readonly onComplete: (state: RoundState) => void;
+  /** Called when the learner flags a "Förlåt?" reply as wrongly rejecting valid Swedish. */
+  readonly onFlag?: (input: { readonly text: string; readonly beat: string }) => void;
   /** Called for every misunderstood input (logged for parser coverage work). */
   readonly onMiss?: (miss: Omit<MissedInput, 'missedAt'>) => void;
 }
@@ -24,6 +27,7 @@ export const CafeScreen = ({
   scenario,
   seed,
   onComplete,
+  onFlag,
   onMiss,
 }: CafeScreenProps) => {
   const [state, setState] = useState<RoundState>(() =>
@@ -42,6 +46,10 @@ export const CafeScreen = ({
     }
     if (next.status === 'completed') onComplete(next);
   };
+
+  // A miss means the last step rejected the learner's input (the barista replies "Förlåt?").
+  const lastLearner = [...state.turns].reverse().find((t) => t.speaker === 'learner');
+  const flaggable = onFlag !== undefined && state.misses > 0 ? lastLearner?.text : undefined;
 
   return (
     <main class="cafe">
@@ -66,6 +74,12 @@ export const CafeScreen = ({
         </ul>
       ) : null}
       <ChatView turns={state.turns} />
+      {flaggable !== undefined ? (
+        <FlagButton
+          key={state.turns.length}
+          onFlag={() => onFlag?.({ text: flaggable, beat: state.beat })}
+        />
+      ) : null}
       <Composer onSubmit={submit} disabled={state.status === 'completed'} />
     </main>
   );

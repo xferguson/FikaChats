@@ -50,4 +50,13 @@ describe('SettingsSheet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Stäng' }));
     expect(onClose).toHaveBeenCalledOnce();
   });
+
+  it('offers a Parser-data entry only when a handler is provided', () => {
+    const onOpenParserData = vi.fn();
+    const { rerender } = render(<SettingsSheet {...baseProps} />);
+    expect(screen.queryByRole('button', { name: 'Parser-data' })).not.toBeInTheDocument();
+    rerender(<SettingsSheet {...baseProps} onOpenParserData={onOpenParserData} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Parser-data' }));
+    expect(onOpenParserData).toHaveBeenCalledOnce();
+  });
 });
