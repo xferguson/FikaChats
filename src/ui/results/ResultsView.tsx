@@ -20,9 +20,7 @@ export const ResultsView = ({ result, onRetry, onNewRound }: ResultsViewProps) =
     ) : (
       <ul class="results__errors" aria-label="Fel">
         {result.errors.map((e, i) => (
-          <li key={`${e.type}-${e.word}-${i}`}>
-            {e.type}: <span lang="sv">{e.word}</span>
-          </li>
+          <li key={`${e.type}-${e.word}-${i}`}>{`${e.type}: ${e.word}`}</li>
         ))}
       </ul>
     )}
