@@ -1,0 +1,177 @@
+{
+  "id": "order-adjectives",
+  "intent": "order",
+  "accept": [
+    {
+      "text": "Jag vill ha en stor kaffe",
+      "note": "en-word + common adjective"
+    },
+    {
+      "text": "Jag vill ha en liten kaffe",
+      "note": "liten (common)"
+    },
+    {
+      "text": "Jag vill ha ett stort glas juice",
+      "note": "ett-word + neuter adjective"
+    },
+    {
+      "text": "Jag vill ha ett litet glas vatten",
+      "note": "litet (neuter)"
+    },
+    {
+      "text": "Jag vill ha en varm kopp te",
+      "note": "varm + en kopp"
+    },
+    {
+      "text": "Kan jag få en kall juice?",
+      "note": "kall (common)"
+    },
+    {
+      "text": "Kan jag få ett kallt glas mjölk?",
+      "note": "kallt (neuter)"
+    },
+    {
+      "text": "Jag tar en söt kanelbulle",
+      "note": "söt (common)"
+    },
+    {
+      "text": "Jag tar en glutenfri muffin",
+      "note": "glutenfri (common)"
+    },
+    {
+      "text": "Kan jag få ett glutenfritt bröd?",
+      "note": "glutenfritt (neuter)"
+    },
+    {
+      "text": "Jag vill ha en vegansk kaka",
+      "note": "vegansk (common)"
+    },
+    {
+      "text": "Jag tar två stora kanelbullar",
+      "note": "plural adjective stora"
+    },
+    {
+      "text": "Jag vill ha två små kakor",
+      "note": "plural adjective små"
+    },
+    {
+      "text": "Kan jag få en latte med laktosfri mjölk?",
+      "note": "laktosfri mjölk"
+    },
+    {
+      "text": "Kan jag få en kaffe med havremjölk, tack?",
+      "note": "havremjölk"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Stor kaffe varm söt",
+      "note": "adjectives with no sentence"
+    },
+    {
+      "text": "Hur varmt är det idag?",
+      "note": "weather small talk"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Jag vill ha en stort kaffe",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "stort"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha ett stor glas juice",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "stor"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha en litet kaffe",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "litet"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha ett liten glas vatten",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "liten"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få en kallt juice?",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "kallt"
+        }
+      ]
+    },
+    {
+      "text": "Kan jag få ett kall glas mjölk?",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "kall"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar en glutenfritt muffin",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "glutenfritt"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar ett glutenfri bröd",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "glutenfri"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha en veganskt kaka",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "veganskt"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar två stor kanelbullar",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "stor"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha två liten kakor",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "liten"
+        }
+      ]
+    }
+  ]
+}

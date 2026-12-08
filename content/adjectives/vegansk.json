@@ -1,0 +1,13 @@
+{
+  "id": "vegansk",
+  "lemma": "vegansk",
+  "forms": {
+    "common": "vegansk",
+    "neuter": "veganskt",
+    "pluralOrDefinite": "veganska"
+  },
+  "glossEn": "vegan (adjective)",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Adjectives in -sk take -t in neuter; check that \"vegansk\" is the preferred form over \"vegan\" (both occur)."
+}
