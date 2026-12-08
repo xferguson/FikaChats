@@ -63,3 +63,39 @@ test('service worker registers and the app works offline', async ({ page, contex
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('FikaChats');
   await context.setOffline(false);
 });
+
+test('maskable icon artwork stays inside the 80% safe zone', async ({ page, request }) => {
+  await page.goto('./');
+  const url = new URL('icons/icon-maskable-512.png', page.url()).toString();
+  const body = (await (await request.get(url)).body()).toString('base64');
+  const bad = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext('2d');
+    if (!ctx) throw new Error('no 2d context');
+    ctx.drawImage(img, 0, 0);
+    const n = img.width;
+    const lo = Math.round(n * 0.1);
+    const hi = n - lo;
+    const failures: string[] = [];
+    // Walk the square ring at the edge of the safe zone; it must be plain background (blue).
+    for (let t = lo; t <= hi; t += 8) {
+      for (const [x, y] of [
+        [t, lo],
+        [t, hi],
+        [lo, t],
+        [hi, t],
+      ] as const) {
+        const [r = 0, g = 0, b = 0] = ctx.getImageData(x, y, 1, 1).data;
+        const isBackground = b > 140 && b > r + 60 && Math.abs(r - 0x2a) < 24;
+        if (!isBackground) failures.push(`${x},${y}:${r},${g},${b}`);
+      }
+    }
+    return failures;
+  }, body);
+  expect(bad).toEqual([]);
+});
