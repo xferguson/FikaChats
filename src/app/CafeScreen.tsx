@@ -6,6 +6,7 @@ import type { RoundState } from '../engine/types';
 import type { MissedInput } from '../storage/types';
 import type { Parse } from '../parser/types';
 import { ChatView, Composer, TaskBrief } from '../ui/chat';
+import { CupArt } from './CupArt';
 import { FlagButton } from '../ui/debug/FlagButton';
 
 export interface CafeScreenProps {
@@ -67,8 +68,11 @@ export const CafeScreen = ({
           {state.round.menu
             .filter((m) => m.available)
             .map((m) => (
-              <li key={m.nounId}>
-                {lemma(m.nounId)} — {m.price} kr
+              <li key={m.nounId} class="menu-tile">
+                <span class="menu-tile__art" aria-hidden="true">
+                  <CupArt />
+                </span>
+                {lemma(m.nounId)} <span class="menu-tile__price">{m.price} kr</span>
               </li>
             ))}
         </ul>

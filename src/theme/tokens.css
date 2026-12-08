@@ -1,0 +1,47 @@
+/*
+ * Design tokens for direction F ("E in D's palette", mockups/M1/f-swedish).
+ * Single source of truth for the theme: every screen should use these custom properties.
+ * Text/background pairs are checked for WCAG AA in contrast.test.ts.
+ */
+:root {
+  /* Palette */
+  --white: #ffffff;
+  --sky: #eef4fb;
+  --sky-deep: #e8f0f9;
+  --cream: #fffdf7;
+  --navy: #23395d;
+  --mute: #5d6c82;
+  --blue: #1f5fa8;
+  --blue-deep: #184d8a;
+  --blue-soft: #d9e8f8;
+  --flag: #fecc02;
+  --butter: #f6d36b;
+  --butter-soft: #fff4cc;
+  --blush: #f6c9bd;
+  --gold-text: #7a5c00;
+  --danger: #a3302a;
+
+  /* Elevation (soft shadows, no outlines) */
+  --shadow: 0 6px 18px rgb(35 57 93 / 10%);
+  --shadow-up: 0 -6px 18px rgb(35 57 93 / 8%);
+  --shadow-blue: 0 6px 16px rgb(31 95 168 / 30%);
+  --shadow-flag: 0 4px 12px rgb(254 204 2 / 45%);
+
+  /* Shape */
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font:
+    ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  /* Semantic aliases (kept for screens written against the earlier placeholder theme) */
+  --bg: var(--cream);
+  --fg: var(--navy);
+  --muted: var(--mute);
+  --accent: var(--blue);
+  --accent-fg: var(--white);
+  --page-gradient: linear-gradient(180deg, var(--sky) 0%, var(--cream) 70%);
+}
