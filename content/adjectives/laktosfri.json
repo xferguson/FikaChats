@@ -1,0 +1,13 @@
+{
+  "id": "laktosfri",
+  "lemma": "laktosfri",
+  "forms": {
+    "common": "laktosfri",
+    "neuter": "laktosfritt",
+    "pluralOrDefinite": "laktosfria"
+  },
+  "glossEn": "lactose-free",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Compound adjective in -fri; neuter \"-fritt\" assumed by analogy."
+}

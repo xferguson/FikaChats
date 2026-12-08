@@ -1,0 +1,15 @@
+{
+  "id": "servett",
+  "lemma": "servett",
+  "gender": "common",
+  "forms": {
+    "indefSg": "servett",
+    "defSg": "servetten",
+    "indefPl": "servetter",
+    "defPl": "servetterna"
+  },
+  "glossEn": "napkin",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "soppa",
+  "lemma": "soppa",
+  "gender": "common",
+  "forms": {
+    "indefSg": "soppa",
+    "defSg": "soppan",
+    "indefPl": "soppor",
+    "defPl": "sopporna"
+  },
+  "glossEn": "soup",
+  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
+  "confidence": "uncertain",
+  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+}
