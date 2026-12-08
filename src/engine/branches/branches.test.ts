@@ -22,8 +22,8 @@ const content: Content = {
   ...miniContent,
   lines: [
     line('greet-1', 'greet'),
-    line('order-1', 'order'),
-    line('pay-1', 'pay'),
+    line('order-1', 'order-prompt'),
+    line('pay-1', 'pay-prompt'),
     line('bye-1', 'bye'),
     line('clarify-1', 'not-understood'),
     line('size-1', 'size'),
