@@ -35,7 +35,12 @@ describe('ScenarioPicker', () => {
       completedAt: '2026-01-01T00:00:00Z',
     });
     const { unmount } = render(
-      <ScenarioPicker entries={entries} playedCount={2} results={[round('1'), round('2')]} onPick={vi.fn()} />,
+      <ScenarioPicker
+        entries={entries}
+        playedCount={2}
+        results={[round('1'), round('2')]}
+        onPick={vi.fn()}
+      />,
     );
     expect(screen.queryByText('Bemästrad')).not.toBeInTheDocument();
     expect(screen.getByText('2 av 3 fullpoängsrundor')).toBeInTheDocument();
