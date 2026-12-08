@@ -1,0 +1,10 @@
+{
+  "id": "price-kronor",
+  "scenario": "cafe",
+  "beat": "price",
+  "sv": "{price} kronor",
+  "glossEn": "{price} kronor (price phrase, plural)",
+  "source": "Plural of krona is kronor (SAOL). Not yet checked on svenska.se in this session (lookup returned no readable entry); please verify.",
+  "confidence": "uncertain",
+  "notes": "Price phrase template: {price} is replaced by the digits; used when the amount is not 1. Fills {price} in the total lines."
+}
