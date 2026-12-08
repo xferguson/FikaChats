@@ -5,8 +5,14 @@
  */
 import type { RoundResult } from '../engine/types';
 import { STORAGE_PREFIX } from './clearAppData';
-import { CURRENT_VERSION, EnvelopeSchema, FlagsSchema, ResultsSchema } from './schemas';
-import type { FlaggedInput, ProgressStore } from './types';
+import {
+  CURRENT_VERSION,
+  EnvelopeSchema,
+  FlagsSchema,
+  MissesSchema,
+  ResultsSchema,
+} from './schemas';
+import type { FlaggedInput, MissedInput, ProgressStore } from './types';
 
 export type StoreResult =
   | { readonly ok: true }
@@ -16,6 +22,8 @@ export type StoreResult =
 export interface SafeProgressStore extends ProgressStore {
   readonly saveResult: (result: RoundResult) => StoreResult;
   readonly saveFlag: (flag: FlaggedInput) => StoreResult;
+  readonly loadMisses: () => readonly MissedInput[];
+  readonly saveMiss: (miss: MissedInput) => StoreResult;
 }
 
 /** Migration from version N to N+1, keyed by N. Pure. */
@@ -44,6 +52,7 @@ const MIGRATIONS: Migrations = {};
 
 const RESULTS_KEY = `${STORAGE_PREFIX}results`;
 const FLAGS_KEY = `${STORAGE_PREFIX}flags`;
+const MISSES_KEY = `${STORAGE_PREFIX}misses`;
 
 interface Schema<T> {
   readonly safeParse: (
@@ -113,4 +122,13 @@ export const createProgressStore = (storage: Storage): SafeProgressStore => ({
       /* best effort */
     }
   },
+  clearMisses: () => {
+    try {
+      storage.removeItem(MISSES_KEY);
+    } catch {
+      /* best effort */
+    }
+  },
+  loadMisses: () => readList<MissedInput>(storage, MISSES_KEY, MissesSchema),
+  saveMiss: (miss) => append<MissedInput>(storage, MISSES_KEY, MissesSchema, miss),
 });

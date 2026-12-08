@@ -5,12 +5,13 @@ import { seedFromNumber } from '../engine/rng';
 import { summarise } from '../engine/round';
 import { cafeScenario } from '../engine/scenarios/cafe';
 import type { RoundResult } from '../engine/types';
+import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
 import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
 import { createProgressStore } from '../storage/progressStore';
-import type { FlaggedInput, ProgressStore } from '../storage/types';
+import type { FlaggedInput, MissedInput, ProgressStore } from '../storage/types';
 import { currentBuild, formatBuildInfo } from './buildInfo';
 import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
@@ -50,6 +51,7 @@ export const App = ({
   const loaded = useMemo(loadContent, [loadContent]);
   const store = useMemo(() => injectedStore ?? createProgressStore(localStorage), [injectedStore]);
   const [parserDataOpen, setParserDataOpen] = useState(false);
+  const [misses, setMisses] = useState<readonly MissedInput[]>(() => store.loadMisses?.() ?? []);
   const [flags, setFlags] = useState<readonly FlaggedInput[]>(() => store.loadFlags());
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
   const [playedCount, setPlayedCount] = useState(() => store.loadResults().length);
@@ -95,8 +97,10 @@ export const App = ({
             });
             setFlags(store.loadFlags());
           }}
+          onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
           onComplete={(state) => {
-            const result = summarise(state, now());
+            const base = summarise(state, now());
+            const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
             store.saveResult(result);
             setPlayedCount(store.loadResults().length);
             setScreen({ name: 'end', result });
@@ -104,9 +108,9 @@ export const App = ({
         />
       ) : (
         <EndScreen
-          taskCompleted={screen.result.taskCompleted}
-          seed={screen.result.seed}
-          onAgain={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          result={screen.result}
+          onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
+          onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
       )}
       <footer class="footer">{buildLabel}</footer>
@@ -118,6 +122,7 @@ export const App = ({
         onClearData={() => clearAppData(localStorage)}
         onOpenParserData={() => {
           setFlags(store.loadFlags());
+          setMisses(store.loadMisses?.() ?? []);
           setSettingsOpen(false);
           setParserDataOpen(true);
         }}
@@ -126,10 +131,13 @@ export const App = ({
       <ParserDataSheet
         open={parserDataOpen}
         flags={flags}
+        misses={misses}
         onClose={() => setParserDataOpen(false)}
         onClear={() => {
           store.clearFlags?.();
+          store.clearMisses?.();
           setFlags(store.loadFlags());
+          setMisses(store.loadMisses?.() ?? []);
         }}
         copy={(text) => navigator.clipboard.writeText(text)}
       />

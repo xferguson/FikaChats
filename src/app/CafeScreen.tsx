@@ -3,6 +3,7 @@ import type { Content } from '../content/validate';
 import { rngFromSeed } from '../engine/rng';
 import { type Scenario, startRound, step } from '../engine/round';
 import type { RoundState } from '../engine/types';
+import type { MissedInput } from '../storage/types';
 import type { Parse } from '../parser/types';
 import { ChatView, Composer, TaskBrief } from '../ui/chat';
 import { FlagButton } from '../ui/debug/FlagButton';
@@ -16,6 +17,8 @@ export interface CafeScreenProps {
   readonly onComplete: (state: RoundState) => void;
   /** Called when the learner flags a "Förlåt?" reply as wrongly rejecting valid Swedish. */
   readonly onFlag?: (input: { readonly text: string; readonly beat: string }) => void;
+  /** Called for every misunderstood input (logged for parser coverage work). */
+  readonly onMiss?: (miss: Omit<MissedInput, 'missedAt'>) => void;
 }
 
 export const CafeScreen = ({
@@ -25,6 +28,7 @@ export const CafeScreen = ({
   seed,
   onComplete,
   onFlag,
+  onMiss,
 }: CafeScreenProps) => {
   const [state, setState] = useState<RoundState>(() =>
     startRound(scenario, rngFromSeed(seed), content),
@@ -37,6 +41,9 @@ export const CafeScreen = ({
   const submit = (text: string) => {
     const next = step(state, text, { parse, content });
     setState(next);
+    if (next.misses > state.misses) {
+      onMiss?.({ text: text.trim(), scenarioId: state.round.scenarioId, beat: state.beat, seed });
+    }
     if (next.status === 'completed') onComplete(next);
   };
 
