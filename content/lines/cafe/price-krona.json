@@ -4,7 +4,7 @@
   "beat": "price-one",
   "sv": "{price} krona",
   "glossEn": "{price} krona (price phrase, singular)",
-  "source": "Singular krona (SAOL). Not yet checked on svenska.se in this session; please verify.",
-  "confidence": "uncertain",
+  "source": "SAOL https://svenska.se/saol/?id=47996&sok=krona: en krona (sense \"myntenheten i bl.a. Sverige\"), singular used for exactly 1",
+  "confidence": "verified",
   "notes": "Price phrase template, used only when the amount is exactly 1."
 }
