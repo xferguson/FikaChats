@@ -6,7 +6,7 @@ const say = async (page: Page, text: string) => {
 };
 
 test('play a full café round, then the result persists across reload', async ({ page }) => {
-  await page.goto('./?seed=P2');
+  await page.goto('./?seed=P6');
   await expect(page.getByText('Spelade rundor: 0')).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
 
@@ -24,7 +24,7 @@ test('play a full café round, then the result persists across reload', async ({
 });
 
 test('gibberish gets a clarification and the round continues', async ({ page }) => {
-  await page.goto('./?seed=P2');
+  await page.goto('./?seed=P6');
   await page.getByRole('button', { name: 'Start' }).click();
   await say(page, 'Hej');
   await say(page, 'qwxzy');
