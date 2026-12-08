@@ -10,12 +10,13 @@ Intents not in `ctx.expectedIntents` are `not-understood`. `errors` is always `[
 Patterns live in `content/patterns/*.json` (`{ id, intent, patterns: string[] }`). A pattern is
 space-separated elements matched against the whole normalised utterance (lower-case, no punctuation):
 
-| Element          | Meaning                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------ |
-| `word`           | that exact word                                                                                        |
-| `[word]`         | optional word                                                                                          |
-| `*`              | filler: zero or more arbitrary words                                                                   |
-| `{item}`         | optional article/numeral/digits then any noun form; slot `item` = noun id, with `quantity` (default 1) |
-| `{slot=literal}` | the word `literal`; emits slot `slot` with value `literal` (e.g. `{method=kort}`)                      |
+| Element          | Meaning                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `word`           | that exact word                                                                                                                                                        |
+| `[word]`         | optional word                                                                                                                                                          |
+| `*`              | filler: zero or more arbitrary words                                                                                                                                   |
+| `{item}`         | optional article/numeral/digits then any noun form; slot `item` = noun id, with `quantity` (default 1). Container + substance ("ett glas vatten") yields the substance |
+| `{items}`        | one `{item}` or several joined by `och`; one `item` slot each                                                                                                          |
+| `{slot=literal}` | the word `literal`; emits slot `slot` with value `literal` (e.g. `{method=kort}`)                                                                                      |
 
 The first matching pattern per intent wins. Agreement (e.g. `en` vs `ett`) is not checked here (T2.1).
