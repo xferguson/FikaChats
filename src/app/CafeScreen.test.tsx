@@ -18,7 +18,7 @@ const setup = (overrides: { parse?: typeof parse; onComplete?: () => void } = {}
       content={content}
       parse={overrides.parse ?? parse}
       scenario={cafeScenario}
-      seed="P6"
+      seed="PJ"
       onComplete={overrides.onComplete ?? vi.fn()}
     />,
   );

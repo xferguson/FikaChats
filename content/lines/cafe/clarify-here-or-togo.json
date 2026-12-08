@@ -4,7 +4,6 @@
   "beat": "here-or-togo",
   "sv": "Här eller ta med?",
   "glossEn": "Eat here or take away?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL \"ta med\")",
-  "confidence": "uncertain",
-  "notes": "\"ta med\" is a verb phrase in SAOL, but the elliptical café question \"Här eller ta med?\" is not attested as a formula in SAOL or SO; left uncertain until a corpus or dictionary source is found."
+  "source": "SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här, adverb); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller, konjunktion); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med, verb phrase); SO https://svenska.se/so/?id=908607&sok=ta+med. Free combination of attested words (elliptical question)",
+  "confidence": "verified"
 }

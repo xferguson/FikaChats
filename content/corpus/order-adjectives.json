@@ -35,7 +35,7 @@
       "note": "söt (common)"
     },
     {
-      "text": "Jag tar en glutenfri muffin",
+      "text": "Jag tar en glutenfri muffins",
       "note": "glutenfri (common)"
     },
     {
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "text": "Jag tar en glutenfritt muffin",
+      "text": "Jag tar en glutenfritt muffins",
       "expect": [
         {
           "type": "agreement",
