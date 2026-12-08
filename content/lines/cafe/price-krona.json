@@ -1,0 +1,10 @@
+{
+  "id": "price-krona",
+  "scenario": "cafe",
+  "beat": "price-one",
+  "sv": "{price} krona",
+  "glossEn": "{price} krona (price phrase, singular)",
+  "source": "Singular krona (SAOL). Not yet checked on svenska.se in this session; please verify.",
+  "confidence": "uncertain",
+  "notes": "Price phrase template, used only when the amount is exactly 1."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ask-have",
+  "intent": "ask-have",
+  "patterns": [
+    "har ni {item}",
+    "har ni {diet=glutenfritt}",
+    "har ni något {diet=glutenfritt}",
+    "finns det {item}",
+    "finns det {diet=glutenfritt}",
+    "finns det något {diet=glutenfritt}"
+  ]
+}
