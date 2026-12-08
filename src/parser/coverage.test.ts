@@ -96,6 +96,10 @@ describe('parser coverage on real content', () => {
     });
   }
 
+  it('gates accept rate at >= 85% (T3.6 raised it from 80%)', () => {
+    expect(MIN_ACCEPT_RATE).toBeGreaterThanOrEqual(0.85);
+  });
+
   it(`accepts at least ${MIN_ACCEPT_RATE * 100}% of correct phrases`, () => {
     expect(
       report.accept.rate,
