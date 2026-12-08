@@ -1,0 +1,9 @@
+{
+  "id": "clarify-here-or-togo-ata",
+  "scenario": "cafe",
+  "beat": "here-or-togo",
+  "sv": "Vill du äta här eller ta med?",
+  "glossEn": "Do you want to eat here or take away?",
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=113064&sok=%C3%A4ta (äta); SO https://svenska.se/so/?id=402888&sok=%C3%A4ta; SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med). Free combination of attested words",
+  "confidence": "verified"
+}

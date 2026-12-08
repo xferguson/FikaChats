@@ -5,12 +5,12 @@ const say = async (page: Page, text: string) => {
   await page.getByRole('button', { name: 'Skicka' }).click();
 };
 
-// Seed E34 (found by searching seeds against the engine): the first item ordered is sold out and
+// Seed E45 (found by searching seeds against the engine): the first item ordered is sold out and
 // the second order is followed by the "anything else?" clarifying question.
 test('full information-gap round: price question, sold out, order for two, clarify, pay, results', async ({
   page,
 }) => {
-  await page.goto('./?seed=E34');
+  await page.goto('./?seed=E45');
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByText('Uppdrag')).toBeVisible();
   const conversation = page.getByRole('list', { name: 'Samtal' });

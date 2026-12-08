@@ -1,0 +1,84 @@
+{
+  "id": "yes-no",
+  "intent": "yes-no",
+  "accept": [
+    {
+      "text": "Ja",
+      "note": "Yes"
+    },
+    {
+      "text": "Ja tack",
+      "note": "Yes please"
+    },
+    {
+      "text": "Ja, tack",
+      "note": "Yes please with comma"
+    },
+    {
+      "text": "Jo",
+      "note": "Yes to a negative question"
+    },
+    {
+      "text": "Nej",
+      "note": "No"
+    },
+    {
+      "text": "Nej tack",
+      "note": "No thanks"
+    },
+    {
+      "text": "Nej, tack",
+      "note": "No thanks with comma"
+    },
+    {
+      "text": "Det var allt",
+      "note": "That was all"
+    },
+    {
+      "text": "Det är allt",
+      "note": "That is all"
+    },
+    {
+      "text": "Allt",
+      "note": "All"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "Yes please",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Det var alla",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "alla"
+        }
+      ]
+    },
+    {
+      "text": "Det är all",
+      "expect": [
+        {
+          "type": "agreement",
+          "word": "all"
+        }
+      ]
+    }
+  ]
+}

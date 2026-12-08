@@ -8,6 +8,8 @@ const files = import.meta.glob<unknown>('/content/corpus/*.json', {
 });
 
 const INTENTS = ['greet', 'order', 'pay'] as const;
+/** Slice-3 intents (T3.6). */
+const SLICE3 = ['size', 'here-or-togo', 'milk', 'yes-no', 'ask-price', 'ask-have'] as const;
 
 const corpus = (intent: string): CorpusFile => {
   const entry = Object.entries(files).find(([path]) => path.endsWith(`/${intent}.json`));
@@ -41,5 +43,24 @@ describe('parser corpus counts', () => {
     const c = corpus(intent);
     const texts = [...c.accept, ...c.reject, ...c.errors].map((e) => e.text.toLowerCase());
     expect(new Set(texts).size).toBe(texts.length);
+  });
+
+  describe('slice-3 intents (T3.6)', () => {
+    it.each(SLICE3)('%s id and intent match the file name', (intent) => {
+      const c = corpus(intent);
+      expect(c.id).toBe(intent);
+      expect(c.intent).toBe(intent);
+    });
+    it.each(SLICE3)('%s has >=8 accept, >=3 reject and >=2 error entries', (intent) => {
+      const c = corpus(intent);
+      expect(c.accept.length).toBeGreaterThanOrEqual(8);
+      expect(c.reject.length).toBeGreaterThanOrEqual(3);
+      expect(c.errors.length).toBeGreaterThanOrEqual(2);
+    });
+    it.each(SLICE3)('%s has no duplicate texts', (intent) => {
+      const c = corpus(intent);
+      const texts = [...c.accept, ...c.reject, ...c.errors].map((e) => e.text.toLowerCase());
+      expect(new Set(texts).size).toBe(texts.length);
+    });
   });
 });

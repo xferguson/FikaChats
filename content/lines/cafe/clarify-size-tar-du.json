@@ -1,0 +1,9 @@
+{
+  "id": "clarify-size-tar-du",
+  "scenario": "cafe",
+  "beat": "size",
+  "sv": "Vilken storlek tar du?",
+  "glossEn": "Which size do you take?",
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=95687&sok=ta (ta: tar). Free combination of attested words",
+  "confidence": "verified"
+}

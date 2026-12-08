@@ -1,0 +1,84 @@
+{
+  "id": "ask-price",
+  "intent": "ask-price",
+  "accept": [
+    {
+      "text": "Vad kostar kaffet?",
+      "note": "Vad kostar + definite"
+    },
+    {
+      "text": "Vad kostar en kanelbulle?",
+      "note": "Vad kostar + en-word"
+    },
+    {
+      "text": "Vad kostar ett bröd?",
+      "note": "Vad kostar + ett-word"
+    },
+    {
+      "text": "Vad kostar juicen?",
+      "note": "Vad kostar + definite"
+    },
+    {
+      "text": "Hur mycket kostar en kaka?",
+      "note": "Hur mycket kostar + en-word"
+    },
+    {
+      "text": "Hur mycket kostar kanelbullen?",
+      "note": "Hur mycket kostar + definite"
+    },
+    {
+      "text": "Vad är priset på kaffet?",
+      "note": "Vad är priset på + definite"
+    },
+    {
+      "text": "Vad är priset på en muffins?",
+      "note": "Vad är priset på + en-word"
+    },
+    {
+      "text": "Hur mycket är en latte?",
+      "note": "Hur mycket är + en-word"
+    },
+    {
+      "text": "Hur mycket kostar en cappuccino?",
+      "note": "Hur mycket kostar + en-word"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "How much is it?",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Vad kostar ett kanelbulle?",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Vad kostar en kaffet?",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "kaffet"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "milk",
+  "intent": "milk",
+  "accept": [
+    {
+      "text": "Havremjölk",
+      "note": "Bare noun"
+    },
+    {
+      "text": "Mjölk",
+      "note": "Bare noun"
+    },
+    {
+      "text": "Vanlig mjölk",
+      "note": "vanlig + noun"
+    },
+    {
+      "text": "Med havremjölk",
+      "note": "med + noun"
+    },
+    {
+      "text": "Med mjölk",
+      "note": "med + noun"
+    },
+    {
+      "text": "Ingen mjölk",
+      "note": "ingen + noun"
+    },
+    {
+      "text": "Jag vill ha havremjölk",
+      "note": "Jag vill ha + noun"
+    },
+    {
+      "text": "Jag vill ha mjölk",
+      "note": "Jag vill ha + noun"
+    },
+    {
+      "text": "Jag tar havremjölk",
+      "note": "Jag tar + noun"
+    },
+    {
+      "text": "Jag tar mjölk, tack",
+      "note": "Jag tar + noun + tack"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "Oat milk please",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Jag tar ett havremjölk",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha en mjölken",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "mjölken"
+        }
+      ]
+    }
+  ]
+}
