@@ -1,0 +1,16 @@
+{
+  "id": "muffins",
+  "lemma": "muffins",
+  "gender": "common",
+  "forms": {
+    "indefSg": "muffins",
+    "defSg": "muffinsen",
+    "indefPl": "muffins",
+    "defPl": "muffinsarna"
+  },
+  "glossEn": "muffin",
+  "category": "sweet",
+  "source": "SAOL https://svenska.se/saol/?id=362646&sok=muffins: en muffins hellre än ett muffins, definite muffinsen, plural muffins hellre än muffinsar (definite plural muffinsen / muffinsarna); SO https://svenska.se/so/?id=249258&sok=muffins: plural muffins el. muffinsar",
+  "confidence": "verified",
+  "notes": "svenska.se has no entry \"muffin\", only \"muffins\" (the English plural, used as a Swedish singular). SAOL prefers en-gender (\"en muffins hellre än ett muffins\"), so gender is common. The singular \"en muffin\" is not listed, so the lemma is \"muffins\" (user decision, task #21)."
+}

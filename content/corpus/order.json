@@ -71,7 +71,7 @@
       "note": "Jag tar + tack"
     },
     {
-      "text": "Jag tar en cappuccino och en muffin",
+      "text": "Jag tar en cappuccino och en muffins",
       "note": "Jag tar + och list"
     },
     {
@@ -191,7 +191,7 @@
       "note": "Lowercase, no question mark"
     },
     {
-      "text": "Jag vill ha en kaffe och en kanelbulle och en muffin",
+      "text": "Jag vill ha en kaffe och en kanelbulle och en muffins",
       "note": "Chained och list of three"
     }
   ],

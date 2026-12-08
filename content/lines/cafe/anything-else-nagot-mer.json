@@ -4,7 +4,6 @@
   "beat": "anything-else",
   "sv": "Något mer?",
   "glossEn": "Anything else?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
-  "confidence": "uncertain",
-  "notes": "Elliptical \"Något mer?\" is not attested as a phrase in SAOL or SO (svenska.se searches for \"något mer\" checked; något: https://svenska.se/saol/?id=62531&sok=n%C3%A5gon). Left uncertain until a corpus or dictionary source is found. \"Vill du ha något mer?\" covers this beat meanwhile."
+  "source": "SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon); SO https://svenska.se/so/?id=243240&sok=mer (mer, komparativ). Free combination of attested words (elliptical question)",
+  "confidence": "verified"
 }

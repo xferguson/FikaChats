@@ -4,7 +4,6 @@
   "beat": "size",
   "sv": "Vilken storlek vill du ha?",
   "glossEn": "Which size would you like?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL for storlek)",
-  "confidence": "uncertain",
-  "notes": "\"storlek\" (en storlek) is in SAOL, but the full café question \"Vilken storlek vill du ha?\" is not attested as a phrase in SAOL or SO; left uncertain until a corpus or dictionary source is found."
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken, pronomen); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
+  "confidence": "verified"
 }

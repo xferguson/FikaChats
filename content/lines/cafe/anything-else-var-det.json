@@ -4,7 +4,6 @@
   "beat": "anything-else",
   "sv": "Var det något mer?",
   "glossEn": "Was there anything else?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
-  "confidence": "uncertain",
-  "notes": "The service formula \"Var det något mer?\" is not attested as a phrase in SAOL or SO (svenska.se searches checked); the individual words are ordinary. Left uncertain until a corpus or dictionary source is found. \"Vill du ha något mer?\" covers this beat meanwhile."
+  "source": "SAOL https://svenska.se/saol/?id=107344&sok=vara (vara, verb: var); SAOL https://svenska.se/saol/?id=426622&sok=det (det, pronomen); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något); SO https://svenska.se/so/?id=243240&sok=mer (mer). Free combination of attested words",
+  "confidence": "verified"
 }
