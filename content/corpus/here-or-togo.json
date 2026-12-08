@@ -1,0 +1,84 @@
+{
+  "id": "here-or-togo",
+  "intent": "here-or-togo",
+  "accept": [
+    {
+      "text": "Här",
+      "note": "Bare adverb"
+    },
+    {
+      "text": "Här, tack",
+      "note": "Adverb + tack"
+    },
+    {
+      "text": "Jag äter här",
+      "note": "Jag äter här"
+    },
+    {
+      "text": "Jag sitter här",
+      "note": "Jag sitter här"
+    },
+    {
+      "text": "Ta med",
+      "note": "Imperative"
+    },
+    {
+      "text": "Ta med, tack",
+      "note": "Imperative + tack"
+    },
+    {
+      "text": "Jag tar med",
+      "note": "Jag tar med"
+    },
+    {
+      "text": "Jag tar den med",
+      "note": "Jag tar den med (common item)"
+    },
+    {
+      "text": "Jag tar det med",
+      "note": "Jag tar det med (neuter item)"
+    },
+    {
+      "text": "Att ta med",
+      "note": "Infinitive answer"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "Take away please",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Jag tar de med",
+      "expect": [
+        {
+          "type": "number",
+          "word": "de"
+        }
+      ]
+    },
+    {
+      "text": "Jag tar de med, tack",
+      "expect": [
+        {
+          "type": "number",
+          "word": "de"
+        }
+      ]
+    }
+  ]
+}

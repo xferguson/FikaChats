@@ -1,0 +1,84 @@
+{
+  "id": "size",
+  "intent": "size",
+  "accept": [
+    {
+      "text": "Liten",
+      "note": "Bare adjective"
+    },
+    {
+      "text": "Stor",
+      "note": "Bare adjective"
+    },
+    {
+      "text": "En liten",
+      "note": "en + adjective"
+    },
+    {
+      "text": "En stor",
+      "note": "en + adjective"
+    },
+    {
+      "text": "Stor, tack",
+      "note": "Adjective + tack"
+    },
+    {
+      "text": "Jag vill ha en stor",
+      "note": "Jag vill ha en + adjective"
+    },
+    {
+      "text": "Jag vill ha en liten",
+      "note": "Jag vill ha en + adjective"
+    },
+    {
+      "text": "Jag tar en stor",
+      "note": "Jag tar en + adjective"
+    },
+    {
+      "text": "Jag tar en liten",
+      "note": "Jag tar en + adjective"
+    },
+    {
+      "text": "Jag tar en liten, tack",
+      "note": "Jag tar en + adjective + tack"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "A large one please",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Jag tar ett stor",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Jag vill ha ett liten",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "ask-have",
+  "intent": "ask-have",
+  "accept": [
+    {
+      "text": "Har ni kaffe?",
+      "note": "Har ni + noun"
+    },
+    {
+      "text": "Har ni kanelbullar?",
+      "note": "Har ni + plural"
+    },
+    {
+      "text": "Har ni en latte?",
+      "note": "Har ni + en-word"
+    },
+    {
+      "text": "Har ni havremjölk?",
+      "note": "Har ni + noun"
+    },
+    {
+      "text": "Har ni glutenfritt?",
+      "note": "Har ni + diet"
+    },
+    {
+      "text": "Har ni något glutenfritt?",
+      "note": "Har ni något + diet"
+    },
+    {
+      "text": "Finns det kaffe?",
+      "note": "Finns det + noun"
+    },
+    {
+      "text": "Finns det kanelbullar?",
+      "note": "Finns det + plural"
+    },
+    {
+      "text": "Finns det glutenfritt?",
+      "note": "Finns det + diet"
+    },
+    {
+      "text": "Finns det något glutenfritt?",
+      "note": "Finns det något + diet"
+    }
+  ],
+  "reject": [
+    {
+      "text": "Jag har en hund",
+      "note": "Off-topic statement"
+    },
+    {
+      "text": "Hur gammal är du?",
+      "note": "Off-topic question"
+    },
+    {
+      "text": "zzzzz",
+      "note": "Keyboard mash"
+    },
+    {
+      "text": "Do you have coffee?",
+      "note": "English instead of Swedish"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Har ni ett kanelbulle?",
+      "expect": [
+        {
+          "type": "gender",
+          "word": "ett"
+        }
+      ]
+    },
+    {
+      "text": "Finns det en kanelbullen?",
+      "expect": [
+        {
+          "type": "definiteness",
+          "word": "kanelbullen"
+        }
+      ]
+    }
+  ]
+}
