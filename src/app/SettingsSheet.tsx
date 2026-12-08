@@ -4,6 +4,8 @@ export interface SettingsSheetProps {
   readonly onClose: () => void;
   readonly onCheckUpdate: () => void;
   readonly onClearData: () => void;
+  /** When provided, shows the "Parser-data" entry. */
+  readonly onOpenParserData?: () => void;
   /** Injected so the component stays testable (defaults to window.confirm in App). */
   readonly confirm: (message: string) => boolean;
 }
@@ -14,6 +16,7 @@ export const SettingsSheet = ({
   onClose,
   onCheckUpdate,
   onClearData,
+  onOpenParserData,
   confirm,
 }: SettingsSheetProps) => {
   if (!open) return null;
@@ -39,6 +42,11 @@ export const SettingsSheet = ({
           <button type="button" class="button" onClick={onCheckUpdate}>
             Sök efter uppdatering
           </button>
+          {onOpenParserData ? (
+            <button type="button" class="button" onClick={onOpenParserData}>
+              Parser-data
+            </button>
+          ) : null}
           <button type="button" class="button button--danger" onClick={clearData}>
             Rensa lokal data
           </button>
