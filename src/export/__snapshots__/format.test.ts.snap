@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`export format > formats flags as plain text 1`] = `
+"Flaggade (var giltig svenska):
+- "x1" (scenario s, beat order, seed seed-1) 2026-12-08T10:00:00.000Z
+- "x2" (scenario s, beat pay, seed seed-2) 2026-12-08T10:05:00.000Z"
+`;
+
+exports[`export format > formats flags as pretty JSON 1`] = `
+"{
+  "flaggedInputs": [
+    {
+      "text": "x1",
+      "scenarioId": "s",
+      "beat": "order",
+      "seed": "seed-1",
+      "flaggedAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "text": "x2",
+      "scenarioId": "s",
+      "beat": "pay",
+      "seed": "seed-2",
+      "flaggedAt": "2026-12-08T10:05:00.000Z"
+    }
+  ],
+  "loggedMisses": []
+}"
+`;
+
+exports[`export format > includes logged misses 1`] = `
+"Loggade missar:
+- "m1" (scenario s, beat greet, seed seed-3) 2026-12-08T11:00:00.000Z"
+`;
