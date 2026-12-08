@@ -21,8 +21,8 @@ const content: Content = {
   ...miniContent,
   lines: [
     line('greet-1', 'greet'),
-    line('order-1', 'order'),
-    line('pay-1', 'pay'),
+    line('order-1', 'order-prompt'),
+    line('pay-1', 'pay-prompt'),
     line('bye-1', 'bye'),
     line('clarify-1', 'not-understood'),
     line('rephrase-1', 'rephrase-order'),
@@ -68,6 +68,15 @@ describe('startRound', () => {
     expect(s.turns[0]).toMatchObject({ speaker: 'barista', text: 'sv-greet-1' });
     expect(s.round.seed).toBe('K7Q2');
     expect(s.order).toEqual([]);
+  });
+});
+
+describe('barista prompts', () => {
+  it('speaks the order prompt after greet and the pay prompt after order', () => {
+    const afterGreet = step(start(), 'greet', deps);
+    expect(afterGreet.turns.at(-1)).toMatchObject({ speaker: 'barista', text: 'sv-order-1' });
+    const afterOrder = step(afterGreet, 'order', deps);
+    expect(afterOrder.turns.at(-1)).toMatchObject({ speaker: 'barista', text: 'sv-pay-1' });
   });
 });
 
