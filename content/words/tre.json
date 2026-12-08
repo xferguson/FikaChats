@@ -2,8 +2,8 @@
   "id": "tre",
   "form": "tre",
   "pos": "numeral",
+  "value": 3,
   "glossEn": "three",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "value": 3
+  "source": "SAOL https://svenska.se/saol/?id=100033&sok=tre: räkneord \"tre\"",
+  "confidence": "verified"
 }

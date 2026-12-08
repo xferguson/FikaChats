@@ -4,7 +4,7 @@
   "beat": "price",
   "sv": "{price} kronor",
   "glossEn": "{price} kronor (price phrase, plural)",
-  "source": "Plural of krona is kronor (SAOL). Not yet checked on svenska.se in this session (lookup returned no readable entry); please verify.",
-  "confidence": "uncertain",
+  "source": "SAOL https://svenska.se/saol/?id=47996&sok=krona: plural kronor (sense \"myntenheten i bl.a. Sverige\")",
+  "confidence": "verified",
   "notes": "Price phrase template: {price} is replaced by the digits; used when the amount is not 1. Fills {price} in the total lines."
 }

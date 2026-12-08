@@ -4,7 +4,7 @@
   "beat": "rephrase-pay",
   "sv": "Kort eller swish?",
   "glossEn": "Card or Swish?",
-  "source": "Same text as content/lines/cafe/pay-prompt-kort.json (verification inherited from that entry)",
+  "source": "SO https://svenska.se/so/?id=216016&sok=kort (sense \"betalkort\": \"betala med kort\", \"caféet tar kort, kontanter och swish\"); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller)",
   "confidence": "verified",
   "notes": "Swedish text identical to existing entry pay-prompt-kort; no new Swedish claim. Beat-specific rephrase of the question."
 }

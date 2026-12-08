@@ -2,8 +2,8 @@
   "id": "tar",
   "form": "tar",
   "pos": "verb",
+  "lemma": "ta",
   "glossEn": "take (present)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "lemma": "ta"
+  "source": "SAOL https://svenska.se/saol/?id=95687&sok=ta: verb ta, presens \"tar\"",
+  "confidence": "verified"
 }

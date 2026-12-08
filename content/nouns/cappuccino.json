@@ -5,12 +5,12 @@
   "forms": {
     "indefSg": "cappuccino",
     "defSg": "cappuccinon",
-    "indefPl": "cappuccinos",
-    "defPl": "cappuccinosen"
+    "indefPl": null,
+    "defPl": null
   },
   "glossEn": "cappuccino",
   "category": "hot-drink",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
-  "confidence": "uncertain",
-  "notes": "Loanword: gender and plural need SAOL confirmation."
+  "source": "SAOL https://svenska.se/saol/?id=11513&sok=cappuccino: en cappuccino, cappuccinon (no plural listed)",
+  "confidence": "verified",
+  "notes": "SAOL gives only the singular (en cappuccino, cappuccinon, genitive cappuccinos) and no plural: corrected indefPl/defPl from \"cappuccinos\"/\"cappuccinosen\" (not in SAOL) to null. SO (https://svenska.se/so/?id=129766&sok=cappuccino) gives \"cappuccinon, plural cappuccino\"."
 }

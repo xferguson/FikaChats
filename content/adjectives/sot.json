@@ -7,7 +7,6 @@
     "pluralOrDefinite": "söta"
   },
   "glossEn": "sweet",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+  "source": "SAOL https://svenska.se/saol/?id=95546&sok=s%C3%B6t: en söt, ett sött, den/det/de söta",
+  "confidence": "verified"
 }

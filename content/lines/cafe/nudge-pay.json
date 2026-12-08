@@ -4,7 +4,7 @@
   "beat": "nudge-pay",
   "sv": "Hur vill du betala?",
   "glossEn": "Tell the barista how you want to pay.",
-  "source": "Same text as content/lines/cafe/pay-prompt-hur.json (verification inherited from that entry)",
+  "source": "SAOL https://svenska.se/saol/?id=352726&sok=hur (hur); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=365017&sok=betala (betala). Free combination of attested words",
   "confidence": "verified",
   "notes": "sv repeats existing entry pay-prompt-hur (no new Swedish claim); the UI shows only glossEn, an English description of what is expected that does not give the answer."
 }

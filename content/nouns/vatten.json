@@ -10,6 +10,7 @@
   },
   "glossEn": "water",
   "category": "cold-drink",
-  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=107673&sok=vatten: ett vatten, vattnet (no plural listed)",
+  "confidence": "verified",
+  "notes": "SAOL: ett vatten, vattnet (syncopated), plural vatten, vattnen; the entry omits the plural (mass noun)."
 }

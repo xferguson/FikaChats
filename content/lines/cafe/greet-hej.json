@@ -4,6 +4,6 @@
   "beat": "greet",
   "sv": "Hej! Välkommen.",
   "glossEn": "Hi! Welcome.",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "source": "SAOL https://svenska.se/saol/?id=32105&sok=hej (hej); SO https://svenska.se/so/?id=395416&sok=v%C3%A4lkommen (välkommen: \"välkommen in och titta!\")",
   "confidence": "verified"
 }

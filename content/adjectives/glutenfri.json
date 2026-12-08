@@ -7,7 +7,7 @@
     "pluralOrDefinite": "glutenfria"
   },
   "glossEn": "gluten-free",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Compound adjective in -fri; neuter \"-fritt\" assumed by analogy."
+  "source": "SAOL https://svenska.se/saol/?id=356030&sok=glutenfri: en glutenfri, ett glutenfritt, den/det/de glutenfria",
+  "confidence": "verified",
+  "notes": "SAOL: glutenfri, glutenfritt, glutenfria (neuter -tt confirmed)."
 }
