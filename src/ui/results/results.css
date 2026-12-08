@@ -1,0 +1,6 @@
+.results { padding: 1.5rem 1rem; text-align: center; }
+.results__stars { font-size: 2rem; margin: 0.5rem 0; }
+.results__errors { list-style: none; padding: 0; margin: 0.5rem 0; }
+.results__seed { opacity: 0.7; }
+.results__actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.results__actions button { min-height: 44px; }
