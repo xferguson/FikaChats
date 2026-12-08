@@ -1,0 +1,9 @@
+{
+  "id": "cafe-pay-kort",
+  "scenario": "cafe",
+  "beat": "pay",
+  "sv": ["Jag betalar med kort.", "Kort, tack."],
+  "glossEn": "I'll pay by card. / Card, please.",
+  "source": "SO https://svenska.se/so/?id=216016&sok=kort (example \"betala med kort\"); SAOL https://svenska.se/saol/?id=365017&sok=betala (pres. betalar)",
+  "confidence": "verified"
+}

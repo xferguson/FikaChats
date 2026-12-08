@@ -1,0 +1,9 @@
+{
+  "id": "cafe-pay-kontant",
+  "scenario": "cafe",
+  "beat": "pay",
+  "sv": ["Jag betalar kontant."],
+  "glossEn": "I'll pay cash.",
+  "source": "SO https://svenska.se/so/?id=214142&sok=kontant (adverbial; example \"betala kontant eller med kort?\"); SAOL https://svenska.se/saol/?id=365017&sok=betala",
+  "confidence": "verified"
+}

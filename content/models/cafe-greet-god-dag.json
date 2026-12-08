@@ -1,0 +1,9 @@
+{
+  "id": "cafe-greet-god-dag",
+  "scenario": "cafe",
+  "beat": "greet",
+  "sv": ["God dag!"],
+  "glossEn": "Good day! (a little formal)",
+  "source": "SO https://svenska.se/so/?id=10006194&sok=god+dag (god dag: interjektion; example \"god dag, mitt namn är ...\")",
+  "confidence": "verified"
+}
