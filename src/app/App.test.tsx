@@ -36,7 +36,8 @@ describe('App (splash)', () => {
   it('plays a round and saves the result', () => {
     const saveResult = vi.fn(() => ({ ok: true as const }));
     const store = { loadResults: () => [], saveResult, loadFlags: () => [], saveFlag: vi.fn() };
-    render(<App useUpdate={fakeUpdate()} store={store} />);
+    // Fixed seed: random clarifying branches would otherwise change the path.
+    render(<App useUpdate={fakeUpdate()} store={store} newSeed={() => 'P2'} />);
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     for (const line of ['Hej', 'Jag vill ha en kanelbulle', 'Jag betalar med kort']) {
       fireEvent.input(screen.getByLabelText('Ditt svar'), { target: { value: line } });
