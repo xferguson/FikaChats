@@ -23,8 +23,17 @@ export const FlaggedInputSchema = z.strictObject({
   flaggedAt: z.string(),
 });
 
+export const MissedInputSchema = z.strictObject({
+  text: z.string(),
+  scenarioId: z.string(),
+  beat: z.string(),
+  seed: z.string(),
+  missedAt: z.string(),
+});
+
 /** Envelope: `{ version, data }`. Data is validated separately, after migration. */
 export const EnvelopeSchema = z.object({ version: z.number().int().min(0), data: z.unknown() });
 
 export const ResultsSchema = z.array(RoundResultSchema);
 export const FlagsSchema = z.array(FlaggedInputSchema);
+export const MissesSchema = z.array(MissedInputSchema);
