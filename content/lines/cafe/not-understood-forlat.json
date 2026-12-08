@@ -4,6 +4,7 @@
   "beat": "not-understood",
   "sv": "Förlåt?",
   "glossEn": "Sorry?",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
-  "confidence": "verified"
+  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
+  "confidence": "uncertain",
+  "notes": "SAOL/SO list förlåt (https://svenska.se/so/?id=162956&sok=f%C3%B6rl%C3%A5t) only as an apology (\"uttryck för önskan att bli förlåten\"); the questioning \"Förlåt?\" meaning \"pardon?\" is not attested there. Left uncertain until a corpus source is found. \"Ursäkta, vad sa du?\" and \"Vad sade du?\" cover this beat meanwhile."
 }

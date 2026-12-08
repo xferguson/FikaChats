@@ -9,7 +9,7 @@
     "defPl": "ostarna"
   },
   "glossEn": "cheese",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Plural \"ostar\" (types of cheese)."
+  "source": "SAOL https://svenska.se/saol/?id=66097&sok=ost: en ost, osten, pl. ostar, ostarna",
+  "confidence": "verified",
+  "notes": "SAOL: en ost, osten, plural ostar (used for types of cheese)."
 }

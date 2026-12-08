@@ -9,7 +9,7 @@
     "defPl": null
   },
   "glossEn": "sugar",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Mass noun; no plural used."
+  "source": "SAOL https://svenska.se/saol/?id=87866&sok=socker: ett socker, sockret (no plural listed)",
+  "confidence": "verified",
+  "notes": "SAOL: ett socker, definite sockret (syncopated), no plural."
 }

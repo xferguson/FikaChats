@@ -2,9 +2,9 @@
   "id": "num-1-neuter",
   "form": "ett",
   "pos": "numeral",
-  "glossEn": "one (neuter)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
+  "gender": "neuter",
   "value": 1,
-  "gender": "neuter"
+  "glossEn": "one (neuter)",
+  "source": "SAOL https://svenska.se/saol/?id=367356&sok=ett: räkneord \"ett\" (neuter of \"en\")",
+  "confidence": "verified"
 }

@@ -9,7 +9,7 @@
     "defPl": "mackorna"
   },
   "glossEn": "sandwich (open or sliced)",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Colloquial for smörgås; check register."
+  "source": "SAOL https://svenska.se/saol/?id=55154&sok=macka: en macka, mackan, pl. mackor, mackorna",
+  "confidence": "verified",
+  "notes": "SAOL marks macka (= smörgås) as vardagligt (colloquial), which suits a casual café (\"en macka\", \"mackor\"); confirmed acceptable."
 }
