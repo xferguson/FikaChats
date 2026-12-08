@@ -120,6 +120,8 @@ export interface Turn {
   readonly speaker: Speaker;
   readonly text: string;
   readonly glossEn?: string;
+  /** Language of `text` when it is not Swedish (e.g. an English nudge). */
+  readonly lang?: 'en';
   /** Present on learner turns. */
   readonly parse?: ParseResult;
 }
