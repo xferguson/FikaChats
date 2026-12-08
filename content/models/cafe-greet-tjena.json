@@ -1,0 +1,9 @@
+{
+  "id": "cafe-greet-tjena",
+  "scenario": "cafe",
+  "beat": "greet",
+  "sv": ["Tjena!"],
+  "glossEn": "Hey! (casual)",
+  "source": "SAOL https://svenska.se/saol/?id=507565&sok=tjena (tjena: hälsningsord, vard.)",
+  "confidence": "verified"
+}

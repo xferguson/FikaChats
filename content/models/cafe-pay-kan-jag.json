@@ -1,0 +1,9 @@
+{
+  "id": "cafe-pay-kan-jag",
+  "scenario": "cafe",
+  "beat": "pay",
+  "sv": ["Kan jag betala med kort?", "Får jag betala med kort?"],
+  "glossEn": "Can I pay by card?",
+  "source": "SO https://svenska.se/so/?id=216016&sok=kort (\"betala med kort\"); SO https://svenska.se/so/?id=158876&sok=f%C3%A5 (får jag ...?)",
+  "confidence": "verified"
+}
