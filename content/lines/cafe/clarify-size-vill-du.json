@@ -1,0 +1,9 @@
+{
+  "id": "clarify-size-vill-du",
+  "scenario": "cafe",
+  "beat": "size",
+  "sv": "Vill du ha en stor eller en liten?",
+  "glossEn": "Would you like a large or a small one?",
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=91401&sok=stor (stor); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=52425&sok=liten (liten). Free combination of attested words",
+  "confidence": "verified"
+}

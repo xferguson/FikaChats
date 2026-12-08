@@ -1,0 +1,9 @@
+{
+  "id": "clarify-milk-tar-du",
+  "scenario": "cafe",
+  "beat": "milk",
+  "sv": "Vilken mjölk tar du?",
+  "glossEn": "Which milk do you take?",
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=95687&sok=ta (ta: tar). Free combination of attested words",
+  "confidence": "verified"
+}

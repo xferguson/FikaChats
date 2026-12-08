@@ -1,0 +1,9 @@
+{
+  "id": "clarify-milk-vill-du",
+  "scenario": "cafe",
+  "beat": "milk",
+  "sv": "Vill du ha mjölk eller havremjölk?",
+  "glossEn": "Would you like milk or oat milk?",
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=469396&sok=havremj%C3%B6lk (en havremjölk). Free combination of attested words",
+  "confidence": "verified"
+}
