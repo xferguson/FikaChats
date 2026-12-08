@@ -4,6 +4,6 @@
   "beat": "not-understood",
   "sv": "Ursäkta, vad sa du?",
   "glossEn": "Excuse me, what did you say?",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "source": "SO https://svenska.se/so/?id=380978&sok=urs%C3%A4kta (\"ursäkta, men jag hörde inte riktigt\"); SO https://svenska.se/so/?id=385161&sok=vad (\"vad sade du?\"); SO https://svenska.se/so/?id=353454&sok=s%C3%A4ga (preteritum \"sade el. vardagligt sa\")",
   "confidence": "verified"
 }

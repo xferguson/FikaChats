@@ -9,6 +9,7 @@
     "defPl": "priserna"
   },
   "glossEn": "price",
-  "source": "SAOL (svenska.se) headword entry; basic noun, inflection checked against SAOL from lexical knowledge. Web lookup was unavailable in the authoring session, please spot-check",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=71077&sok=pris: ett pris, priset, pl. priser, priserna",
+  "confidence": "verified",
+  "notes": "SAOL (price sense): ett pris, priset, plural pris el. priser (best. pl. prisen el. priserna); the entry uses the priser/priserna variants."
 }

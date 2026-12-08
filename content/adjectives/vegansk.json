@@ -7,7 +7,7 @@
     "pluralOrDefinite": "veganska"
   },
   "glossEn": "vegan (adjective)",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se. Adjectives in -sk take -t in neuter; check that \"vegansk\" is the preferred form over \"vegan\" (both occur)."
+  "source": "SAOL https://svenska.se/saol/?id=504183&sok=vegansk: en vegansk, ett veganskt, den/det/de veganska",
+  "confidence": "verified",
+  "notes": "SAOL has the adjective vegansk (en vegansk, ett veganskt, de veganska; example \"vegansk mat\"); \"vegan\" is a noun only (en vegan, pl. veganer). So \"vegansk\" is the right adjective, \"veganskt\" the neuter form."
 }

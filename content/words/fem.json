@@ -2,8 +2,8 @@
   "id": "fem",
   "form": "fem",
   "pos": "numeral",
+  "value": 5,
   "glossEn": "five",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "value": 5
+  "source": "SAOL https://svenska.se/saol/?id=18934&sok=fem: räkneord \"fem\"",
+  "confidence": "verified"
 }

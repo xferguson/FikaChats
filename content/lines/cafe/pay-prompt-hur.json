@@ -4,6 +4,6 @@
   "beat": "pay-prompt",
   "sv": "Hur vill du betala?",
   "glossEn": "How would you like to pay?",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
+  "source": "SAOL https://svenska.se/saol/?id=352726&sok=hur (hur); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=365017&sok=betala (betala). Free combination of attested words",
   "confidence": "verified"
 }

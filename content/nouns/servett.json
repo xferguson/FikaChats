@@ -9,7 +9,6 @@
     "defPl": "servetterna"
   },
   "glossEn": "napkin",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Gender and forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+  "source": "SAOL https://svenska.se/saol/?id=80429&sok=servett: en servett, servetten, pl. servetter, servetterna",
+  "confidence": "verified"
 }

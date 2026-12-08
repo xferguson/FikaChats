@@ -5,13 +5,13 @@
   "forms": {
     "indefSg": "te",
     "defSg": "teet",
-    "indefPl": "te",
+    "indefPl": "teer",
     "defPl": "teerna"
   },
   "glossEn": "tea",
   "category": "hot-drink",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
-  "confidence": "uncertain",
   "servingGender": "common",
-  "notes": "Lexically ett-ord (teet); \"ett te\" and \"en te\" are both heard when ordering a serving. Needs SAOL/svenska.se confirmation before use."
+  "source": "SAOL https://svenska.se/saol/?id=96396&sok=te: ett te, teet, pl. teer, teerna; SO https://svenska.se/so/?id=357640&sok=te",
+  "confidence": "verified",
+  "notes": "SAOL and SO list te as an ett-word (ett te, teet; plural teer, teerna). Corrected indefPl from \"te\" to \"teer\". \"En te\" for a served cup is colloquial and not listed in SAOL/SO: servingGender \"common\" is kept only so the grader accepts it (lenient), not a dictionary claim. SO: https://svenska.se/so/?id=357640&sok=te"
 }

@@ -2,8 +2,8 @@
   "id": "tva",
   "form": "två",
   "pos": "numeral",
+  "value": 2,
   "glossEn": "two",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "value": 2
+  "source": "SAOL https://svenska.se/saol/?id=101878&sok=tv%C3%A5: räkneord \"två\"",
+  "confidence": "verified"
 }

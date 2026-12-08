@@ -2,8 +2,8 @@
   "id": "fa",
   "form": "få",
   "pos": "verb",
+  "lemma": "få",
   "glossEn": "get, may have",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "lemma": "få"
+  "source": "SAOL https://svenska.se/saol/?id=23364&sok=f%C3%A5: verb få, presens \"får\", preteritum \"fick\"; infinitive \"få\"",
+  "confidence": "verified"
 }

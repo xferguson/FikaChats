@@ -4,6 +4,7 @@
   "beat": "order-prompt",
   "sv": "Vad får det vara?",
   "glossEn": "What can I get you?",
-  "source": "Standard Swedish service phrase; idiom checked from lexical knowledge (svenska.se unavailable in authoring session)",
-  "confidence": "verified"
+  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
+  "confidence": "uncertain",
+  "notes": "The formula \"Vad får det vara?\" (what can I get you) is the standard counter question, but it is not listed as an idiom or example in SAOL or SO (svenska.se: SO få, SO vara, search \"vad får det vara\" checked); words are fine (vad, få: https://svenska.se/saol/?id=23364&sok=f%C3%A5, vara). Left uncertain until a corpus or dictionary source is found. \"Vad vill du ha?\" and \"Vad vill du beställa?\" cover this beat meanwhile."
 }
