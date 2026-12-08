@@ -1,0 +1,18 @@
+{
+  "id": "size",
+  "intent": "size",
+  "patterns": [
+    "{size=liten}",
+    "{size=stor}",
+    "{size=mellan}",
+    "en {size=liten}",
+    "en {size=stor}",
+    "en {size=mellan}",
+    "jag vill ha en {size=liten}",
+    "jag vill ha en {size=stor}",
+    "jag vill ha en {size=mellan}",
+    "jag tar en {size=liten}",
+    "jag tar en {size=stor}",
+    "jag tar en {size=mellan}"
+  ]
+}

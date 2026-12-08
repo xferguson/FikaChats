@@ -4,6 +4,7 @@
  */
 import type { Content } from '../content/validate';
 import type { Parse } from '../parser/types';
+import { afterOrder, isBranchBeat, stepBranch } from './branches/branches';
 import { answerQuestion, QUESTION_INTENTS } from './questions';
 import { escalate } from './misses';
 import { pick, rngAt } from './rng';
@@ -87,6 +88,9 @@ const addToOrder = (
 
 export const step = (state: RoundState, input: string, deps: StepDeps): RoundState => {
   if (state.status === 'completed') return state;
+  const say = (beat: string, r: RngState) =>
+    baristaTurn(deps.content, state.round.scenarioId, beat, r);
+  if (isBranchBeat(state.beat)) return stepBranch(state, input, deps, say);
   const index = CAFE_BEATS.findIndex((b) => b.beat === state.beat);
   const current = CAFE_BEATS[index];
   if (!current) return state;
@@ -134,6 +138,16 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
       ],
       misses,
     };
+  }
+
+  if (current.intent === ORDER_INTENT) {
+    const detour = afterOrder(
+      { ...state, order: newOrder, turns: [...state.turns, learner] },
+      newOrder.filter((l) => !state.order.some((o) => o.nounId === l.nounId)).map((l) => l.nounId),
+      deps.content,
+      say,
+    );
+    if (detour) return detour;
   }
 
   const next = CAFE_BEATS[index + 1];

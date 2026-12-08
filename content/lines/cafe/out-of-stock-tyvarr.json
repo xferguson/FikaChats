@@ -1,0 +1,9 @@
+{
+  "id": "out-of-stock-tyvarr",
+  "scenario": "cafe",
+  "beat": "out-of-stock",
+  "sv": "Tyvärr, {item} är slut.",
+  "glossEn": "Sorry, the {item} is sold out.",
+  "source": "https://svenska.se/saol/?id=85882 (SAOL \"slut\", \"till ända, förbi\": \"maten är slut\"); the placeholder is filled with the definite form from content/nouns",
+  "confidence": "verified"
+}

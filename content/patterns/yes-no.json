@@ -1,0 +1,12 @@
+{
+  "id": "yes-no",
+  "intent": "yes-no",
+  "patterns": [
+    "{answer=ja}",
+    "{answer=jo}",
+    "{answer=nej}",
+    "det var {answer=allt}",
+    "det är {answer=allt}",
+    "{answer=allt}"
+  ]
+}
