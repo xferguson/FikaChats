@@ -1,3 +1,4 @@
+import { validateContentFiles } from '../content/validate';
 import { miniContent } from '../test/fixtures/miniContent';
 import { buildLexicon } from './lexicon';
 import { matchPattern } from './patterns';
@@ -41,5 +42,43 @@ describe('matchPattern', () => {
 
   it('fails when text follows a matched {item}', () => {
     expect(match('{item}', 'en kaka hej')).toBeUndefined();
+  });
+});
+
+describe('matchPattern with real nouns', () => {
+  const nounFiles = import.meta.glob<unknown>('/content/{nouns,words}/*.json', {
+    eager: true,
+    import: 'default',
+  });
+  const { content: real } = validateContentFiles(
+    Object.fromEntries(Object.entries(nounFiles).map(([path, value]) => [path.slice(1), value])),
+  );
+  const realLexicon = buildLexicon(real);
+  const realMatch = (pattern: string, input: string) =>
+    matchPattern(pattern, tokenise(input), real, realLexicon);
+
+  it('{items} accepts one item or an och-separated list', () => {
+    expect(realMatch('{items}', 'en kanelbulle')).toEqual([
+      { slot: 'item', value: 'kanelbulle', quantity: 1 },
+    ]);
+    expect(realMatch('{items}', 'en kanelbulle och två kakor')).toEqual([
+      { slot: 'item', value: 'kanelbulle', quantity: 1 },
+      { slot: 'item', value: 'kaka', quantity: 2 },
+    ]);
+    expect(realMatch('{items}', 'en kanelbulle och')).toBeUndefined();
+    expect(realMatch('{items}', 'och en kanelbulle')).toBeUndefined();
+  });
+
+  it('{item} reads a container + substance ("ett glas vatten") as the substance', () => {
+    expect(realMatch('{item}', 'ett glas vatten')).toEqual([
+      { slot: 'item', value: 'vatten', quantity: 1 },
+    ]);
+    expect(realMatch('{item}', 'två glas mjölk')).toEqual([
+      { slot: 'item', value: 'mjolk', quantity: 2 },
+    ]);
+  });
+
+  it('does not chain bare nouns into one item', () => {
+    expect(realMatch('{item}', 'kanelbulle kaka')).toBeUndefined();
   });
 });
