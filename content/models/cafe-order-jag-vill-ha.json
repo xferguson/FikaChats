@@ -2,10 +2,7 @@
   "id": "cafe-order-jag-vill-ha",
   "scenario": "cafe",
   "beat": "order",
-  "sv": [
-    "Jag skulle vilja ha {item}, tack.",
-    "Jag vill gärna ha {item}."
-  ],
+  "sv": ["Jag skulle vilja ha {item}, tack.", "Jag vill gärna ha {item}."],
   "glossEn": "I would like {item}, please.",
   "source": "SO https://svenska.se/so/?id=892150&sok=vilja+ha (vilja ha); SO https://svenska.se/so/?id=390928&sok=vilja",
   "confidence": "verified"

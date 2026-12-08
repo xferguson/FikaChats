@@ -73,14 +73,16 @@ describe('renderModels', () => {
       (w) => w.pos === 'article' && w.definiteness === 'indefinite' && w.gender === gender,
     );
     const s = state({ order: [{ nounId: 'kaffe', quantity: 1 }] });
-    for (const a of answersFor(s, 'order')) expect(a.sv).toContain(`${article?.form} ${n.forms.indefSg}`);
+    for (const a of answersFor(s, 'order'))
+      expect(a.sv).toContain(`${article?.form} ${n.forms.indefSg}`);
   });
 
   it('uses a numeral and the plural form for quantities above one', () => {
     const n = noun('kanelbulle');
     const two = content.words.find((w) => w.pos === 'numeral' && w.value === 2);
     const s = state({ order: [{ nounId: 'kanelbulle', quantity: 2 }] });
-    for (const a of answersFor(s, 'order')) expect(a.sv).toContain(`${two?.form} ${n.forms.indefPl}`);
+    for (const a of answersFor(s, 'order'))
+      expect(a.sv).toContain(`${two?.form} ${n.forms.indefPl}`);
   });
 
   it('is deterministic for the same round and varies with the seed', () => {

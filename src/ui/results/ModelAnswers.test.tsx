@@ -34,7 +34,9 @@ describe('ModelAnswers', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
     fireEvent.click(button);
     expect(screen.getAllByRole('list').length).toBe(3);
-    expect(document.querySelectorAll('[lang="sv"] q, q[lang="sv"]').length).toBeGreaterThanOrEqual(6);
+    expect(document.querySelectorAll('[lang="sv"] q, q[lang="sv"]').length).toBeGreaterThanOrEqual(
+      6,
+    );
     expect(screen.queryByText(/\{item\}/)).not.toBeInTheDocument();
   });
 

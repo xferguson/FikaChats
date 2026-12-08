@@ -23,3 +23,18 @@
 .results__actions button {
   min-height: 44px;
 }
+.model-answers {
+  margin: 1rem 0;
+  text-align: left;
+}
+.model-answers ul {
+  padding-left: 1.25rem;
+}
+.model-answers__gloss {
+  display: block;
+  opacity: 0.7;
+  font-size: 0.9em;
+}
+.model-answers__hint {
+  opacity: 0.7;
+}

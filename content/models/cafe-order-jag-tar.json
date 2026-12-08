@@ -2,10 +2,7 @@
   "id": "cafe-order-jag-tar",
   "scenario": "cafe",
   "beat": "order",
-  "sv": [
-    "Jag tar {item}, tack.",
-    "Jag tar {item}."
-  ],
+  "sv": ["Jag tar {item}, tack.", "Jag tar {item}."],
   "glossEn": "I'll have {item}, please.",
   "source": "SO https://svenska.se/so/?id=355145&sok=ta (ta; example \"jag tar en dagens lunch, tack!\"); SAOL https://svenska.se/saol/?id=95687&sok=ta (pres. tar)",
   "confidence": "verified"

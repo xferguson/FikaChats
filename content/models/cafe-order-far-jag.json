@@ -2,10 +2,7 @@
   "id": "cafe-order-far-jag",
   "scenario": "cafe",
   "beat": "order",
-  "sv": [
-    "Får jag {item}, tack?",
-    "Får jag be om {item}?"
-  ],
+  "sv": ["Får jag {item}, tack?", "Får jag be om {item}?"],
   "glossEn": "May I have {item}, please?",
   "source": "SO https://svenska.se/so/?id=158876&sok=f%C3%A5 (få: tillåtelse, \"får jag störa dig ett ögonblick?\"); pattern \"får jag be om\" is also accepted by content/patterns/order.json",
   "confidence": "verified"

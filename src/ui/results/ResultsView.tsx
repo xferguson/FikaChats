@@ -1,14 +1,18 @@
-import type { RoundResult } from '../../engine/types';
+import type { Content } from '../../content/validate';
+import type { RoundResult, RoundState } from '../../engine/types';
+import { ModelAnswers } from './ModelAnswers';
 import './results.css';
 
 export interface ResultsViewProps {
   readonly result: RoundResult;
   readonly onRetry: () => void;
   readonly onNewRound: () => void;
+  /** When present, offers the model answers (layer 3). */
+  readonly models?: { readonly state: RoundState; readonly content: Content };
 }
 
 /** Errors are shown as `type: word` only: never the learner's sentence, never a position. */
-export const ResultsView = ({ result, onRetry, onNewRound }: ResultsViewProps) => (
+export const ResultsView = ({ result, onRetry, onNewRound, models }: ResultsViewProps) => (
   <main class="results">
     <h1 lang="sv">Klart!</h1>
     <p lang="sv">{result.taskCompleted ? 'Uppdraget är klart.' : 'Rundan är slut.'}</p>
@@ -24,6 +28,7 @@ export const ResultsView = ({ result, onRetry, onNewRound }: ResultsViewProps) =
         ))}
       </ul>
     )}
+    {models ? <ModelAnswers state={models.state} content={models.content} /> : null}
     <p class="results__seed">Seed: {result.seed}</p>
     <div class="results__actions">
       <button type="button" class="primary-button" onClick={onRetry}>

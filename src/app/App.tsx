@@ -4,7 +4,7 @@ import type { ValidationResult } from '../content/validate';
 import { seedFromNumber } from '../engine/rng';
 import { summarise } from '../engine/round';
 import { cafeScenario } from '../engine/scenarios/cafe';
-import type { RoundResult } from '../engine/types';
+import type { RoundResult, RoundState } from '../engine/types';
 import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
@@ -25,7 +25,7 @@ import './app.css';
 type Screen =
   | { readonly name: 'start' }
   | { readonly name: 'cafe'; readonly seed: string }
-  | { readonly name: 'end'; readonly result: RoundResult };
+  | { readonly name: 'end'; readonly result: RoundResult; readonly state: RoundState };
 
 // Shell-level entropy for a fresh round seed (the pure core never reads Math.random).
 const freshSeed = (): string =>
@@ -107,12 +107,13 @@ export const App = ({
             const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
             store.saveResult(result);
             setPlayedCount(store.loadResults().length);
-            setScreen({ name: 'end', result });
+            setScreen({ name: 'end', result, state });
           }}
         />
       ) : (
         <EndScreen
           result={screen.result}
+          models={{ state: screen.state, content: loaded.content }}
           onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
           onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
         />
