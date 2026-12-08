@@ -18,9 +18,7 @@ describe('InstallHint', () => {
   it('ios: shows the Share instructions and can be dismissed', () => {
     const onDismiss = vi.fn();
     render(<InstallHint kind="ios" onInstall={vi.fn()} onDismiss={onDismiss} />);
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Tryck på Dela → Lägg till på hemskärmen',
-    );
+    expect(screen.getByRole('status')).toHaveTextContent('Tryck på Dela → Lägg till på hemskärmen');
     fireEvent.click(screen.getByRole('button', { name: 'Stäng' }));
     expect(onDismiss).toHaveBeenCalledOnce();
   });
