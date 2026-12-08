@@ -1,11 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Placeholder icon: coffee cup + speech bubble. Replaced in T4.2 after mockup approval. -->
-  <rect width="512" height="512" fill="#3b2a20"/>
+  <!-- Final icon (direction F, mockups/M1/f-swedish/icon.html): smiling butter-yellow "Hej!" cup, flag-yellow rim and speech bubble, on Swedish blue.
+       The background is outside the scaled group so maskable/apple variants keep full-bleed blue; artwork scales via --s (see scripts/gen-icons.mjs). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a6bb5"/>
+      <stop offset="1" stop-color="#1f5fa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
   <g style="transform-origin: 256px 256px; transform: scale(var(--s, 1))">
-    <path d="M300 92h120a36 36 0 0 1 36 36v64a36 36 0 0 1-36 36h-58l-34 30v-30h-28a36 36 0 0 1-36-36v-64a36 36 0 0 1 36-36z" fill="#f2c14e"/>
-    <text x="360" y="182" font-family="Georgia, serif" font-size="78" font-weight="700" text-anchor="middle" fill="#3b2a20">å</text>
-    <path d="M96 250h236v72a96 96 0 0 1-96 96h-44a96 96 0 0 1-96-96z" fill="#f7f1e8"/>
-    <path d="M332 270h18a44 44 0 0 1 0 88h-24" fill="none" stroke="#f7f1e8" stroke-width="22"/>
-    <rect x="80" y="420" width="268" height="20" rx="10" fill="#f7f1e8"/>
+    <circle cx="256" cy="268" r="190" fill="#ffffff" opacity=".07"/>
+    <ellipse cx="256" cy="410" rx="130" ry="18" fill="#0f2f57" opacity=".25"/>
+    <path d="M140 222h200v86a88 88 0 0 1-88 88h-24a88 88 0 0 1-88-88z" fill="#f6d36b"/>
+    <path d="M140 222h200v22h-200z" fill="#fecc02"/>
+    <path d="M340 244h18a38 38 0 0 1 0 76h-22" fill="none" stroke="#f6d36b" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="208" cy="290" r="14" fill="#23395d"/>
+    <circle cx="272" cy="290" r="14" fill="#23395d"/>
+    <circle cx="184" cy="320" r="12" fill="#f6c9bd"/>
+    <circle cx="296" cy="320" r="12" fill="#f6c9bd"/>
+    <path d="M214 332q26 20 52 0" fill="none" stroke="#23395d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M186 194c-10-14 10-22 0-38M222 194c-10-14 10-22 0-38" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M262 116h96a26 26 0 0 1 26 26v32a26 26 0 0 1-26 26h-42l-22 22v-22h-32a26 26 0 0 1-26-26v-32a26 26 0 0 1 26-26z" fill="#fecc02"/>
+    <text x="310" y="174" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', Arial, sans-serif" font-size="42" font-weight="800" fill="#23395d">Hej!</text>
   </g>
 </svg>
