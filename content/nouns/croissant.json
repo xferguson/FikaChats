@@ -10,7 +10,7 @@
   },
   "glossEn": "croissant",
   "category": "savoury",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
-  "confidence": "uncertain",
-  "notes": "Loanword: plural form needs SAOL confirmation."
+  "source": "SAOL https://svenska.se/saol/?id=12284&sok=croissant: en croissant, croissanten, pl. croissanter, croissanterna",
+  "confidence": "verified",
+  "notes": "SAOL: en croissant, croissanten, plural croissanter, croissanterna (confirmed, not croissants)."
 }

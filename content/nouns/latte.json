@@ -5,12 +5,12 @@
   "forms": {
     "indefSg": "latte",
     "defSg": "latten",
-    "indefPl": null,
-    "defPl": null
+    "indefPl": "lattar",
+    "defPl": "lattarna"
   },
   "glossEn": "latte",
   "category": "hot-drink",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
-  "confidence": "uncertain",
-  "notes": "Loanword: definite form, plural and gender need SAOL confirmation."
+  "source": "SAOL https://svenska.se/saol/?id=421192&sok=latte: en latte, latten, pl. lattar, lattarna",
+  "confidence": "verified",
+  "notes": "SAOL: en latte, latten, plural lattar, lattarna. Filled in the plural forms (were null). So \"ett latte\" is a gender error."
 }

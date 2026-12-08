@@ -2,8 +2,8 @@
   "id": "kan",
   "form": "kan",
   "pos": "verb",
+  "lemma": "kunna",
   "glossEn": "can (present)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "lemma": "kunna"
+  "source": "SAOL https://svenska.se/saol/?id=48795&sok=kunna: verb kunna, presens \"kan\"",
+  "confidence": "verified"
 }

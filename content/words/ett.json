@@ -2,10 +2,10 @@
   "id": "ett",
   "form": "ett",
   "pos": "article",
-  "glossEn": "a/an (neuter gender)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
   "gender": "neuter",
   "number": "singular",
-  "definiteness": "indefinite"
+  "definiteness": "indefinite",
+  "glossEn": "a/an (neuter gender)",
+  "source": "SAOL https://svenska.se/saol/?id=367357&sok=ett: obestämd artikel \"ett\" (neuter of \"en\")",
+  "confidence": "verified"
 }

@@ -2,9 +2,9 @@
   "id": "num-1",
   "form": "en",
   "pos": "numeral",
-  "glossEn": "one (common)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
+  "gender": "common",
   "value": 1,
-  "gender": "common"
+  "glossEn": "one (common)",
+  "source": "SAOL https://svenska.se/saol/?id=16804&sok=en: räkneord \"en\" (neuter \"ett\")",
+  "confidence": "verified"
 }

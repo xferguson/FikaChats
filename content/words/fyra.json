@@ -2,8 +2,8 @@
   "id": "fyra",
   "form": "fyra",
   "pos": "numeral",
+  "value": 4,
   "glossEn": "four",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "value": 4
+  "source": "SAOL https://svenska.se/saol/?id=23246&sok=fyra: räkneord \"fyra\"",
+  "confidence": "verified"
 }

@@ -10,8 +10,8 @@
   },
   "glossEn": "coffee",
   "category": "hot-drink",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session",
-  "confidence": "uncertain",
   "servingGender": "common",
-  "notes": "Lexically ett-ord (kaffet), but a serving is ordered as \"en kaffe\" (like \"en kopp kaffe\"). Needs SAOL confirmation of gender and serving usage before use."
+  "source": "SAOL https://svenska.se/saol/?id=41070&sok=kaffe: ett kaffe, kaffet (no plural listed); SO https://svenska.se/so/?id=201044&sok=kaffe",
+  "confidence": "verified",
+  "notes": "SAOL and SO list kaffe as an ett-word (ett kaffe, kaffet; SO example \"ett kaffe från Colombias högländer\"), no plural. \"En kaffe\" for a served cup is the common colloquial ellipsis of \"en kopp kaffe\" but is not listed in SAOL/SO: servingGender \"common\" is kept only so that the grader accepts it (lenient), it is not a dictionary claim. SO: https://svenska.se/so/?id=201044&sok=kaffe"
 }

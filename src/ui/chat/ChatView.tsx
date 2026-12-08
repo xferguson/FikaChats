@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Turn } from '../../engine/types';
+import { BaristaAvatar } from './BaristaAvatar';
 import './chat.css';
 
 export interface ChatViewProps {
@@ -20,6 +21,7 @@ function Bubble({ turn }: BubbleProps) {
   const glossable = turn.speaker === 'barista' && turn.glossEn !== undefined;
   return (
     <li class={`bubble bubble--${turn.speaker}`} data-speaker={turn.speaker}>
+      {turn.speaker === 'barista' ? <BaristaAvatar /> : null}
       {glossable ? (
         <button
           type="button"

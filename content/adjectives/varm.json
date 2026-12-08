@@ -7,7 +7,6 @@
     "pluralOrDefinite": "varma"
   },
   "glossEn": "warm, hot",
-  "source": "Not verified: svenska.se/SAOL unreachable in authoring session (host blocked by network allowlist)",
-  "confidence": "uncertain",
-  "notes": "Forms written from the author's lexical knowledge; not checked against SAOL/svenska.se."
+  "source": "SAOL https://svenska.se/saol/?id=107464&sok=varm: en varm, ett varmt, den/det/de varma",
+  "confidence": "verified"
 }

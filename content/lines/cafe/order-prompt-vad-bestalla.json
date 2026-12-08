@@ -1,0 +1,9 @@
+{
+  "id": "order-prompt-vad-bestalla",
+  "scenario": "cafe",
+  "beat": "order-prompt",
+  "sv": "Vad vill du beställa?",
+  "glossEn": "What would you like to order?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=7047&sok=best%C3%A4lla (beställa). Free combination of attested words",
+  "confidence": "verified"
+}

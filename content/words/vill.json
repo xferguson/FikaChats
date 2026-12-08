@@ -2,8 +2,8 @@
   "id": "vill",
   "form": "vill",
   "pos": "verb",
+  "lemma": "vilja",
   "glossEn": "want (present)",
-  "source": "SAOL (svenska.se) basic closed-class/common word; checked from lexical knowledge. Web lookup unavailable in the authoring session",
-  "confidence": "verified",
-  "lemma": "vilja"
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja: verb vilja, presens \"vill\"",
+  "confidence": "verified"
 }
