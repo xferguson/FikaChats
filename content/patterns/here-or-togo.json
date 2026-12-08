@@ -1,0 +1,15 @@
+{
+  "id": "here-or-togo",
+  "intent": "here-or-togo",
+  "patterns": [
+    "{where=här}",
+    "jag äter {where=här}",
+    "jag sitter {where=här}",
+    "ta {where=med}",
+    "jag tar {where=med}",
+    "jag tar den {where=med}",
+    "jag tar det {where=med}",
+    "jag tar dem {where=med}",
+    "att ta {where=med}"
+  ]
+}

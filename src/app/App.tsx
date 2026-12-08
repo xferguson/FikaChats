@@ -11,6 +11,7 @@ import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
 import { createProgressStore } from '../storage/progressStore';
 import type { ProgressStore } from '../storage/types';
+import { seedFromSearch } from './seedParam';
 import { currentBuild, formatBuildInfo } from './buildInfo';
 import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
@@ -24,7 +25,8 @@ type Screen =
   | { readonly name: 'end'; readonly result: RoundResult };
 
 // Shell-level entropy for a fresh round seed (the pure core never reads Math.random).
-const freshSeed = (): string => seedFromNumber(Math.floor(Math.random() * 0x100000000));
+const freshSeed = (): string =>
+  seedFromSearch(window.location.search) ?? seedFromNumber(Math.floor(Math.random() * 0x100000000));
 
 export interface AppProps {
   /** Injectable for tests; production uses the real service-worker hook. */

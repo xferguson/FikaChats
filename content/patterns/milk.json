@@ -1,0 +1,16 @@
+{
+  "id": "milk",
+  "intent": "milk",
+  "patterns": [
+    "{milk=havremjölk}",
+    "{milk=mjölk}",
+    "vanlig {milk=mjölk}",
+    "med {milk=havremjölk}",
+    "med {milk=mjölk}",
+    "{milk=ingen} mjölk",
+    "jag vill ha {milk=havremjölk}",
+    "jag vill ha {milk=mjölk}",
+    "jag tar {milk=havremjölk}",
+    "jag tar {milk=mjölk}"
+  ]
+}

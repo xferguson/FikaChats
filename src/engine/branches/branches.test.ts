@@ -67,7 +67,10 @@ const orderParse: Parse = (input, ctx) =>
 
 /** Orders `item` from a fresh round seeded with `seed` and returns the state after the order beat. */
 const afterOrdering = (seed: string, c: Content = content): RoundState => {
-  const greeted = step(startRound(cafeScenario, rngFromSeed(seed), c), 'hej', { parse, content: c });
+  const greeted = step(startRound(cafeScenario, rngFromSeed(seed), c), 'hej', {
+    parse,
+    content: c,
+  });
   return step(greeted, 'en kanelbulle', { parse: orderParse, content: c });
 };
 
@@ -196,7 +199,7 @@ describe('out of stock', () => {
         order: [{ nounId: item, quantity: 1 }],
         turns: [...state.turns, { speaker: 'learner' as const, text: 'x' }],
       };
-      return afterOrder(ordered, [], content, () => []);
+      return afterOrder(ordered, [item], content, () => []);
     });
     expect(outcomes.every((o) => o === undefined || o.round.menu.every((m) => m.available))).toBe(
       true,

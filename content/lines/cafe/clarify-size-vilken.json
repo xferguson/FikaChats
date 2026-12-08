@@ -1,0 +1,10 @@
+{
+  "id": "clarify-size-vilken",
+  "scenario": "cafe",
+  "beat": "size",
+  "sv": "Vilken storlek vill du ha?",
+  "glossEn": "Which size would you like?",
+  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
+  "confidence": "uncertain",
+  "notes": "Common café phrasing written from the author's lexical knowledge; please confirm idiom, then set verified."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "clarify-milk-vilken",
+  "scenario": "cafe",
+  "beat": "milk",
+  "sv": "Vilken mjölk vill du ha?",
+  "glossEn": "Which milk would you like?",
+  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
+  "confidence": "uncertain",
+  "notes": "Common café phrasing written from the author's lexical knowledge; please confirm idiom, then set verified."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "clarify-here-or-togo",
+  "scenario": "cafe",
+  "beat": "here-or-togo",
+  "sv": "Här eller ta med?",
+  "glossEn": "Eat here or take away?",
+  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
+  "confidence": "uncertain",
+  "notes": "Standard café phrasing written from the author's lexical knowledge; please confirm idiom, then set verified."
+}

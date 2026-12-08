@@ -1,0 +1,10 @@
+{
+  "id": "out-of-stock-tyvarr",
+  "scenario": "cafe",
+  "beat": "out-of-stock",
+  "sv": "Tyvärr, {item} är slut.",
+  "glossEn": "Sorry, the {item} is sold out.",
+  "source": "Not checked against svenska.se/SAOB in the authoring session (phrase-level check not possible there)",
+  "confidence": "uncertain",
+  "notes": "{item} is replaced by the noun's definite plural (or definite singular if it has none) from content/nouns. Please confirm idiom ('vara slut'), then set verified."
+}
