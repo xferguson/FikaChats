@@ -117,4 +117,16 @@ describe('migrate', () => {
     storage.setItem(key, JSON.stringify({ version: 1, data: [{ nope: 1 }] }));
     expect(createProgressStore(storage).loadMisses()).toEqual([]);
   });
+
+  describe('settings', () => {
+    it('defaults play buttons on, round-trips, and survives corrupt data', () => {
+      const storage = makeStorage();
+      const store = createProgressStore(storage);
+      expect(store.loadShowPlayButtons()).toBe(true);
+      expect(store.saveShowPlayButtons(false).ok).toBe(true);
+      expect(createProgressStore(storage).loadShowPlayButtons()).toBe(false);
+      storage.setItem('fikachats:settings', '{nope');
+      expect(createProgressStore(storage).loadShowPlayButtons()).toBe(true);
+    });
+  });
 });

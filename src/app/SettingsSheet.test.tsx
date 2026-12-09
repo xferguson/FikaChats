@@ -59,4 +59,19 @@ describe('SettingsSheet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Parser-data' }));
     expect(onOpenParserData).toHaveBeenCalledOnce();
   });
+
+  it('toggles play buttons', () => {
+    const onTogglePlayButtons = vi.fn();
+    render(
+      <SettingsSheet
+        {...baseProps}
+        showPlayButtons={true}
+        onTogglePlayButtons={onTogglePlayButtons}
+      />,
+    );
+    const box = screen.getByRole('checkbox', { name: 'Visa uppspelningsknappar' });
+    expect(box).toBeChecked();
+    fireEvent.click(box);
+    expect(onTogglePlayButtons).toHaveBeenCalledWith(false);
+  });
 });

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadContent } from '../../content/load';
 import type { RoundState } from '../../engine/types';
 import { ModelAnswers } from './ModelAnswers';
@@ -44,5 +44,20 @@ describe('ModelAnswers', () => {
     render(<ModelAnswers state={state('completed')} content={{ ...content, models: [] }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Visa modellsvar' }));
     expect(screen.getByText('Inga modellsvar finns ännu.')).toBeInTheDocument();
+  });
+
+  it('adds a play button per model answer that speaks the Swedish text', async () => {
+    vi.stubGlobal('speechSynthesis', { cancel: vi.fn() });
+    const speech = await import('../../speech/speak');
+    const spy = vi.spyOn(speech, 'speak').mockReturnValue(true);
+    render(<ModelAnswers state={state('completed')} content={content} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visa modellsvar' }));
+    const items = document.querySelectorAll('.model-answers li');
+    const buttons = screen.getAllByRole('button', { name: 'Lyssna' });
+    expect(buttons).toHaveLength(items.length);
+    fireEvent.click(buttons[0] as HTMLElement);
+    expect(spy).toHaveBeenCalledWith(items[0]?.querySelector('q')?.textContent, expect.anything());
+    spy.mockRestore();
+    vi.unstubAllGlobals();
   });
 });
