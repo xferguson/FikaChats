@@ -14,7 +14,7 @@ import { type AppUpdate, useAppUpdate } from '../pwa/useAppUpdate';
 import { clearAppData } from '../storage/clearAppData';
 import { createProgressStore } from '../storage/progressStore';
 import type { FlaggedInput, MissedInput, ProgressStore } from '../storage/types';
-import { seedFromSearch } from './seedParam';
+import { seedFromSearch, twistsFromSearch } from './seedParam';
 import { currentBuild, formatBuildInfo } from './buildInfo';
 import { CafeScreen } from './CafeScreen';
 import { EndScreen } from './EndScreen';
@@ -101,6 +101,7 @@ export const App = ({
             parse={parse}
             scenario={cafeScenario}
             seed={screen.seed}
+            twists={twistsFromSearch(window.location.search)}
             onFlag={({ text, beat }) => {
               store.saveFlag({
                 text,

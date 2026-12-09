@@ -22,7 +22,7 @@ test('play button speaks a barista line in sv-SE and can be switched off', async
     });
   });
 
-  await page.goto('./?seed=PJ');
+  await page.goto('./?twists=off');
   await page.getByRole('button', { name: 'Start' }).click();
 
   const bubble = page.locator('.bubble--barista').first();
