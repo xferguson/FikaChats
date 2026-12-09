@@ -5,7 +5,8 @@
  * (other tests and tasks address `menu[0]`). Per-round 8-10 item draws and category goals come
  * from `generateRound` (src/engine/generate.ts).
  */
-import type { Scenario } from '../round';
+import type { Scenario } from '../types';
+import { cafeBeats } from './cafe.entry';
 
 const item = (nounId: string, price: number) => ({ nounId, price, available: true }) as const;
 
@@ -46,4 +47,5 @@ export const cafeScenario: Scenario = {
     item('soppa', 75),
   ],
   goal: { briefEn: 'Greet the barista, order something to eat, and pay.', budget: 80 },
+  beats: cafeBeats,
 };
