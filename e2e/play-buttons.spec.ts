@@ -38,6 +38,6 @@ test('play button speaks a barista line in sv-SE and can be switched off', async
 
   await page.getByRole('button', { name: 'Inställningar' }).click();
   await page.getByRole('checkbox', { name: 'Visa uppspelningsknappar' }).uncheck();
-  await page.getByRole('button', { name: 'Stäng' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Stäng' }).click();
   await expect(page.getByRole('button', { name: 'Lyssna' })).toHaveCount(0);
 });
