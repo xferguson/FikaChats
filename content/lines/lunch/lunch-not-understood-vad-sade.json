@@ -1,0 +1,10 @@
+{
+  "id": "lunch-not-understood-vad-sade",
+  "scenario": "lunch",
+  "beat": "not-understood",
+  "sv": "Vad sade du?",
+  "glossEn": "What did you say?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (exact example \"vad sade du?\")",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

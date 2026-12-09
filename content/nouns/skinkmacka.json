@@ -1,0 +1,15 @@
+{
+  "id": "skinkmacka",
+  "lemma": "skinkmacka",
+  "gender": "common",
+  "forms": {
+    "indefSg": "skinkmacka",
+    "defSg": "skinkmackan",
+    "indefPl": "skinkmackor",
+    "defPl": "skinkmackorna"
+  },
+  "glossEn": "ham sandwich",
+  "category": "savoury",
+  "source": "SAOL https://svenska.se/saol/?id=83141&sok=skinkmacka: en skinkmacka, skinkmackan, pl. skinkmackor, skinkmackorna",
+  "confidence": "verified"
+}

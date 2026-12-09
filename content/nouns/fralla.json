@@ -1,0 +1,14 @@
+{
+  "id": "fralla",
+  "lemma": "fralla",
+  "gender": "common",
+  "forms": {
+    "indefSg": "fralla",
+    "defSg": "frallan",
+    "indefPl": "frallor",
+    "defPl": "frallorna"
+  },
+  "glossEn": "bread roll",
+  "source": "SAOL https://svenska.se/saol/?id=21781&sok=fralla: en fralla, frallan, pl. frallor, frallorna (franskbröd)",
+  "confidence": "verified"
+}

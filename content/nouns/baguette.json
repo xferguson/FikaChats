@@ -1,0 +1,14 @@
+{
+  "id": "baguette",
+  "lemma": "baguette",
+  "gender": "common",
+  "forms": {
+    "indefSg": "baguette",
+    "defSg": "baguetten",
+    "indefPl": "baguetter",
+    "defPl": "baguetterna"
+  },
+  "glossEn": "baguette",
+  "source": "SAOL https://svenska.se/saol/?id=351912&sok=baguette: en baguette, baguetten, pl. baguetter, baguetterna (långt och smalt franskbröd)",
+  "confidence": "verified"
+}

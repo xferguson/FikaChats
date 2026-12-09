@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-have-yes-javisst",
+  "scenario": "lunch",
+  "beat": "answer-have-yes",
+  "sv": "Ja, javisst!",
+  "glossEn": "Yes, of course!",
+  "source": "SAOL https://svenska.se/saol/?id=39917&sok=javisst (javisst, interjektion); SAOL https://svenska.se/saol/?id=39718&sok=ja (ja)",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

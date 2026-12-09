@@ -4,7 +4,6 @@
  * form comes from content (lexicon + models), never from code.
  */
 import type { Content } from '../content/validate';
-import { CAFE_BEATS } from '../engine/round';
 import { pick, rngAt } from '../engine/rng';
 import type { OrderLine, RngState, RoundState } from '../engine/types';
 
@@ -78,7 +77,7 @@ export const renderModels = (state: RoundState, content: Content): readonly Mode
   const first = state.order[0];
   const item = first ? itemPhrase(content, first) : undefined;
 
-  return CAFE_BEATS.flatMap((b, index): readonly ModelBeat[] => {
+  return state.round.beats.flatMap((b, index): readonly ModelBeat[] => {
     if (b.beat === ORDER_BEAT && !item) return [];
     const phrasings: readonly Phrasing[] = content.models
       .filter((m) => m.scenario === scenarioId && m.beat === b.beat)

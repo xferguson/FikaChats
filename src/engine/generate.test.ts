@@ -30,13 +30,13 @@ describe('generateRound', () => {
     expect(round?.scenarioId).toBe('cafe');
   });
 
-  it('has 5-9 distinct, categorised, realistically priced items', () => {
+  it('has 8-10 distinct, categorised, realistically priced items', () => {
     for (let i = 0; i < 200; i++) {
       const round = gen(seedFromNumber(i));
       expect(round).toBeDefined();
       const menu = round?.menu ?? [];
-      expect(menu.length).toBeGreaterThanOrEqual(5);
-      expect(menu.length).toBeLessThanOrEqual(9);
+      expect(menu.length).toBeGreaterThanOrEqual(8);
+      expect(menu.length).toBeLessThanOrEqual(10);
       expect(new Set(menu.map((m) => m.nounId)).size).toBe(menu.length);
       for (const item of menu) {
         expect(categoryOf.get(item.nounId)).toBeDefined();

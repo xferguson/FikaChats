@@ -1,0 +1,10 @@
+{
+  "id": "lunch-rephrase-order-vad-vill",
+  "scenario": "lunch",
+  "beat": "rephrase-order",
+  "sv": "Vad vill du ha?",
+  "glossEn": "What would you like?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
+  "confidence": "verified",
+  "notes": "Swedish text identical to existing entry order-prompt-vad-vill; no new Swedish claim. Beat-specific rephrase of the question. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

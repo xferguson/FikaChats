@@ -1,0 +1,9 @@
+{
+  "id": "bakery-order-prompt-vad-vill",
+  "scenario": "bakery",
+  "beat": "order-prompt",
+  "sv": "Vad vill du ha?",
+  "glossEn": "What would you like?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

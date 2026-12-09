@@ -8,7 +8,7 @@ const say = async (page: Page, text: string) => {
 test('play a full café round, then the result persists across reload', async ({ page }) => {
   await page.goto('./?twists=off');
   await expect(page.getByText('Spelade rundor: 0')).toBeVisible();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
 
   await page.getByRole('button', { name: 'Meny' }).click();
   await expect(page.getByRole('list', { name: 'Meny' })).toContainText('kr');
@@ -25,7 +25,7 @@ test('play a full café round, then the result persists across reload', async ({
 
 test('gibberish gets a clarification and the round continues', async ({ page }) => {
   await page.goto('./?twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await say(page, 'Hej');
   await say(page, 'qwxzy');
   await expect(page.getByText('qwxzy')).toBeVisible();
@@ -37,7 +37,7 @@ test('gibberish gets a clarification and the round continues', async ({ page }) 
 
 test('three gibberish inputs escalate: Förlåt?, rephrase, English nudge', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await say(page, 'Hej');
   const barista = page.locator('[data-speaker="barista"]');
   const before = await barista.count();

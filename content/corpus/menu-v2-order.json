@@ -1,0 +1,33 @@
+{
+  "id": "menu-v2-order",
+  "intent": "order",
+  "accept": [
+    { "text": "Jag vill ha en bryggkaffe", "note": "menu v2: hot drink, serving gender" },
+    { "text": "Jag vill ha en espresso, tack", "note": "menu v2: hot drink + tack" },
+    { "text": "Jag vill ha en läsk", "note": "menu v2: cold drink" },
+    { "text": "Jag vill ha ett mineralvatten", "note": "menu v2: ett-word drink" },
+    { "text": "Jag vill ha en mazarin", "note": "menu v2: pastry" },
+    { "text": "Kan jag få en prinsesstårta?", "note": "menu v2: Kan jag få + cake" },
+    { "text": "Jag vill ha två sockerkakor", "note": "menu v2: numeral + plural" },
+    {
+      "text": "Jag vill ha ett wienerbröd och en espresso",
+      "note": "menu v2: ett-word + och list"
+    },
+    { "text": "Jag tar en ostmacka", "note": "menu v2: Jag tar + sandwich" },
+    { "text": "Jag vill ha en skinkmacka och en läsk", "note": "menu v2: sandwich + drink" },
+    { "text": "Jag skulle vilja ha en räksmörgås", "note": "menu v2: Jag skulle vilja ha" },
+    { "text": "Jag vill ha en sallad, tack", "note": "menu v2: lunch item" },
+    { "text": "Jag vill ha en soppa", "note": "menu v2: lunch item" }
+  ],
+  "reject": [],
+  "errors": [
+    {
+      "text": "Jag vill ha ett mazarin",
+      "expect": [{ "type": "gender", "word": "ett" }]
+    },
+    {
+      "text": "Jag vill ha en wienerbröd",
+      "expect": [{ "type": "gender", "word": "en" }]
+    }
+  ]
+}

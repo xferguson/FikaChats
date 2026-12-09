@@ -1,0 +1,15 @@
+{
+  "id": "mineralvatten",
+  "lemma": "mineralvatten",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "mineralvatten",
+    "defSg": "mineralvattnet",
+    "indefPl": "mineralvatten",
+    "defPl": "mineralvattnen"
+  },
+  "glossEn": "mineral water",
+  "category": "cold-drink",
+  "source": "SAOL https://svenska.se/saol/?id=57638&sok=mineralvatten: ett mineralvatten, mineralvattnet, pl. mineralvatten, best. pl. mineralvattnen",
+  "confidence": "verified"
+}

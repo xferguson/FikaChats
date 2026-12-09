@@ -1,0 +1,21 @@
+{
+  "id": "menu-v2-ask-have",
+  "intent": "ask-have",
+  "accept": [
+    { "text": "Har ni mazariner?", "note": "menu v2: plural" },
+    { "text": "Har ni prinsesstårta?", "note": "menu v2: Har ni + noun" },
+    { "text": "Har ni sockerkakor?", "note": "menu v2: plural" },
+    { "text": "Har ni wienerbröd?", "note": "menu v2: ett-word" },
+    { "text": "Har ni en espresso?", "note": "menu v2: Har ni + en-word" },
+    { "text": "Har ni läsk?", "note": "menu v2: Har ni + noun" },
+    { "text": "Har ni mineralvatten?", "note": "menu v2: Har ni + noun" },
+    { "text": "Har ni bryggkaffe?", "note": "menu v2: Har ni + noun" },
+    { "text": "Finns det ostmackor?", "note": "menu v2: Finns det + plural" },
+    { "text": "Har ni skinkmackor?", "note": "menu v2: plural" },
+    { "text": "Har ni räksmörgåsar?", "note": "menu v2: plural" },
+    { "text": "Har ni sallad?", "note": "menu v2: lunch item" },
+    { "text": "Har ni soppa?", "note": "menu v2: lunch item" }
+  ],
+  "reject": [],
+  "errors": []
+}
