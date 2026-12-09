@@ -4,7 +4,7 @@
   "beat": "bye",
   "sv": "Ha en bra dag!",
   "glossEn": "Have a good day!",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
-  "confidence": "uncertain",
-  "notes": "SO ha (https://svenska.se/so/?id=177481&sok=ha) attests the pattern \"ha en trevlig kväll!\", but \"Ha en bra dag!\" is not itself listed in SAOL or SO (searched svenska.se for \"bra dag\", \"trevlig dag\"; SO dag has only \"god dag\"). Left uncertain until a corpus source is found. \"Tack så mycket, hej då!\" covers this beat meanwhile. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "source": "SO https://svenska.se/so/?id=177481&sok=ha (ha: \"ha en trevlig kväll!\"); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2001&cqp=%5Bword%3D%22ha%22+%25c%5D+%5Bword%3D%22en%22+%25c%5D+%5Bword%3D%22bra%22+%25c%5D+%5Bword%3D%22dag%22+%25c%5D+%5Bword%3D%22%21%22%5D&cut=5 (whole phrase, BLOGGMIX2001). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2001): \"Ha en fin morgon ! Ha en bra dag ! Jag är REDO !\". Same phrase as cafe/bye-bra-dag. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

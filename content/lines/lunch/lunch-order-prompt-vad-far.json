@@ -4,7 +4,7 @@
   "beat": "order-prompt",
   "sv": "Vad får det vara?",
   "glossEn": "What can I get you?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
-  "confidence": "uncertain",
-  "notes": "The formula \"Vad får det vara?\" (what can I get you) is the standard counter question, but it is not listed as an idiom or example in SAOL or SO (svenska.se: SO få, SO vara, search \"vad får det vara\" checked); words are fine (vad, få: https://svenska.se/saol/?id=23364&sok=f%C3%A5, vara). Left uncertain until a corpus or dictionary source is found. \"Vad vill du ha?\" and \"Vad vill du beställa?\" cover this beat meanwhile. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "source": "SAOL https://svenska.se/saol/?id=23364&sok=f%C3%A5 (få); SO https://svenska.se/so/?id=385161&sok=vad (vad); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=FLASHBACK-OVRIGT&cqp=%5Bword%3D%22vad%22+%25c%5D+%5Bword%3D%22f%C3%A5r%22+%25c%5D+%5Bword%3D%22det%22+%25c%5D+%5Bword%3D%22vara%22+%25c%5D+%5Bword%3D%22%5C%3F%22%5D&cut=5 (whole phrase, FLASHBACK-OVRIGT). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (FLASHBACK-OVRIGT): \"Nå , vad får det vara ?\". Same phrase as cafe/order-prompt-vad-far. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }
