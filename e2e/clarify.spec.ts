@@ -1,19 +1,30 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+
+// The barista picks one of several "anything else?" variants at random, so accept any of the
+// (non-uncertain) lines from content rather than retyping Swedish here.
+const LINES_DIR = 'content/lines/cafe';
+const anythingElseLines: readonly string[] = readdirSync(LINES_DIR)
+  .map((f) => JSON.parse(readFileSync(`${LINES_DIR}/${f}`, 'utf8')) as Record<string, string>)
+  .filter((l) => l['beat'] === 'anything-else' && l['confidence'] !== 'uncertain')
+  .map((l) => l['sv'] ?? '');
+const anythingElse = new RegExp(
+  anythingElseLines.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+);
 
 const say = async (page: Page, text: string) => {
   await page.getByLabel('Ditt svar').fill(text);
   await page.getByRole('button', { name: 'Skicka' }).click();
 };
 
-// Seed PE makes the barista ask "anything else?" after the first order.
 test('the barista asks "anything else?", the learner orders again, then pays', async ({ page }) => {
-  await page.goto('./?seed=PE');
+  await page.goto('./?twists=anything-else');
   await page.getByRole('button', { name: 'Start' }).click();
 
   await say(page, 'Hej');
   await say(page, 'Jag vill ha en kanelbulle');
   const conversation = page.getByRole('list', { name: 'Samtal' });
-  await expect(conversation).toContainText(/[Nn]ågot mer\?/);
+  await expect(conversation).toContainText(anythingElse);
 
   await say(page, 'Ja tack');
   await say(page, 'Jag vill ha en kaka');
@@ -23,7 +34,7 @@ test('the barista asks "anything else?", the learner orders again, then pays', a
 });
 
 test('a misunderstood answer to the clarifying question is asked again', async ({ page }) => {
-  await page.goto('./?seed=PE');
+  await page.goto('./?twists=anything-else');
   await page.getByRole('button', { name: 'Start' }).click();
   await say(page, 'Hej');
   await say(page, 'Jag vill ha en kanelbulle');

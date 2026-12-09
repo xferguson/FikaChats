@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env['E2E_PORT'] ?? 4173);
+// Per-run port so parallel sessions never share a preview server. Stored in the environment so
+// Playwright workers (which re-read this file in other processes) agree with the main process.
+process.env['E2E_PORT'] ??= String(4173 + (process.pid % 1000));
+const PORT = Number(process.env['E2E_PORT']);
 
 export default defineConfig({
   testDir: 'e2e',
