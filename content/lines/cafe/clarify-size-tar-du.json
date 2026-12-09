@@ -4,6 +4,7 @@
   "beat": "size",
   "sv": "Vilken storlek tar du?",
   "glossEn": "Which size do you take?",
-  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=95687&sok=ta (ta: tar). Free combination of attested words",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=95687&sok=ta (ta: tar); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2013&cqp=%5Bword%3D%22vilken%22+%25c%5D+%5Bword%3D%22storlek%22+%25c%5D+%5Bword%3D%22tar%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2013). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2013): \"Vilken storlek tar du i så fall ?\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

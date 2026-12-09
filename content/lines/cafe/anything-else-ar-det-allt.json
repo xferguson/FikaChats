@@ -4,6 +4,7 @@
   "beat": "anything-else",
   "sv": "Är det allt?",
   "glossEn": "Is that all?",
-  "source": "SAOL https://svenska.se/saol/?id=107344&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=426622&sok=det (det); SAOL https://svenska.se/saol/?id=439523&sok=all (all: allt); SO https://svenska.se/so/?id=102150&sok=all. Free combination of attested words",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=107344&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=426622&sok=det (det); SAOL https://svenska.se/saol/?id=439523&sok=all (all: allt); SO https://svenska.se/so/?id=102150&sok=all; Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2008&cqp=%5Bword%3D%22%C3%A4r%22+%25c%5D+%5Bword%3D%22det%22+%25c%5D+%5Bword%3D%22allt%22+%25c%5D+%5Bword%3D%22%5C%3F%22%5D&cut=5 (whole phrase, BLOGGMIX2008). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2008): \"Är det allt ? För det är bara\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

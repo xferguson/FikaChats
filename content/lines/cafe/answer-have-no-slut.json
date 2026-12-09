@@ -4,6 +4,7 @@
   "beat": "answer-have-no",
   "sv": "Nej, tyvärr, det finns inte i dag.",
   "glossEn": "No, sorry, we do not have it today.",
-  "source": "SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=19590&sok=finnas (finns); SAOL https://svenska.se/saol/?id=36480&sok=i%20dag (i dag); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej); Free combination of attested words",
-  "confidence": "verified"
+  "source": "Not confirmed: whole phrase not found in Korp (see notes); SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=19590&sok=finnas (finns); SAOL https://svenska.se/saol/?id=36480&sok=i%20dag (i dag); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej)",
+  "confidence": "uncertain",
+  "notes": "Korp attests \"Nej , tyvärr , det har vi inte\" (TWITTER-2016) and \"Nej , tyvärr , det finns inte\" (GP2010: \"Social solidaritet ? Nej , tyvärr , det finns inte .\"), but no hit for the whole line ending \"det finns inte i dag\". Left uncertain (T7.1); answer-have-no-tyvarr covers this beat."
 }

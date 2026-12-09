@@ -4,7 +4,7 @@
   "beat": "not-understood",
   "sv": "Förlåt?",
   "glossEn": "Sorry?",
-  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
-  "confidence": "uncertain",
-  "notes": "SAOL/SO list förlåt (https://svenska.se/so/?id=162956&sok=f%C3%B6rl%C3%A5t) only as an apology (\"uttryck för önskan att bli förlåten\"); the questioning \"Förlåt?\" meaning \"pardon?\" is not attested there. Left uncertain until a corpus source is found. \"Ursäkta, vad sa du?\" and \"Vad sade du?\" cover this beat meanwhile."
+  "source": "SO https://svenska.se/so/?id=162956&sok=f%C3%B6rl%C3%A5t (förlåt); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2007&cqp=%5Bword%3D%22f%C3%B6rl%C3%A5t%22+%25c%5D+%5Bword%3D%22%5C%3F%22%5D&cut=5 (whole phrase, BLOGGMIX2007). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2007): \"Jag : Förlåt ? Kan det vara dessa siffror\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }
