@@ -1,0 +1,15 @@
+{
+  "id": "raksmorgas",
+  "lemma": "räksmörgås",
+  "gender": "common",
+  "forms": {
+    "indefSg": "räksmörgås",
+    "defSg": "räksmörgåsen",
+    "indefPl": "räksmörgåsar",
+    "defPl": "räksmörgåsarna"
+  },
+  "glossEn": "open prawn sandwich",
+  "category": "savoury",
+  "source": "SAOL https://svenska.se/saol/?id=77388&sok=r%C3%A4ksm%C3%B6rg%C3%A5s: en räksmörgås, räksmörgåsen, pl. räksmörgåsar, räksmörgåsarna",
+  "confidence": "verified"
+}

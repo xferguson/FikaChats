@@ -1,0 +1,16 @@
+{
+  "id": "lask",
+  "lemma": "läsk",
+  "gender": "common",
+  "forms": {
+    "indefSg": "läsk",
+    "defSg": "läsken",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "soft drink",
+  "category": "cold-drink",
+  "source": "SAOL https://svenska.se/saol/?id=54664&sok=l%C3%A4sk: en läsk, läsken (flaska med läskedryck); svenska.se API /api/search/saol?q=läsk",
+  "confidence": "verified",
+  "notes": "Plural left out: the SAOL inflection table for läsk is ambiguous about the plural, and only the singular is needed to order or ask about one."
+}

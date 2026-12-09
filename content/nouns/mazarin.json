@@ -1,0 +1,15 @@
+{
+  "id": "mazarin",
+  "lemma": "mazarin",
+  "gender": "common",
+  "forms": {
+    "indefSg": "mazarin",
+    "defSg": "mazarinen",
+    "indefPl": "mazariner",
+    "defPl": "mazarinerna"
+  },
+  "glossEn": "mazarin (almond tart)",
+  "category": "sweet",
+  "source": "SAOL https://svenska.se/saol/?id=56573&sok=mazarin: en mazarin, mazarinen, pl. mazariner, mazarinerna (ett bakverk)",
+  "confidence": "verified"
+}
