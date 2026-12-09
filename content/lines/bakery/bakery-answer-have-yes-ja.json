@@ -1,0 +1,9 @@
+{
+  "id": "bakery-answer-have-yes-ja",
+  "scenario": "bakery",
+  "beat": "answer-have-yes",
+  "sv": "Ja, det har vi.",
+  "glossEn": "Yes, we have that.",
+  "source": "SAOL https://svenska.se/saol/?id=39718&sok=ja (ja); SAOL https://svenska.se/saol/?id=30812&sok=ha (har); SAOL https://svenska.se/saol/?id=108466&sok=vi (vi); Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

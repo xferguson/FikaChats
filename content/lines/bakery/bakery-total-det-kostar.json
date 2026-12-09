@@ -1,0 +1,9 @@
+{
+  "id": "bakery-total-det-kostar",
+  "scenario": "bakery",
+  "beat": "total",
+  "sv": "Det kostar {price} totalt.",
+  "glossEn": "That costs {price} in total.",
+  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta, \"det kostar pengar\"); SO https://svenska.se/so/?id=365826&sok=total (totalt adverb) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

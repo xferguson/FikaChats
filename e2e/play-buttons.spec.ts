@@ -23,7 +23,7 @@ test('play button speaks a barista line in sv-SE and can be switched off', async
   });
 
   await page.goto('./?twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
 
   const bubble = page.locator('.bubble--barista').first();
   const expected = (await bubble.locator('.bubble__text').innerText()).trim();

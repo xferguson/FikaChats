@@ -1,0 +1,14 @@
+{
+  "id": "limpa",
+  "lemma": "limpa",
+  "gender": "common",
+  "forms": {
+    "indefSg": "limpa",
+    "defSg": "limpan",
+    "indefPl": "limpor",
+    "defPl": "limporna"
+  },
+  "glossEn": "loaf (of bread)",
+  "source": "SAOL https://svenska.se/saol/?id=52240&sok=limpa: en limpa, limpan, pl. limpor, limporna (avlångt stycke matbröd)",
+  "confidence": "verified"
+}

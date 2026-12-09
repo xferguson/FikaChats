@@ -1,0 +1,9 @@
+{
+  "id": "bakery-not-understood-vad-sade",
+  "scenario": "bakery",
+  "beat": "not-understood",
+  "sv": "Vad sade du?",
+  "glossEn": "What did you say?",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (exact example \"vad sade du?\") (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

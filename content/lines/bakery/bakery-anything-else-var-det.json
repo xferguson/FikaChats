@@ -1,0 +1,9 @@
+{
+  "id": "bakery-anything-else-var-det",
+  "scenario": "bakery",
+  "beat": "anything-else",
+  "sv": "Var det något mer?",
+  "glossEn": "Was there anything else?",
+  "source": "SAOL https://svenska.se/saol/?id=107344&sok=vara (vara, verb: var); SAOL https://svenska.se/saol/?id=426622&sok=det (det, pronomen); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något); SO https://svenska.se/so/?id=243240&sok=mer (mer). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

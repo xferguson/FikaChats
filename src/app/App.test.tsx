@@ -20,7 +20,7 @@ describe('App (splash)', () => {
   it('shows the start screen with the app name', () => {
     render(<App useUpdate={fakeUpdate()} />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FikaChats');
-    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Start' })[0] as HTMLElement).toBeInTheDocument();
   });
 
   it('shows an error state when content fails validation', () => {
@@ -38,7 +38,7 @@ describe('App (splash)', () => {
     const store = { loadResults: () => [], saveResult, loadFlags: () => [], saveFlag: vi.fn() };
     // Fixed seed: random clarifying branches would otherwise change the path.
     render(<App useUpdate={fakeUpdate()} store={store} newSeed={() => 'PJ'} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start' })[0] as HTMLElement);
     for (const line of ['Hej', 'Jag vill ha en kanelbulle', 'Jag betalar med kort']) {
       fireEvent.input(screen.getByLabelText('Ditt svar'), { target: { value: line } });
       fireEvent.click(screen.getByRole('button', { name: /skicka/i }));
@@ -79,7 +79,7 @@ describe('App (splash)', () => {
       },
     };
     render(<App useUpdate={fakeUpdate()} store={store} newSeed={() => 'SEED'} now={() => 'T'} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start' })[0] as HTMLElement);
     fireEvent.input(screen.getByLabelText('Ditt svar'), { target: { value: 'qwxzy' } });
     fireEvent.click(screen.getByRole('button', { name: /skicka/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Det var rätt!' }));

@@ -1,0 +1,9 @@
+{
+  "id": "bakery-total-det-blir",
+  "scenario": "bakery",
+  "beat": "total",
+  "sv": "Det blir {price}.",
+  "glossEn": "That will be {price}. ({price} is number plus unit, e.g. 1 krona / 2 kronor; agreement handled by the template filler)",
+  "source": "SO https://svenska.se/so/?id=120511&sok=bli (valens \"det blir något\"); placeholder {price} is filled by the engine (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

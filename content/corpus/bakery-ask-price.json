@@ -1,0 +1,11 @@
+{
+  "id": "bakery-ask-price",
+  "intent": "ask-price",
+  "accept": [
+    { "text": "Vad kostar en limpa?", "note": "bakery: en-word indefinite" },
+    { "text": "Vad kostar formbrödet?", "note": "bakery: ett-word definite" },
+    { "text": "Hur mycket kostar baguetten?", "note": "bakery: Hur mycket kostar + definite" },
+    { "text": "Vad kostar frallorna?", "note": "bakery: definite plural" }
+  ],
+  "reject": []
+}

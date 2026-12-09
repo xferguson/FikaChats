@@ -1,0 +1,9 @@
+{
+  "id": "bakery-bye-tack-hej-da",
+  "scenario": "bakery",
+  "beat": "bye",
+  "sv": "Tack, hej då!",
+  "glossEn": "Thanks, bye!",
+  "source": "SO https://svenska.se/so/?id=355359&sok=tack (tack); SO https://svenska.se/so/?id=2380792&sok=hej%20d%C3%A5 (\"hej då, vi ses i morgon!\") (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

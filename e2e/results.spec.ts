@@ -16,7 +16,7 @@ test('results show stars and seed; retry reproduces the same menu and barista li
   page,
 }) => {
   await page.goto('./?seed=PJ&twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   const firstLine1 = await page.locator('[lang="sv"]').first().innerText();
   await page.getByRole('button', { name: 'Meny' }).click();
   const menu1 = await page.getByRole('list', { name: 'Meny' }).innerText();

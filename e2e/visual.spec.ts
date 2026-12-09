@@ -23,7 +23,7 @@ test('visual: start and chat screens', async ({ page }, info) => {
   await hideBuild(page);
   await expect(page).toHaveScreenshot('start.png', shot);
 
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await page.getByRole('button', { name: 'Meny' }).click();
   await say(page, 'Hej');
   await expect(page.getByLabel('Samtal')).toContainText('Hej');

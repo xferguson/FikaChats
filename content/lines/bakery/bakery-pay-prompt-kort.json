@@ -1,0 +1,9 @@
+{
+  "id": "bakery-pay-prompt-kort",
+  "scenario": "bakery",
+  "beat": "pay-prompt",
+  "sv": "Kort eller swish?",
+  "glossEn": "Card or Swish?",
+  "source": "SO https://svenska.se/so/?id=216016&sok=kort (sense \"betalkort\": \"betala med kort\", \"caféet tar kort, kontanter och swish\"); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

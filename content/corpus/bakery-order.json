@@ -1,0 +1,27 @@
+{
+  "id": "bakery-order",
+  "intent": "order",
+  "accept": [
+    {
+      "text": "Jag vill ha tre kanelbullar och ett formbröd",
+      "note": "bakery: numeral + plural + ett-word"
+    },
+    { "text": "Jag vill ha en limpa", "note": "bakery: en-word loaf" },
+    { "text": "Jag tar en baguette", "note": "bakery: Jag tar + baguette" },
+    { "text": "Kan jag få två frallor?", "note": "bakery: Kan jag få + plural" },
+    { "text": "Jag vill ha fyra kardemummabullar", "note": "bakery: numeral + plural" },
+    { "text": "Jag vill ha ett wienerbröd och en limpa", "note": "bakery: pastry + loaf" },
+    { "text": "Får jag ett formbröd, tack?", "note": "bakery: Får jag + tack" }
+  ],
+  "reject": [],
+  "errors": [
+    {
+      "text": "Jag vill ha en formbröd",
+      "expect": [{ "type": "gender", "word": "en" }]
+    },
+    {
+      "text": "Jag vill ha ett limpa",
+      "expect": [{ "type": "gender", "word": "ett" }]
+    }
+  ]
+}
