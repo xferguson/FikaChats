@@ -81,7 +81,10 @@ export const WordEntry = z.strictObject({
     'conjunction',
     'adverb',
     'interjection',
+    'noun',
   ]),
+  /** Word list this word belongs to (e.g. "method" for payment methods), used by `{slot=@group}`. */
+  group: id.optional(),
   /** Lemma when `form` is an inflected form (e.g. form "vill", lemma "vilja"). */
   lemma: word.optional(),
   gender: Gender.optional(),
