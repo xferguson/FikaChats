@@ -24,6 +24,9 @@ const content: Content = {
     line('order-1', 'order-prompt'),
     line('pay-1', 'pay-prompt'),
     line('bye-1', 'bye'),
+    { ...line('total-1', 'total'), sv: 'sv-total {price}', glossEn: 'en-total {price}' },
+    { ...line('price-1', 'price'), sv: '{price} sv-plural', glossEn: '{price} en-plural' },
+    { ...line('price-one-1', 'price-one'), sv: '{price} sv-one', glossEn: '{price} en-one' },
     line('clarify-1', 'not-understood'),
     line('rephrase-1', 'rephrase-order'),
     line('nudge-1', 'nudge-order'),
@@ -190,6 +193,69 @@ describe('summarise', () => {
       taskCompleted: true,
       stars: 1,
       completedAt: '2026-01-01T00:00:00Z',
+    });
+  });
+});
+
+describe('pay beat total', () => {
+  it('states the inflected total before the pay prompt (plural)', () => {
+    let s = startRound(cafeScenario, rngFromSeed('K7Q2'), content);
+    for (const i of ['greet', 'order']) s = step(s, i, deps);
+    expect(s.turns.slice(-2).map((t) => t.text)).toEqual(['sv-total 60 sv-plural', 'sv-pay-1']);
+  });
+
+  it('uses the singular price phrase for exactly 1', () => {
+    const cheap = {
+      ...cafeScenario,
+      menu: cafeScenario.menu.map((m) => ({ ...m, price: 1 })),
+      goal: { ...cafeScenario.goal, budget: 10 },
+    };
+    const one = understood({
+      intent: 'order',
+      slots: [{ slot: 'item', value: item, quantity: 1 }],
+    });
+    let s = startRound(cheap, rngFromSeed('K7Q2'), content);
+    s = step(s, 'greet', deps);
+    s = step(s, 'one', { parse: () => one, content });
+    expect(s.turns.at(-2)?.text).toBe('sv-total 1 sv-one');
+  });
+});
+
+describe('summarise goal evaluation', () => {
+  const at = '2026-01-01T00:00:00Z';
+  const played = (scenario: typeof cafeScenario) => {
+    let s = startRound(scenario, rngFromSeed('K7Q2'), content);
+    for (const i of ['greet', 'order', 'pay']) s = step(s, i, deps);
+    return s;
+  };
+
+  it('succeeds in budget with no problems', () => {
+    expect(summarise(played(cafeScenario), at)).toMatchObject({
+      taskCompleted: true,
+      goalProblems: [],
+    });
+  });
+
+  it('fails over budget and says why', () => {
+    const tight = { ...cafeScenario, goal: { ...cafeScenario.goal, budget: 50 } };
+    expect(summarise(played(tight), at)).toMatchObject({
+      taskCompleted: false,
+      goalProblems: ['over-budget'],
+    });
+  });
+
+  it('fails when a required category is missing', () => {
+    const needy = {
+      ...cafeScenario,
+      goal: {
+        ...cafeScenario.goal,
+        requirements: [{ category: 'hot-drink' as const, quantity: 1 }],
+      },
+    };
+    const categoryOf = new Map([[item, 'sweet' as const]]);
+    expect(summarise(played(needy), at, categoryOf)).toMatchObject({
+      taskCompleted: false,
+      goalProblems: ['missing-category'],
     });
   });
 });
