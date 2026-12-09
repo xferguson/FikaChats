@@ -5,9 +5,8 @@ const say = async (page: Page, text: string) => {
   await page.getByRole('button', { name: 'Skicka' }).click();
 };
 
-// Seed PE makes the barista ask "anything else?" after the first order.
 test('the barista asks "anything else?", the learner orders again, then pays', async ({ page }) => {
-  await page.goto('./?seed=PE');
+  await page.goto('./?twists=anything-else');
   await page.getByRole('button', { name: 'Start' }).click();
 
   await say(page, 'Hej');
@@ -23,7 +22,7 @@ test('the barista asks "anything else?", the learner orders again, then pays', a
 });
 
 test('a misunderstood answer to the clarifying question is asked again', async ({ page }) => {
-  await page.goto('./?seed=PE');
+  await page.goto('./?twists=anything-else');
   await page.getByRole('button', { name: 'Start' }).click();
   await say(page, 'Hej');
   await say(page, 'Jag vill ha en kanelbulle');

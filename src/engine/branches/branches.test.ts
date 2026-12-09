@@ -278,3 +278,32 @@ describe('twists option', () => {
     expect(second.beat).toBe('pay');
   });
 });
+
+describe('twist-forced outcomes do not depend on content size', () => {
+  const extra: Content = {
+    ...content,
+    lines: [
+      ...content.lines,
+      line('size-2', 'size'),
+      line('more-2', 'anything-else'),
+      line('here-2', 'here-or-togo'),
+      line('oos-2', 'out-of-stock', 'Slut: {item}.', 'Out: {item}.'),
+    ],
+  };
+  const outcome = (twists: Twists, c: Content) =>
+    seeds.slice(0, 50).map((seed) => {
+      const greeted = step(startRound(cafeScenario, rngFromSeed(seed), c), 'hej', {
+        parse,
+        content: c,
+      });
+      const s = step(greeted, 'en kanelbulle', { parse: orderParse, content: c, twists });
+      return [s.beat, s.order.length, s.round.menu.filter((m) => !m.available).length];
+    });
+
+  it.each(['off', 'out-of-stock', 'anything-else', 'here-or-togo'] as const)(
+    'adding verified barista lines leaves "%s" outcomes unchanged',
+    (twists) => {
+      expect(outcome(twists, extra)).toEqual(outcome(twists, content));
+    },
+  );
+});

@@ -5,12 +5,11 @@ const say = async (page: Page, text: string) => {
   await page.getByRole('button', { name: 'Skicka' }).click();
 };
 
-// Seed E45 (found by searching seeds against the engine): the first item ordered is sold out and
-// the second order is followed by the "anything else?" clarifying question.
-test('full information-gap round: price question, sold out, order for two, clarify, pay, results', async ({
+// twists=out-of-stock forces the first ordered item to be sold out; the second order is plain.
+test('full information-gap round: price question, sold out, order for two, pay, results', async ({
   page,
 }) => {
-  await page.goto('./?seed=E45');
+  await page.goto('./?twists=out-of-stock');
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByText('Uppdrag')).toBeVisible();
   const conversation = page.getByRole('list', { name: 'Samtal' });
@@ -26,10 +25,8 @@ test('full information-gap round: price question, sold out, order for two, clari
   await expect(conversation).toContainText(/Tyvärr, kanelbullarna är slut/);
   await expect(page.getByRole('heading', { name: 'Klart!' })).toBeHidden();
 
-  // Order again, for two; the barista asks a clarifying question.
+  // Order again, for two; no further twist, so straight to payment.
   await say(page, 'Jag vill ha två kakor');
-  await expect(conversation).toContainText(/[Nn]ågot mer|[Vv]ill du ha|[Bb]ehöver du|[Vv]ar det/);
-  await say(page, 'Nej tack');
 
   await say(page, 'Jag betalar med kort');
 
