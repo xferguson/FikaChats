@@ -116,7 +116,7 @@ describe('parser coverage on real content', () => {
   });
 
   it(`detects at least ${MIN_ERROR_RECALL * 100}% of corpus grammar errors (T6.3)`, () => {
-    expect(MIN_ERROR_RECALL).toBeGreaterThanOrEqual(0.65);
+    expect(MIN_ERROR_RECALL).toBeGreaterThanOrEqual(0.7);
     expect(
       report.errors.recall,
       `missed: ${report.errors.missed.map((f) => `${f.text} (${f.detail})`).join(' | ')}`,
