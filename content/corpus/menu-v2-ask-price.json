@@ -1,0 +1,26 @@
+{
+  "id": "menu-v2-ask-price",
+  "intent": "ask-price",
+  "accept": [
+    { "text": "Vad kostar en mazarin?", "note": "menu v2: Vad kostar + en-word" },
+    { "text": "Vad kostar mazarinen?", "note": "menu v2: definite" },
+    { "text": "Vad kostar prinsesstårtan?", "note": "menu v2: definite" },
+    { "text": "Hur mycket kostar sockerkakan?", "note": "menu v2: Hur mycket kostar + definite" },
+    { "text": "Vad kostar wienerbrödet?", "note": "menu v2: ett-word definite" },
+    { "text": "Vad kostar en läsk?", "note": "menu v2: en-word drink" },
+    { "text": "Vad kostar mineralvattnet?", "note": "menu v2: syncopated definite" },
+    { "text": "Vad kostar bryggkaffet?", "note": "menu v2: ett-word definite" },
+    { "text": "Hur mycket kostar espresson?", "note": "menu v2: definite" },
+    { "text": "Vad kostar ostmackan?", "note": "menu v2: definite" },
+    { "text": "Vad kostar skinkmackan?", "note": "menu v2: definite" },
+    { "text": "Vad kostar räksmörgåsen?", "note": "menu v2: definite" },
+    { "text": "Vad kostar soppan?", "note": "menu v2: lunch item" }
+  ],
+  "reject": [],
+  "errors": [
+    {
+      "text": "Vad kostar ett mazarin?",
+      "expect": [{ "type": "gender", "word": "ett" }]
+    }
+  ]
+}
