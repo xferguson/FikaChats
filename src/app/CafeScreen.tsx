@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Content } from '../content/validate';
 import { rngFromSeed } from '../engine/rng';
 import { type Scenario, startRound, step } from '../engine/round';
+import type { Twists } from '../engine/branches/branches';
 import type { RoundState } from '../engine/types';
 import type { MissedInput } from '../storage/types';
 import type { Parse } from '../parser/types';
@@ -14,6 +15,8 @@ export interface CafeScreenProps {
   readonly parse: Parse;
   readonly scenario: Scenario;
   readonly seed: string;
+  /** Twist control (`?twists=`); undefined keeps random twists. */
+  readonly twists?: Twists | undefined;
   /** Called once with the final state when the round completes. */
   readonly onComplete: (state: RoundState) => void;
   /** Called when the learner flags a "Förlåt?" reply as wrongly rejecting valid Swedish. */
@@ -27,6 +30,7 @@ export const CafeScreen = ({
   parse,
   scenario,
   seed,
+  twists,
   onComplete,
   onFlag,
   onMiss,
@@ -40,7 +44,7 @@ export const CafeScreen = ({
     content.nouns.find((n) => n.id === nounId)?.lemma ?? nounId;
 
   const submit = (text: string) => {
-    const next = step(state, text, { parse, content });
+    const next = step(state, text, { parse, content, twists });
     setState(next);
     if (next.misses > state.misses) {
       onMiss?.({ text: text.trim(), scenarioId: state.round.scenarioId, beat: state.beat, seed });

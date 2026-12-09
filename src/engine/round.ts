@@ -4,7 +4,7 @@
  */
 import type { Content } from '../content/validate';
 import type { Parse } from '../parser/types';
-import { afterOrder, isBranchBeat, stepBranch } from './branches/branches';
+import { afterOrder, isBranchBeat, stepBranch, type Twists } from './branches/branches';
 import { answerQuestion, QUESTION_INTENTS } from './questions';
 import { escalate } from './misses';
 import { pick, rngAt } from './rng';
@@ -37,6 +37,8 @@ export interface Scenario {
 export interface StepDeps {
   readonly parse: Parse;
   readonly content: Content;
+  /** Twist control from the shell (`?twists=`); undefined keeps the random behaviour. */
+  readonly twists?: Twists | undefined;
 }
 
 /** The café dialogue flow. After the last beat the round completes. */
@@ -153,6 +155,7 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
       newOrder.filter((l) => !state.order.some((o) => o.nounId === l.nounId)).map((l) => l.nounId),
       deps.content,
       say,
+      deps.twists,
     );
     if (detour) return detour;
   }

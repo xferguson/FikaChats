@@ -6,7 +6,14 @@ import { rngFromSeed } from '../rng';
 import { startRound, step } from '../round';
 import { cafeScenario } from '../scenarios/cafe';
 import type { ParseResult, RoundState } from '../types';
-import { BRANCHES, afterOrder, isBranchBeat, stepBranch, twistFromValue, type Twists } from './branches';
+import {
+  BRANCHES,
+  afterOrder,
+  isBranchBeat,
+  stepBranch,
+  twistFromValue,
+  type Twists,
+} from './branches';
 
 const line = (id: string, beat: string, sv = `sv-${id}`, glossEn = `en-${id}`) => ({
   id,
