@@ -4,7 +4,7 @@
   "beat": "answer-price",
   "sv": "{item} kostar {price} kronor.",
   "glossEn": "{item} costs {price} kronor.",
-  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta, \"vad kostar skorna?\"); SAOL https://svenska.se/saol/?id=47996&sok=krona (kronor, myntenheten); Free combination of attested words",
+  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta, \"vad kostar skorna?\"); SAOL https://svenska.se/saol/?id=47996&sok=krona (kronor, myntenheten); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2001&cqp=%5Bword%3D%22det%22+%25c%5D+%5Bword%3D%22kostar%22+%25c%5D+%5Bword%3D%22%5B0-9%5D%2B%22%5D+%5Bword%3D%22kronor%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2001). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "notes": "Korp (BLOGGMIX2001): \"Det kostar 99 kronor .\". Same phrase as cafe/answer-price-kostar. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

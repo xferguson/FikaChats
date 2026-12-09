@@ -4,6 +4,7 @@
   "beat": "anything-else",
   "sv": "Behöver du något mer?",
   "glossEn": "Do you need anything else?",
-  "source": "SAOL https://svenska.se/saol/?id=6393&sok=beh%C3%B6va (behöva, presens behöver); SO https://svenska.se/so/?id=115683&sok=beh%C3%B6va (\"du behöver inte komma om du inte vill\"); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=6393&sok=beh%C3%B6va (behöva, presens behöver); SO https://svenska.se/so/?id=115683&sok=beh%C3%B6va (\"du behöver inte komma om du inte vill\"); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något) (same Swedish as the verified café line; counter dialogue is identical in a bakery); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=FAMILJELIV-GRAVID&cqp=%5Bword%3D%22beh%C3%B6ver%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22n%C3%A5got%22+%25c%5D+%5Bword%3D%22mer%22+%25c%5D+%5Bword%3D%22%5C%3F%22%5D&cut=5 (whole phrase, FAMILJELIV-GRAVID). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (FAMILJELIV-GRAVID): \"Behöver du något mer ? Jag skrek\". Same phrase as cafe/anything-else-behover-du. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

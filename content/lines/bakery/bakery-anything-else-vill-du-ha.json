@@ -4,6 +4,7 @@
   "beat": "anything-else",
   "sv": "Vill du ha något mer?",
   "glossEn": "Would you like anything else?",
-  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon) (same Swedish as the verified café line; counter dialogue is identical in a bakery); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2010&cqp=%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22ha%22+%25c%5D+%5Bword%3D%22n%C3%A5got%22+%25c%5D+%5Bword%3D%22mer%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2010). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2010): \"Vill du ha något mer personligt ?\". Same phrase as cafe/anything-else-vill-du-ha. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

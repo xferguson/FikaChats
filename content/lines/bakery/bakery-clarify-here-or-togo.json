@@ -4,6 +4,7 @@
   "beat": "here-or-togo",
   "sv": "Här eller ta med?",
   "glossEn": "Eat here or take away?",
-  "source": "SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här, adverb); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller, konjunktion); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med, verb phrase); SO https://svenska.se/so/?id=908607&sok=ta+med. Free combination of attested words (elliptical question) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här, adverb); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller, konjunktion); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med, verb phrase); SO https://svenska.se/so/?id=908607&sok=ta+med (elliptical question) (same Swedish as the verified café line; counter dialogue is identical in a bakery); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=FAMILJELIV-ALLMANNA-SAMHALLE&cqp=%5Bword%3D%22h%C3%A4r%22+%25c%5D+%5Bword%3D%22eller%22+%25c%5D+%5Bword%3D%22ta%22+%25c%5D+%5Bword%3D%22med%22+%25c%5D+%5Bword%3D%22%5C%3F%22%5D&cut=5 (whole phrase, FAMILJELIV-ALLMANNA-SAMHALLE). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (FAMILJELIV-ALLMANNA-SAMHALLE): \"Äta här eller ta med ?\". Same phrase as cafe/clarify-here-or-togo. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

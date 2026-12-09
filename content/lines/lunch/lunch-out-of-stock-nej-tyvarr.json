@@ -4,7 +4,7 @@
   "beat": "out-of-stock",
   "sv": "Nej, {item} är tyvärr slut.",
   "glossEn": "No, the {item} is sold out, I am afraid.",
-  "source": "https://svenska.se/saol/?id=85882 (SAOL \"slut\", \"till ända, förbi\": \"maten är slut\"); free combination with tyvärr and nej (SAOL); the placeholder is filled with the definite form from content/nouns",
+  "source": "https://svenska.se/saol/?id=85882 (SAOL \"slut\", \"till ända, förbi\": \"maten är slut\"); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2006&cqp=%5Bword%3D%22%C3%A4r%22+%25c%5D+%5Bword%3D%22tyv%C3%A4rr%22+%25c%5D+%5Bword%3D%22slut%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2006). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "Second variant of the out-of-stock line; same sense of slut as lunch-out-of-stock-tyvarr."
+  "notes": "Korp (BLOGGMIX2006): \"Veggoburgaren är tyvärr slut\" and \"Bartendern : 4:orna är tyvärr slut !\". The leading \"Nej,\" is not part of the matched snippet. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

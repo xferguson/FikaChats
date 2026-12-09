@@ -4,7 +4,7 @@
   "beat": "order-prompt",
   "sv": "Vad vill du beställa?",
   "glossEn": "What would you like to order?",
-  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=7047&sok=best%C3%A4lla (beställa). Free combination of attested words",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=7047&sok=best%C3%A4lla (beställa); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2011&cqp=%5Bword%3D%22vad%22+%25c%5D+%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22best%C3%A4lla%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2011). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "notes": "Korp (BLOGGMIX2011): \"välkommen till mcdonalds vad vill du beställa ?\". Same phrase as cafe/order-prompt-vad-bestalla. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

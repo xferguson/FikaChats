@@ -4,7 +4,7 @@
   "beat": "answer-have-no",
   "sv": "Nej, tyvärr, det har vi inte.",
   "glossEn": "No, sorry, we do not have that.",
-  "source": "SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=30812&sok=ha (har); SAOL https://svenska.se/saol/?id=108466&sok=vi (vi); SAOL https://svenska.se/saol/?id=38892&sok=inte (inte); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej); Free combination of attested words",
+  "source": "SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=30812&sok=ha (har); SAOL https://svenska.se/saol/?id=108466&sok=vi (vi); SAOL https://svenska.se/saol/?id=38892&sok=inte (inte); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=TWITTER-2016&cqp=%5Bword%3D%22nej%22+%25c%5D+%5Bword%3D%22%2C%22%5D+%5Bword%3D%22tyv%C3%A4rr%22+%25c%5D+%5Bword%3D%22%2C%22%5D+%5Bword%3D%22det%22+%25c%5D+%5Bword%3D%22har%22+%25c%5D+%5Bword%3D%22vi%22+%25c%5D+%5Bword%3D%22inte%22+%25c%5D&cut=5 (whole phrase, TWITTER-2016). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "notes": "Korp (TWITTER-2016): \"Nej , tyvärr , det har vi inte .\". Same phrase as cafe/answer-have-no-tyvarr. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }
