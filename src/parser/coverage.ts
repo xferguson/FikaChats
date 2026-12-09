@@ -3,11 +3,14 @@
  * riskiest assumption (does it understand real learner Swedish?). Pure.
  */
 import type { Content } from '../content/validate';
+import { checkAgreement } from '../grading/agreement';
 import type { Parse } from './types';
 
 /** Gated thresholds. Raise over time; never lower. */
 export const MIN_ACCEPT_RATE = 0.95;
 export const MIN_REJECT_PRECISION = 0.95;
+/** Share of expected corpus grammar errors that must be detected (T6.3). */
+export const MIN_ERROR_RECALL = 0.86;
 
 export interface CaseFailure {
   readonly intent: string;
@@ -78,7 +81,9 @@ export const computeCoverage = (content: Content, parse: Parse): CoverageReport 
     }
     for (const { text, expect } of file.errors) {
       const r = run(text);
-      const found = r.kind === 'understood' ? r.errors : [];
+      // Recall measures the grammar checker, so a sentence the parser misses is still checked
+      // directly (parser misses are gated by the accept rate instead).
+      const found = r.kind === 'understood' ? r.errors : checkAgreement(r.tokens, content);
       for (const e of expect) {
         expected++;
         if (found.some((f) => f.type === e.type && f.word === e.word)) detected++;
@@ -139,7 +144,7 @@ export const formatReport = (r: CoverageReport, production?: CoverageReport): st
     '| --- | --- | --- | --- |',
     `| Accept rate | ${pct(r.accept.rate)} | ${r.accept.passed}/${r.accept.total} | >= ${pct(MIN_ACCEPT_RATE)} |`,
     `| Reject precision | ${pct(r.reject.precision)} | ${r.reject.passed}/${r.reject.total} | >= ${pct(MIN_REJECT_PRECISION)} |`,
-    `| Error recall | ${pct(r.errors.recall)} | ${r.errors.detected}/${r.errors.expected} | not gated (T2.1) |`,
+    `| Error recall | ${pct(r.errors.recall)} | ${r.errors.detected}/${r.errors.expected} | >= ${pct(MIN_ERROR_RECALL)} |`,
     ...(production === undefined
       ? []
       : [

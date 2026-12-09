@@ -7,9 +7,9 @@
 import type { Content } from '../content/validate';
 import type { CategoryOf } from '../engine/goals';
 import { pick } from '../engine/rng';
-import type { ItemCategory, OrderLine, RngState, Round, Turn } from '../engine/types';
+import type { GoalProblem, ItemCategory, OrderLine, RngState, Round, Turn } from '../engine/types';
 
-export type GoalProblem = 'no-payment' | 'over-budget' | 'missing-category';
+export type { GoalProblem };
 
 export interface GoalEvaluation {
   readonly success: boolean;

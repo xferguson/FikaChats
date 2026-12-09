@@ -1,5 +1,5 @@
 import type { Content } from '../../content/validate';
-import type { RoundResult, RoundState } from '../../engine/types';
+import type { GoalProblem, RoundResult, RoundState } from '../../engine/types';
 import { ModelAnswers } from './ModelAnswers';
 import './results.css';
 
@@ -11,11 +11,25 @@ export interface ResultsViewProps {
   readonly models?: { readonly state: RoundState; readonly content: Content };
 }
 
+/** Swedish explanation per unmet part of the goal (UI copy, not learner content). */
+const PROBLEM_TEXT: Record<GoalProblem, string> = {
+  'no-payment': 'Du betalade inte.',
+  'over-budget': 'Över budget.',
+  'missing-category': 'Saknar något som uppdraget krävde.',
+};
+
 /** Errors are shown as `type: word` only: never the learner's sentence, never a position. */
 export const ResultsView = ({ result, onRetry, onNewRound, models }: ResultsViewProps) => (
   <main class="results">
     <h1 lang="sv">Klart!</h1>
     <p lang="sv">{result.taskCompleted ? 'Uppdraget är klart.' : 'Rundan är slut.'}</p>
+    {result.taskCompleted || !result.goalProblems?.length ? null : (
+      <ul class="results__goal" aria-label="Uppdraget" lang="sv">
+        {result.goalProblems.map((p) => (
+          <li key={p}>{PROBLEM_TEXT[p]}</li>
+        ))}
+      </ul>
+    )}
     <p class="results__stars" role="img" aria-label={`${result.stars} av 3 stjärnor`}>
       {[1, 2, 3].map((n) => (n <= result.stars ? '★' : '☆'))}
     </p>
