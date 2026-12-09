@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Content } from '../../content/validate';
 import type { RoundState } from '../../engine/types';
 import { renderModels } from '../../grading/models';
+import { PlayButton } from '../speech/PlayButton';
 
 export interface ModelAnswersProps {
   readonly state: RoundState;
@@ -44,6 +45,7 @@ export const ModelAnswers = ({ state, content }: ModelAnswersProps) => {
             {b.answers.map((a) => (
               <li key={a.sv}>
                 <q lang="sv">{a.sv}</q> <span class="model-answers__gloss">{a.glossEn}</span>
+                <PlayButton text={a.sv} />
               </li>
             ))}
           </ul>

@@ -32,4 +32,7 @@ export interface ProgressStore {
   readonly loadMisses?: () => readonly MissedInput[];
   readonly clearMisses?: () => void;
   readonly saveMiss?: (miss: MissedInput) => void;
+  /** Setting: play (text-to-speech) buttons. Defaults to true when unset. */
+  readonly loadShowPlayButtons?: () => boolean;
+  readonly saveShowPlayButtons?: (show: boolean) => void;
 }

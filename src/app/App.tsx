@@ -21,6 +21,7 @@ import { EndScreen } from './EndScreen';
 import { SettingsSheet } from './SettingsSheet';
 import { ParserDataSheet } from '../ui/debug/ParserDataSheet';
 import { scenarioEntries } from '../engine/scenarios';
+import { PlayButtonsContext } from '../ui/speech/PlayButtonsContext';
 import { ScenarioPicker } from '../ui/picker/ScenarioPicker';
 import './app.css';
 
@@ -59,103 +60,113 @@ export const App = ({
   const [parserDataOpen, setParserDataOpen] = useState(false);
   const [misses, setMisses] = useState<readonly MissedInput[]>(() => store.loadMisses?.() ?? []);
   const [flags, setFlags] = useState<readonly FlaggedInput[]>(() => store.loadFlags());
+  const [showPlayButtons, setShowPlayButtons] = useState(
+    () => store.loadShowPlayButtons?.() ?? true,
+  );
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
   const [playedCount, setPlayedCount] = useState(() => store.loadResults().length);
   const buildLabel = formatBuildInfo(currentBuild);
 
   return (
-    <div class="app">
-      <UpdateBanner needRefresh={pwa.needRefresh} onUpdate={pwa.update} onDismiss={pwa.dismiss} />
-      <InstallHint kind={install.kind} onInstall={install.install} onDismiss={install.dismiss} />
-      <header class="topbar">
-        <button
-          type="button"
-          class="icon-button"
-          aria-label="Inställningar"
-          onClick={() => setSettingsOpen(true)}
-        >
-          ⚙
-        </button>
-      </header>
-      {loaded.errors.length > 0 ? (
-        <main class="error-state" role="alert" lang="sv">
-          <h1>Något gick fel</h1>
-          <p>Innehållet kunde inte laddas. Försök igen senare.</p>
-        </main>
-      ) : screen.name === 'start' ? (
-        <ScenarioPicker
-          entries={scenarioEntries}
-          playedCount={playedCount}
-          results={store.loadResults()}
-          onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
-        />
-      ) : screen.name === 'cafe' ? (
-        <CafeScreen
-          key={screen.seed}
-          content={loaded.content}
-          parse={parse}
-          scenario={cafeScenario}
-          seed={screen.seed}
-          twists={twistsFromSearch(window.location.search)}
-          onFlag={({ text, beat }) => {
-            store.saveFlag({
-              text,
-              scenarioId: cafeScenario.id,
-              beat,
-              seed: screen.seed,
-              flaggedAt: now(),
-            });
+    <PlayButtonsContext.Provider value={showPlayButtons}>
+      <div class="app">
+        <UpdateBanner needRefresh={pwa.needRefresh} onUpdate={pwa.update} onDismiss={pwa.dismiss} />
+        <InstallHint kind={install.kind} onInstall={install.install} onDismiss={install.dismiss} />
+        <header class="topbar">
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Inställningar"
+            onClick={() => setSettingsOpen(true)}
+          >
+            ⚙
+          </button>
+        </header>
+        {loaded.errors.length > 0 ? (
+          <main class="error-state" role="alert" lang="sv">
+            <h1>Något gick fel</h1>
+            <p>Innehållet kunde inte laddas. Försök igen senare.</p>
+          </main>
+        ) : screen.name === 'start' ? (
+          <ScenarioPicker
+            entries={scenarioEntries}
+            playedCount={playedCount}
+            results={store.loadResults()}
+            onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          />
+        ) : screen.name === 'cafe' ? (
+          <CafeScreen
+            key={screen.seed}
+            content={loaded.content}
+            parse={parse}
+            scenario={cafeScenario}
+            seed={screen.seed}
+            twists={twistsFromSearch(window.location.search)}
+            onFlag={({ text, beat }) => {
+              store.saveFlag({
+                text,
+                scenarioId: cafeScenario.id,
+                beat,
+                seed: screen.seed,
+                flaggedAt: now(),
+              });
+              setFlags(store.loadFlags());
+            }}
+            onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
+            onComplete={(state) => {
+              const base = summarise(
+                state,
+                now(),
+                new Map(loaded.content.nouns.map((n) => [n.id, n.category])),
+              );
+              const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
+              store.saveResult(result);
+              setPlayedCount(store.loadResults().length);
+              setScreen({ name: 'end', result, state });
+            }}
+          />
+        ) : (
+          <EndScreen
+            result={screen.result}
+            models={{ state: screen.state, content: loaded.content }}
+            onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
+            onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
+          />
+        )}
+        <footer class="footer">{buildLabel}</footer>
+        <SettingsSheet
+          open={settingsOpen}
+          buildLabel={buildLabel}
+          onClose={() => setSettingsOpen(false)}
+          onCheckUpdate={pwa.checkForUpdate}
+          onClearData={() => clearAppData(localStorage)}
+          onOpenParserData={() => {
             setFlags(store.loadFlags());
+            setMisses(store.loadMisses?.() ?? []);
+            setSettingsOpen(false);
+            setParserDataOpen(true);
           }}
-          onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
-          onComplete={(state) => {
-            const base = summarise(
-              state,
-              now(),
-              new Map(loaded.content.nouns.map((n) => [n.id, n.category])),
-            );
-            const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
-            store.saveResult(result);
-            setPlayedCount(store.loadResults().length);
-            setScreen({ name: 'end', result, state });
+          showPlayButtons={showPlayButtons}
+          onTogglePlayButtons={(show) => {
+            setShowPlayButtons(show);
+            store.saveShowPlayButtons?.(show);
           }}
+          confirm={(message) => window.confirm(message)}
         />
-      ) : (
-        <EndScreen
-          result={screen.result}
-          models={{ state: screen.state, content: loaded.content }}
-          onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
-          onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
+        <ParserDataSheet
+          open={parserDataOpen}
+          flags={flags}
+          misses={misses}
+          onClose={() => setParserDataOpen(false)}
+          onClear={() => {
+            store.clearFlags?.();
+            store.clearMisses?.();
+            setFlags(store.loadFlags());
+            setMisses(store.loadMisses?.() ?? []);
+          }}
+          copy={(text) => navigator.clipboard.writeText(text)}
         />
-      )}
-      <footer class="footer">{buildLabel}</footer>
-      <SettingsSheet
-        open={settingsOpen}
-        buildLabel={buildLabel}
-        onClose={() => setSettingsOpen(false)}
-        onCheckUpdate={pwa.checkForUpdate}
-        onClearData={() => clearAppData(localStorage)}
-        onOpenParserData={() => {
-          setFlags(store.loadFlags());
-          setMisses(store.loadMisses?.() ?? []);
-          setSettingsOpen(false);
-          setParserDataOpen(true);
-        }}
-        confirm={(message) => window.confirm(message)}
-      />
-      <ParserDataSheet
-        open={parserDataOpen}
-        flags={flags}
-        misses={misses}
-        onClose={() => setParserDataOpen(false)}
-        onClear={() => {
-          store.clearFlags?.();
-          store.clearMisses?.();
-          setFlags(store.loadFlags());
-          setMisses(store.loadMisses?.() ?? []);
-        }}
-        copy={(text) => navigator.clipboard.writeText(text)}
-      />
-    </div>
+      </div>
+    </PlayButtonsContext.Provider>
   );
 };

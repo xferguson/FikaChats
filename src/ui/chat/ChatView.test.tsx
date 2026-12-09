@@ -67,4 +67,20 @@ describe('ChatView', () => {
     rerender(<ChatView turns={[...turns, { speaker: 'barista', text: 'Tack!' }]} />);
     expect(spy.mock.calls.length).toBeGreaterThan(before);
   });
+
+  describe('play buttons', () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('adds a play button to barista lines only and speaks the Swedish text', async () => {
+      vi.stubGlobal('speechSynthesis', { cancel: vi.fn() });
+      const speech = await import('../../speech/speak');
+      const spy = vi.spyOn(speech, 'speak').mockReturnValue(true);
+      render(<ChatView turns={turns} />);
+      const buttons = screen.getAllByRole('button', { name: 'Lyssna' });
+      expect(buttons).toHaveLength(1);
+      fireEvent.click(buttons[0] as HTMLElement);
+      expect(spy).toHaveBeenCalledWith('Hej! Vad blir det?', expect.anything());
+      spy.mockRestore();
+    });
+  });
 });

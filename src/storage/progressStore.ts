@@ -11,6 +11,7 @@ import {
   FlagsSchema,
   MissesSchema,
   ResultsSchema,
+  SettingsSchema,
 } from './schemas';
 import type { FlaggedInput, MissedInput, ProgressStore } from './types';
 
@@ -24,6 +25,8 @@ export interface SafeProgressStore extends ProgressStore {
   readonly saveFlag: (flag: FlaggedInput) => StoreResult;
   readonly loadMisses: () => readonly MissedInput[];
   readonly saveMiss: (miss: MissedInput) => StoreResult;
+  readonly loadShowPlayButtons: () => boolean;
+  readonly saveShowPlayButtons: (show: boolean) => StoreResult;
 }
 
 /** Migration from version N to N+1, keyed by N. Pure. */
@@ -53,6 +56,7 @@ const MIGRATIONS: Migrations = {};
 const RESULTS_KEY = `${STORAGE_PREFIX}results`;
 const FLAGS_KEY = `${STORAGE_PREFIX}flags`;
 const MISSES_KEY = `${STORAGE_PREFIX}misses`;
+const SETTINGS_KEY = `${STORAGE_PREFIX}settings`;
 
 interface Schema<T> {
   readonly safeParse: (
@@ -110,6 +114,19 @@ const append = <T>(
   }
 };
 
+const readShowPlayButtons = (storage: Storage): boolean => {
+  try {
+    const raw = storage.getItem(SETTINGS_KEY);
+    if (raw === null) return true;
+    const envelope = EnvelopeSchema.safeParse(JSON.parse(raw));
+    if (!envelope.success) return true;
+    const parsed = SettingsSchema.safeParse(envelope.data.data);
+    return parsed.success ? (parsed.data.showPlayButtons ?? true) : true;
+  } catch {
+    return true;
+  }
+};
+
 export const createProgressStore = (storage: Storage): SafeProgressStore => ({
   loadResults: () => readList<RoundResult>(storage, RESULTS_KEY, ResultsSchema),
   saveResult: (result) => append<RoundResult>(storage, RESULTS_KEY, ResultsSchema, result),
@@ -131,4 +148,20 @@ export const createProgressStore = (storage: Storage): SafeProgressStore => ({
   },
   loadMisses: () => readList<MissedInput>(storage, MISSES_KEY, MissesSchema),
   saveMiss: (miss) => append<MissedInput>(storage, MISSES_KEY, MissesSchema, miss),
+  loadShowPlayButtons: () => readShowPlayButtons(storage),
+  saveShowPlayButtons: (show) => {
+    try {
+      storage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify({ version: CURRENT_VERSION, data: { showPlayButtons: show } }),
+      );
+      return { ok: true };
+    } catch (e) {
+      return {
+        ok: false,
+        reason: 'unavailable',
+        message: e instanceof Error ? e.message : 'storage write failed',
+      };
+    }
+  },
 });
