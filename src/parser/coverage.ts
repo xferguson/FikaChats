@@ -7,7 +7,7 @@ import { checkAgreement } from '../grading/agreement';
 import type { Parse } from './types';
 
 /** Gated thresholds. Raise over time; never lower. */
-export const MIN_ACCEPT_RATE = 0.85;
+export const MIN_ACCEPT_RATE = 0.95;
 export const MIN_REJECT_PRECISION = 0.95;
 /** Share of expected corpus grammar errors that must be detected (T6.3). */
 export const MIN_ERROR_RECALL = 0.86;

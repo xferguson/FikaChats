@@ -82,3 +82,52 @@ describe('matchPattern with real nouns', () => {
     expect(realMatch('{item}', 'kanelbulle kaka')).toBeUndefined();
   });
 });
+
+describe('matchPattern with adjectives and word-list slots', () => {
+  const files = import.meta.glob<unknown>('/content/{nouns,words,adjectives}/*.json', {
+    eager: true,
+    import: 'default',
+  });
+  const { content: real } = validateContentFiles(
+    Object.fromEntries(Object.entries(files).map(([path, value]) => [path.slice(1), value])),
+  );
+  const realLexicon = buildLexicon(real);
+  const realMatch = (pattern: string, input: string) =>
+    matchPattern(pattern, tokenise(input), real, realLexicon);
+
+  it('{item} skips adjectives between the determiner and the noun', () => {
+    expect(realMatch('{item}', 'en stor kaffe')).toEqual([
+      { slot: 'item', value: 'kaffe', quantity: 1 },
+    ]);
+    expect(realMatch('{item}', 'två små kakor')).toEqual([
+      { slot: 'item', value: 'kaka', quantity: 2 },
+    ]);
+    expect(realMatch('{item}', 'ett stort glas juice')).toEqual([
+      { slot: 'item', value: 'juice', quantity: 1 },
+    ]);
+  });
+
+  it('an adjective alone is not an item', () => {
+    expect(realMatch('{item}', 'en stor')).toBeUndefined();
+    expect(realMatch('{item}', 'stor')).toBeUndefined();
+  });
+
+  it('{item} ignores a "med <adjective> <noun>" modifier', () => {
+    expect(realMatch('{item}', 'en latte med laktosfri mjölk')).toEqual([
+      { slot: 'item', value: 'latte', quantity: 1 },
+    ]);
+    expect(realMatch('{item}', 'en kaffe med havremjölk')).toEqual([
+      { slot: 'item', value: 'kaffe', quantity: 1 },
+    ]);
+    expect(realMatch('{item}', 'en kaffe med')).toBeUndefined();
+  });
+
+  it('{slot=@group} matches any word of that content group', () => {
+    for (const method of ['kort', 'swish', 'kontant'])
+      expect(realMatch('med {method=@method}', `med ${method}`)).toEqual([
+        { slot: 'method', value: method },
+      ]);
+    expect(realMatch('med {method=@method}', 'med kaffe')).toBeUndefined();
+    expect(realMatch('med {method=@nogroup}', 'med kort')).toBeUndefined();
+  });
+});
