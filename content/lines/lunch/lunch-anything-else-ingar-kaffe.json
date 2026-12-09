@@ -1,0 +1,10 @@
+{
+  "id": "lunch-anything-else-ingar-kaffe",
+  "scenario": "lunch",
+  "beat": "anything-else",
+  "sv": "Kaffet ingår. Något mer?",
+  "glossEn": "Coffee is included. Anything else?",
+  "source": "SAOL https://svenska.se/saol/?id=37759&sok=ing%C3%A5 (ingå, present ingår: \"vara del av något\"); SAOL kaffe (ett kaffe, kaffet)",
+  "confidence": "uncertain",
+  "notes": "The idiom \"ingår i priset\" is not attested in the SAOL entry for ingå (only 'a period is included in the course'), and whether a lunch includes coffee is a menu fact we do not model. Left uncertain (excluded from rounds) until a corpus source is found."
+}

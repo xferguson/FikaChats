@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-price-kostar",
+  "scenario": "lunch",
+  "beat": "answer-price",
+  "sv": "{item} kostar {price} kronor.",
+  "glossEn": "{item} costs {price} kronor.",
+  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta, \"vad kostar skorna?\"); SAOL https://svenska.se/saol/?id=47996&sok=krona (kronor, myntenheten); Free combination of attested words",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

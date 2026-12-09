@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-have-no-slut",
+  "scenario": "lunch",
+  "beat": "answer-have-no",
+  "sv": "Nej, tyvärr, det finns inte i dag.",
+  "glossEn": "No, sorry, we do not have it today.",
+  "source": "SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=19590&sok=finnas (finns); SAOL https://svenska.se/saol/?id=36480&sok=i%20dag (i dag); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej); Free combination of attested words",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

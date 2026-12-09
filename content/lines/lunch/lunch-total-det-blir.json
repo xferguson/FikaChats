@@ -1,0 +1,10 @@
+{
+  "id": "lunch-total-det-blir",
+  "scenario": "lunch",
+  "beat": "total",
+  "sv": "Det blir {price}.",
+  "glossEn": "That will be {price}. ({price} is number plus unit, e.g. 1 krona / 2 kronor; agreement handled by the template filler)",
+  "source": "SO https://svenska.se/so/?id=120511&sok=bli (valens \"det blir något\"); placeholder {price} is filled by the engine",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

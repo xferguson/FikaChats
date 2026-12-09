@@ -1,0 +1,10 @@
+{
+  "id": "lunch-nudge-order",
+  "scenario": "lunch",
+  "beat": "nudge-order",
+  "sv": "Vad vill du ha?",
+  "glossEn": "Tell the barista what you would like from the menu.",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
+  "confidence": "verified",
+  "notes": "sv is the same wording as order-prompt-vad-vill (verified); it was \"Vad får det vara?\" until that formula turned out not to be confirmable (see order-prompt-vad-far). The UI shows only glossEn. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lunch-out-of-stock-nej-tyvarr",
+  "scenario": "lunch",
+  "beat": "out-of-stock",
+  "sv": "Nej, {item} är tyvärr slut.",
+  "glossEn": "No, the {item} is sold out, I am afraid.",
+  "source": "https://svenska.se/saol/?id=85882 (SAOL \"slut\", \"till ända, förbi\": \"maten är slut\"); free combination with tyvärr and nej (SAOL); the placeholder is filled with the definite form from content/nouns",
+  "confidence": "verified",
+  "notes": "Second variant of the out-of-stock line; same sense of slut as lunch-out-of-stock-tyvarr."
+}

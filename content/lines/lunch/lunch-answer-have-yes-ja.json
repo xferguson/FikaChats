@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-have-yes-ja",
+  "scenario": "lunch",
+  "beat": "answer-have-yes",
+  "sv": "Ja, det har vi.",
+  "glossEn": "Yes, we have that.",
+  "source": "SAOL https://svenska.se/saol/?id=39718&sok=ja (ja); SAOL https://svenska.se/saol/?id=30812&sok=ha (har); SAOL https://svenska.se/saol/?id=108466&sok=vi (vi); Free combination of attested words",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

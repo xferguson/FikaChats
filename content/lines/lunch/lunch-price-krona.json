@@ -1,0 +1,10 @@
+{
+  "id": "lunch-price-krona",
+  "scenario": "lunch",
+  "beat": "price-one",
+  "sv": "{price} krona",
+  "glossEn": "{price} krona (price phrase, singular)",
+  "source": "SAOL https://svenska.se/saol/?id=47996&sok=krona: en krona (sense \"myntenheten i bl.a. Sverige\"), singular used for exactly 1",
+  "confidence": "verified",
+  "notes": "Price phrase template, used only when the amount is exactly 1. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

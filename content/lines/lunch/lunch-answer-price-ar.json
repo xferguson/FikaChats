@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-price-ar",
+  "scenario": "lunch",
+  "beat": "answer-price",
+  "sv": "{item} är {price} kronor.",
+  "glossEn": "{item} is {price} kronor.",
+  "source": "SAOL https://svenska.se/saol/?id=107216&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=47996&sok=krona (en krona, pl. kronor). Free combination of attested words: a price stated with vara, as on a menu board",
+  "confidence": "verified",
+  "notes": "Second variant of the price answer; {item} is filled with the capitalised definite form (e.g. \"Rätten är 119 kronor.\")."
+}
