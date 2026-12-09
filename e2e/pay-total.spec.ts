@@ -24,7 +24,7 @@ test('barista states the total at the pay beat and an in-budget round succeeds',
 
 test('an over-budget order shows the task as failed with the reason', async ({ page }) => {
   await start(page);
-  await say(page, 'Jag vill ha tjugo kanelbullar');
+  await say(page, 'Jag vill ha fem kanelbullar');
   await say(page, 'Jag betalar med kort');
   await expect(page.getByRole('heading', { name: 'Klart!' })).toBeVisible();
   await expect(page.getByText('Rundan är slut.')).toBeVisible();

@@ -4,7 +4,9 @@
  */
 import type { Content } from '../content/validate';
 import type { Parse } from '../parser/types';
+import { evaluateGoal, orderTotal, totalLine } from '../grading/goal';
 import { afterOrder, isBranchBeat, stepBranch, type Twists } from './branches/branches';
+import type { CategoryOf } from './goals';
 import { answerQuestion, QUESTION_INTENTS } from './questions';
 import { escalate } from './misses';
 import { pick, rngAt } from './rng';
@@ -56,17 +58,28 @@ const ITEM_SLOT = 'item';
 /** Content beat whose lines open the given dialogue beat. */
 const lineBeat = (beat: string): string => CAFE_BEATS.find((b) => b.beat === beat)?.line ?? beat;
 
+const PAY_BEAT = 'pay';
+
 const baristaTurn = (
   content: Content,
   scenarioId: string,
   beat: string,
   rng: RngState,
+  /** The ordered total, stated before the pay prompt (pay beat only). */
+  total?: number,
 ): readonly Turn[] => {
+  const totalTurn =
+    beat === PAY_BEAT && total !== undefined
+      ? totalLine(content, scenarioId, total, rng)
+      : undefined;
   const candidates = content.lines.filter(
     (l) => l.scenario === scenarioId && l.beat === lineBeat(beat),
   );
   const [chosen] = pick(rng, candidates);
-  return chosen ? [{ speaker: 'barista', text: chosen.sv, glossEn: chosen.glossEn }] : [];
+  const prompt: readonly Turn[] = chosen
+    ? [{ speaker: 'barista', text: chosen.sv, glossEn: chosen.glossEn }]
+    : [];
+  return totalTurn ? [totalTurn, ...prompt] : prompt;
 };
 
 export const startRound = (scenario: Scenario, rng: RngState, content: Content): RoundState => {
@@ -98,7 +111,13 @@ const addToOrder = (
 export const step = (state: RoundState, input: string, deps: StepDeps): RoundState => {
   if (state.status === 'completed') return state;
   const say = (beat: string, r: RngState) =>
-    baristaTurn(deps.content, state.round.scenarioId, beat, r);
+    baristaTurn(
+      deps.content,
+      state.round.scenarioId,
+      beat,
+      r,
+      orderTotal(state.round, state.order),
+    );
   if (isBranchBeat(state.beat)) return stepBranch(state, input, deps, say);
   const index = CAFE_BEATS.findIndex((b) => b.beat === state.beat);
   const current = CAFE_BEATS[index];
@@ -171,22 +190,46 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
     turns: [
       ...state.turns,
       learner,
-      ...baristaTurn(deps.content, state.round.scenarioId, next ? next.beat : CLOSING_BEAT, rng),
+      ...baristaTurn(
+        deps.content,
+        state.round.scenarioId,
+        next ? next.beat : CLOSING_BEAT,
+        rng,
+        orderTotal(state.round, newOrder),
+      ),
     ],
   };
 };
 
-export const summarise = (state: RoundState, completedAt: string): RoundResult => {
+const METHOD_SLOT = 'method';
+/** Pay intent accepted without a named method (e.g. "jag vill betala") still counts as paying. */
+const UNNAMED_METHOD = 'unspecified';
+
+const paymentMethod = (state: RoundState): string | undefined => {
+  const paid = state.turns.flatMap((t) =>
+    t.parse?.kind === 'understood' ? t.parse.intents.filter((i) => i.intent === 'pay') : [],
+  );
+  if (state.status !== 'completed' || paid.length === 0) return undefined;
+  return paid.flatMap((i) => i.slots).find((s) => s.slot === METHOD_SLOT)?.value ?? UNNAMED_METHOD;
+};
+
+export const summarise = (
+  state: RoundState,
+  completedAt: string,
+  categoryOf: CategoryOf = new Map(),
+): RoundResult => {
   const errors: readonly GrammarError[] = state.turns.flatMap((t) =>
     t.parse?.kind === 'understood' ? t.parse.errors : [],
   );
-  const taskCompleted = state.status === 'completed' && state.order.length > 0;
+  const goal = evaluateGoal(state.round, state.order, paymentMethod(state), categoryOf);
+  const taskCompleted = state.status === 'completed' && state.order.length > 0 && goal.success;
   return {
     scenarioId: state.round.scenarioId,
     seed: state.round.seed,
     taskCompleted,
     errors,
     stars: taskCompleted ? 1 : 0,
+    goalProblems: goal.problems,
     completedAt,
   };
 };

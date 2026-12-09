@@ -12,6 +12,7 @@ export const RoundResultSchema = z.strictObject({
   taskCompleted: z.boolean(),
   errors: z.array(GrammarErrorSchema),
   stars: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+  goalProblems: z.array(z.enum(['no-payment', 'over-budget', 'missing-category'])).optional(),
   completedAt: z.string(),
 });
 
