@@ -37,6 +37,29 @@ const find = (
 ): LexemeMatch | undefined =>
   norm === undefined ? undefined : lexicon.get(norm)?.find((m) => m.pos === pos);
 
+const isAdjective = (norm: string | undefined, content: Content): boolean =>
+  norm !== undefined &&
+  content.adjectives.some((a) => Object.values(a.forms).some((f) => f.toLowerCase() === norm));
+
+/** Skips any adjectives starting at `at`; returns the index after them. */
+const skipAdjectives = (norms: readonly string[], at: number, content: Content): number => {
+  let cursor = at;
+  while (isAdjective(norms[cursor], content)) cursor++;
+  return cursor;
+};
+
+/** The normalised form of the word-list entry `norm` belongs to, if it is in word list `group`. */
+const matchGroup = (
+  content: Content,
+  group: string,
+  norm: string | undefined,
+): string | undefined =>
+  norm === undefined
+    ? undefined
+    : content.words
+        .find((w) => w.group === group && w.form.toLowerCase() === norm)
+        ?.form.toLowerCase();
+
 /** `{item}`: optional article or numeral (or digits), then a noun form. */
 const matchItem = (
   norms: readonly string[],
@@ -63,14 +86,21 @@ const matchItem = (
       determined = true;
     }
   }
-  const noun = find(lexicon, norms[nounAt], 'noun');
+  // Adjectives ("en stor kaffe", "ett litet glas vatten") are skipped; agreement is T2.1's job.
+  const head = skipAdjectives(norms, nounAt, content);
+  const noun = find(lexicon, norms[head], 'noun');
   if (noun === undefined) return undefined;
   // Container + substance ("ett glas vatten"): the substance is the item.
-  const substance = determined ? find(lexicon, norms[nounAt + 1], 'noun') : undefined;
+  const substanceAt = skipAdjectives(norms, head + 1, content);
+  const substance = determined ? find(lexicon, norms[substanceAt], 'noun') : undefined;
   const chosen = substance ?? noun;
+  const end = substance === undefined ? head + 1 : substanceAt + 1;
+  // Modifier "med [adjective] noun" ("en latte med laktosfri mjölk") does not change the item.
+  const modifierAt = norms[end] === 'med' ? skipAdjectives(norms, end + 1, content) : -1;
+  const hasModifier = modifierAt >= 0 && find(lexicon, norms[modifierAt], 'noun') !== undefined;
   return {
     slot: { slot: 'item', value: chosen.entryId, quantity },
-    used: nounAt + (substance === undefined ? 1 : 2) - at,
+    used: (hasModifier ? modifierAt + 1 : end) - at,
   };
 };
 
@@ -118,9 +148,15 @@ const matchFrom = (
       }
       return undefined;
     case 'fixed': {
-      if (norms[ti] !== element.value) return undefined;
+      // `@group`: any content word whose `group` matches; otherwise the literal word.
+      const value = element.value.startsWith('@')
+        ? matchGroup(content, element.value.slice(1), norms[ti])
+        : norms[ti] === element.value
+          ? element.value
+          : undefined;
+      if (value === undefined) return undefined;
       const result = rest(ei + 1, ti + 1);
-      return result && [{ slot: element.slot, value: element.value }, ...result];
+      return result && [{ slot: element.slot, value }, ...result];
     }
     case 'item': {
       const item = matchItem(norms, ti, content, lexicon);

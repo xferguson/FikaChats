@@ -2,15 +2,14 @@
   "id": "pay-methods",
   "intent": "pay",
   "patterns": [
-    "{method=kontant}",
-    "med {method=kort}",
-    "med {method=swish}",
-    "med {method=kontant}",
-    "jag betalar med {method=kontant}",
-    "jag vill betala {method=kontant}",
-    "jag vill betala med {method=kontant}",
-    "kan jag betala med {method=kontant}",
-    "kan jag betala {method=kontant}",
-    "betala med {method=kontant}"
+    "{method=@method}",
+    "med {method=@method}",
+    "jag betalar med {method=@method}",
+    "jag betalar {method=@method}",
+    "jag vill betala {method=@method}",
+    "jag vill betala med {method=@method}",
+    "kan jag betala med {method=@method}",
+    "kan jag betala {method=@method}",
+    "betala med {method=@method}"
   ]
 }
