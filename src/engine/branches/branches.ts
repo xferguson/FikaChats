@@ -58,6 +58,36 @@ const MAX_TURNS_FOR_MORE = 10;
 /** Answers to "anything else?" that mean no. */
 const NO_ANSWERS: readonly string[] = ['nej', 'allt'];
 
+/**
+ * Twist control (T6.1): `off` disables every random branch; a branch id forces exactly that
+ * branch after the first accepted order (when its preconditions hold). Undefined = random.
+ */
+export type Twists =
+  'off' | typeof OUT_OF_STOCK_BEAT | 'size' | 'milk' | 'here-or-togo' | 'anything-else';
+
+const TWIST_VALUES: readonly string[] = [
+  'off',
+  OUT_OF_STOCK_BEAT,
+  'size',
+  'milk',
+  'here-or-togo',
+  'anything-else',
+];
+
+/** Total: unknown or missing values mean "not set". */
+export const twistFromValue = (value: string | null | undefined): Twists | undefined =>
+  value !== null && value !== undefined && TWIST_VALUES.includes(value)
+    ? (value as Twists)
+    : undefined;
+
+const isFirstOrder = (state: RoundState): boolean =>
+  state.turns.filter(
+    (t) =>
+      t.speaker === 'learner' &&
+      t.parse?.kind === 'understood' &&
+      t.parse.intents.some((i) => i.intent === 'order'),
+  ).length <= 1;
+
 const hasCategory = (ctx: BranchContext, category: ItemCategory): boolean =>
   ctx.order.some((l) => ctx.categoryOf.get(l.nounId) === category);
 
@@ -118,9 +148,10 @@ const soldOut = (
   content: Content,
   say: Say,
   rng: RngState,
+  forced: boolean,
 ): RoundState | undefined => {
   const [f, r1] = nextFloat(rng);
-  if (f >= OUT_OF_STOCK_CHANCE) return undefined;
+  if (!forced && f >= OUT_OF_STOCK_CHANCE) return undefined;
   const candidates = added.filter((id) =>
     state.round.menu.some((m) => m.nounId === id && m.available),
   );
@@ -151,9 +182,10 @@ const askQuestion = (
   content: Content,
   say: Say,
   rng: RngState,
+  forcedBeat: string | undefined,
 ): RoundState | undefined => {
   const [f, r1] = nextFloat(rng);
-  if (f >= BRANCH_CHANCE) return undefined;
+  if (forcedBeat === undefined && f >= BRANCH_CHANCE) return undefined;
   const ctx: BranchContext = {
     order: state.order,
     categoryOf: categoryMap(content),
@@ -161,7 +193,7 @@ const askQuestion = (
   };
   const [branch, r2] = pick(
     r1,
-    BRANCHES.filter((b) => b.applies(ctx)),
+    BRANCHES.filter((b) => b.applies(ctx) && (forcedBeat === undefined || b.beat === forcedBeat)),
   );
   if (branch === undefined) return undefined;
   const turns = say(branch.beat, r2);
@@ -179,10 +211,21 @@ export const afterOrder = (
   added: readonly string[],
   content: Content,
   say: Say,
+  twists?: Twists,
 ): RoundState | undefined => {
+  if (twists === 'off') return undefined;
   const rng = rngAt(state.round.seed, state.turns.length);
   const [, next] = nextFloat(rng);
-  return soldOut(state, added, content, say, rng) ?? askQuestion(state, content, say, next);
+  if (twists === undefined) {
+    return (
+      soldOut(state, added, content, say, rng, false) ??
+      askQuestion(state, content, say, next, undefined)
+    );
+  }
+  if (!isFirstOrder(state)) return undefined;
+  return twists === OUT_OF_STOCK_BEAT
+    ? soldOut(state, added, content, say, rng, true)
+    : askQuestion(state, content, say, next, twists);
 };
 
 /** Handles the learner's answer to a clarifying question. */

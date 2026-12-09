@@ -6,7 +6,14 @@ import { rngFromSeed } from '../rng';
 import { startRound, step } from '../round';
 import { cafeScenario } from '../scenarios/cafe';
 import type { ParseResult, RoundState } from '../types';
-import { BRANCHES, afterOrder, isBranchBeat, stepBranch } from './branches';
+import {
+  BRANCHES,
+  afterOrder,
+  isBranchBeat,
+  stepBranch,
+  twistFromValue,
+  type Twists,
+} from './branches';
 
 const line = (id: string, beat: string, sv = `sv-${id}`, glossEn = `en-${id}`) => ({
   id,
@@ -205,4 +212,98 @@ describe('out of stock', () => {
       true,
     );
   });
+});
+
+describe('twists option', () => {
+  const orderingWith = (seed: string, twists: Twists | undefined, c: Content = content) => {
+    const greeted = step(startRound(cafeScenario, rngFromSeed(seed), c), 'hej', {
+      parse,
+      content: c,
+    });
+    return step(greeted, 'en kanelbulle', { parse: orderParse, content: c, twists });
+  };
+
+  it('parses known values and treats anything else as not set', () => {
+    expect(twistFromValue('off')).toBe('off');
+    expect(twistFromValue('out-of-stock')).toBe('out-of-stock');
+    expect(twistFromValue('milk')).toBe('milk');
+    expect(twistFromValue('nope')).toBeUndefined();
+    expect(twistFromValue(null)).toBeUndefined();
+  });
+
+  it('"off" never enters a branch on any of 200 seeds', () => {
+    for (const seed of seeds.slice(0, 200)) {
+      const state = orderingWith(seed, 'off');
+      expect(state.beat).toBe('pay');
+      expect(state.round.menu.every((m) => m.available)).toBe(true);
+    }
+  });
+
+  it('an unknown/unset twist keeps the random behaviour', () => {
+    const beats = new Set(seeds.map((s) => orderingWith(s, undefined).beat));
+    expect(beats.size).toBeGreaterThan(1);
+  });
+
+  it.each(['here-or-togo', 'anything-else'])('forces the %s branch on every seed', (beat) => {
+    for (const seed of seeds.slice(0, 200)) {
+      expect(orderingWith(seed, beat as Twists).beat).toBe(beat);
+    }
+  });
+
+  it.each(['size', 'milk'])('forces %s when a hot drink is ordered, else skips it', (beat) => {
+    for (const seed of seeds.slice(0, 100)) {
+      expect(orderingWith(seed, beat as Twists, drinkContent).beat).toBe(beat);
+      expect(orderingWith(seed, beat as Twists).beat).toBe('pay');
+    }
+  });
+
+  it('forces out-of-stock on every seed where the round stays solvable', () => {
+    const fired = seeds
+      .slice(0, 200)
+      .map((s) => orderingWith(s, 'out-of-stock'))
+      .filter((s) => s.beat === 'order');
+    expect(fired.length).toBeGreaterThan(100);
+    expect(fired.every((s) => s.round.menu.some((m) => !m.available))).toBe(true);
+  });
+
+  it('forces only after the first order, so a forced anything-else cannot loop', () => {
+    const asked = orderingWith('T0', 'anything-else');
+    const again = step(asked, 'ja', { parse, content, twists: 'anything-else' });
+    expect(again.beat).toBe('order');
+    const second = step(again, 'en kanelbulle', {
+      parse: orderParse,
+      content,
+      twists: 'anything-else',
+    });
+    expect(second.beat).toBe('pay');
+  });
+});
+
+describe('twist-forced outcomes do not depend on content size', () => {
+  const extra: Content = {
+    ...content,
+    lines: [
+      ...content.lines,
+      line('size-2', 'size'),
+      line('more-2', 'anything-else'),
+      line('here-2', 'here-or-togo'),
+      line('oos-2', 'out-of-stock', 'Slut: {item}.', 'Out: {item}.'),
+    ],
+  };
+  const outcome = (twists: Twists, c: Content) =>
+    seeds.slice(0, 50).map((seed) => {
+      const greeted = step(startRound(cafeScenario, rngFromSeed(seed), c), 'hej', {
+        parse,
+        content: c,
+      });
+      const s = step(greeted, 'en kanelbulle', { parse: orderParse, content: c, twists });
+      return [s.beat, s.order.length, s.round.menu.filter((m) => !m.available).length];
+    });
+
+  it.each(['off', 'out-of-stock', 'anything-else', 'here-or-togo'] as const)(
+    'adding verified barista lines leaves "%s" outcomes unchanged',
+    (twists) => {
+      expect(outcome(twists, extra)).toEqual(outcome(twists, content));
+    },
+  );
 });

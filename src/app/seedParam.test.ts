@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seedFromSearch } from './seedParam';
+import { seedFromSearch, twistsFromSearch } from './seedParam';
 
 describe('seedFromSearch', () => {
   it('reads a valid seed', () => {
@@ -11,5 +11,20 @@ describe('seedFromSearch', () => {
     expect(seedFromSearch('?seed=')).toBeUndefined();
     expect(seedFromSearch('?seed=<script>')).toBeUndefined();
     expect(seedFromSearch(`?seed=${'A'.repeat(17)}`)).toBeUndefined();
+  });
+});
+
+describe('twistsFromSearch', () => {
+  it('reads off and every branch id', () => {
+    expect(twistsFromSearch('?twists=off')).toBe('off');
+    for (const id of ['out-of-stock', 'anything-else', 'size', 'milk', 'here-or-togo']) {
+      expect(twistsFromSearch(`?seed=A&twists=${id}`)).toBe(id);
+    }
+  });
+  it('treats missing or unknown values as not set', () => {
+    expect(twistsFromSearch('')).toBeUndefined();
+    expect(twistsFromSearch('?twists=')).toBeUndefined();
+    expect(twistsFromSearch('?twists=bogus')).toBeUndefined();
+    expect(twistsFromSearch('?twists=<script>')).toBeUndefined();
   });
 });
