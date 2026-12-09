@@ -50,4 +50,31 @@ describe('ResultsView', () => {
     );
     expect(container.querySelectorAll('li')).toHaveLength(2);
   });
+
+  it('shows the unmet part of the goal when the task failed', () => {
+    render(
+      <ResultsView
+        result={{
+          ...result,
+          taskCompleted: false,
+          goalProblems: ['over-budget', 'missing-category'],
+        }}
+        onRetry={() => {}}
+        onNewRound={() => {}}
+      />,
+    );
+    expect(screen.getByText(/Över budget/)).toBeInTheDocument();
+    expect(screen.getByText(/Saknar/)).toBeInTheDocument();
+  });
+
+  it('shows no goal problems when the task succeeded', () => {
+    render(
+      <ResultsView
+        result={{ ...result, goalProblems: [] }}
+        onRetry={() => {}}
+        onNewRound={() => {}}
+      />,
+    );
+    expect(screen.queryByText(/Över budget/)).toBeNull();
+  });
 });

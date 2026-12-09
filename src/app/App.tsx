@@ -109,7 +109,11 @@ export const App = ({
           }}
           onMiss={(miss) => store.saveMiss?.({ ...miss, missedAt: now() })}
           onComplete={(state) => {
-            const base = summarise(state, now());
+            const base = summarise(
+              state,
+              now(),
+              new Map(loaded.content.nouns.map((n) => [n.id, n.category])),
+            );
             const result = { ...base, stars: starsFor(base.taskCompleted, base.errors) };
             store.saveResult(result);
             setPlayedCount(store.loadResults().length);

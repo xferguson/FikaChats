@@ -146,12 +146,17 @@ export interface RoundState {
 
 export type Stars = 0 | 1 | 2 | 3;
 
+/** Why a round's goal was not met (layer 1). */
+export type GoalProblem = 'no-payment' | 'over-budget' | 'missing-category';
+
 export interface RoundResult {
   readonly scenarioId: string;
   readonly seed: string;
   readonly taskCompleted: boolean;
   readonly errors: readonly GrammarError[];
   readonly stars: Stars;
+  /** Why the goal was not met; empty when it was. Absent on results saved before T6.2. */
+  readonly goalProblems?: readonly GoalProblem[] | undefined;
   /** ISO timestamp, supplied by the shell (the core never reads the clock). */
   readonly completedAt: string;
 }
