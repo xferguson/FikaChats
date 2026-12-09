@@ -1,0 +1,15 @@
+{
+  "id": "espresso",
+  "lemma": "espresso",
+  "gender": "common",
+  "forms": {
+    "indefSg": "espresso",
+    "defSg": "espresson",
+    "indefPl": null,
+    "defPl": null
+  },
+  "glossEn": "espresso",
+  "category": "hot-drink",
+  "source": "SAOL https://svenska.se/saol/?id=17410&sok=espresso: en espresso, espresson (no plural listed); svenska.se API /api/search/saol?q=espresso",
+  "confidence": "verified"
+}

@@ -1,5 +1,5 @@
 /**
- * Procedural round generation: a 5-9 item menu with realistic prices and a solvable,
+ * Procedural round generation: an 8-10 item menu with realistic prices and a solvable,
  * constrained goal. Pure and deterministic: all randomness comes from the passed RNG.
  */
 import type { Content } from '../content/validate';
@@ -7,8 +7,8 @@ import { buildGoal, cheapestCost, GOAL_TEMPLATES, type GoalTemplate } from './go
 import { nextFloat } from './rng';
 import type { ItemCategory, MenuItem, RngState, Round } from './types';
 
-export const MIN_MENU = 5;
-export const MAX_MENU = 9;
+export const MIN_MENU = 8;
+export const MAX_MENU = 10;
 const SCENARIO_ID = 'cafe';
 
 /** Realistic café price ranges in kr (inclusive), by category. */
@@ -16,7 +16,7 @@ const PRICE_RANGE: Readonly<Record<ItemCategory, readonly [number, number]>> = {
   'hot-drink': [30, 45],
   'cold-drink': [25, 40],
   sweet: [25, 45],
-  savoury: [45, 70],
+  savoury: [45, 85],
 };
 
 /** Spare kronor on top of the cheapest solution, in steps of 5. */

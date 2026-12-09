@@ -1,0 +1,15 @@
+{
+  "id": "sockerkaka",
+  "lemma": "sockerkaka",
+  "gender": "common",
+  "forms": {
+    "indefSg": "sockerkaka",
+    "defSg": "sockerkakan",
+    "indefPl": "sockerkakor",
+    "defPl": "sockerkakorna"
+  },
+  "glossEn": "sponge cake",
+  "category": "sweet",
+  "source": "SAOL https://svenska.se/saol/?id=87881&sok=sockerkaka: en sockerkaka, sockerkakan, pl. sockerkakor, sockerkakorna",
+  "confidence": "verified"
+}

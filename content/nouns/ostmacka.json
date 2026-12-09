@@ -1,0 +1,15 @@
+{
+  "id": "ostmacka",
+  "lemma": "ostmacka",
+  "gender": "common",
+  "forms": {
+    "indefSg": "ostmacka",
+    "defSg": "ostmackan",
+    "indefPl": "ostmackor",
+    "defPl": "ostmackorna"
+  },
+  "glossEn": "cheese sandwich",
+  "category": "savoury",
+  "source": "SAOL https://svenska.se/saol/?id=66112&sok=ostmacka: en ostmacka, ostmackan, pl. ostmackor, ostmackorna",
+  "confidence": "verified"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "prinsesstarta",
+  "lemma": "prinsesstårta",
+  "gender": "common",
+  "forms": {
+    "indefSg": "prinsesstårta",
+    "defSg": "prinsesstårtan",
+    "indefPl": "prinsesstårtor",
+    "defPl": "prinsesstårtorna"
+  },
+  "glossEn": "princess cake",
+  "category": "sweet",
+  "source": "SAOL https://svenska.se/saol/?id=70997&sok=prinsesst%C3%A5rta: en prinsesstårta, prinsesstårtan, pl. prinsesstårtor, prinsesstårtorna",
+  "confidence": "verified"
+}

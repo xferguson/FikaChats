@@ -1,0 +1,15 @@
+{
+  "id": "wienerbrod",
+  "lemma": "wienerbröd",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "wienerbröd",
+    "defSg": "wienerbrödet",
+    "indefPl": "wienerbröd",
+    "defPl": "wienerbröden"
+  },
+  "glossEn": "Danish pastry",
+  "category": "sweet",
+  "source": "SAOL https://svenska.se/saol/?id=108618&sok=wienerbr%C3%B6d: ett wienerbröd, wienerbrödet, pl. wienerbröd, wienerbröden (ett luftigt bakverk)",
+  "confidence": "verified"
+}
