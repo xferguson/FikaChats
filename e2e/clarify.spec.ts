@@ -19,7 +19,7 @@ const say = async (page: Page, text: string) => {
 
 test('the barista asks "anything else?", the learner orders again, then pays', async ({ page }) => {
   await page.goto('./?twists=anything-else');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
 
   await say(page, 'Hej');
   await say(page, 'Jag vill ha en kanelbulle');
@@ -35,7 +35,7 @@ test('the barista asks "anything else?", the learner orders again, then pays', a
 
 test('a misunderstood answer to the clarifying question is asked again', async ({ page }) => {
   await page.goto('./?twists=anything-else');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await say(page, 'Hej');
   await say(page, 'Jag vill ha en kanelbulle');
   await say(page, 'qwxzy');

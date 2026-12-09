@@ -8,7 +8,7 @@ const say = async (page: Page, text: string) => {
 // The café menu now carries the full v2 range (espresso, mazarin, ...).
 test('order a drink and a bakery item from the larger menu', async ({ page }) => {
   await page.goto('./?seed=PJ&twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await say(page, 'Hej');
 
   // Menu questions work for the new items.

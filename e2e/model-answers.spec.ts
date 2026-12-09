@@ -4,7 +4,7 @@ test('model answers unlock on the results screen and show filled-in phrasings', 
   page,
 }) => {
   await page.goto('./?twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   for (const text of ['Hej', 'Jag vill ha en kanelbulle', 'Jag betalar med kort']) {
     await page.getByLabel('Ditt svar').fill(text);
     await page.getByRole('button', { name: 'Skicka' }).click();

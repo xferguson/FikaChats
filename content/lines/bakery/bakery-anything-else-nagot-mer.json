@@ -1,0 +1,9 @@
+{
+  "id": "bakery-anything-else-nagot-mer",
+  "scenario": "bakery",
+  "beat": "anything-else",
+  "sv": "Något mer?",
+  "glossEn": "Anything else?",
+  "source": "SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon); SO https://svenska.se/so/?id=243240&sok=mer (mer, komparativ). Free combination of attested words (elliptical question) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

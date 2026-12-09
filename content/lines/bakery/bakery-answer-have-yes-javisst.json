@@ -1,0 +1,9 @@
+{
+  "id": "bakery-answer-have-yes-javisst",
+  "scenario": "bakery",
+  "beat": "answer-have-yes",
+  "sv": "Ja, javisst!",
+  "glossEn": "Yes, of course!",
+  "source": "SAOL https://svenska.se/saol/?id=39917&sok=javisst (javisst, interjektion); SAOL https://svenska.se/saol/?id=39718&sok=ja (ja) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}
