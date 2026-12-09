@@ -4,6 +4,7 @@
   "beat": "size",
   "sv": "Vilken storlek vill du ha?",
   "glossEn": "Which size would you like?",
-  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken, pronomen); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken, pronomen); SAOL https://svenska.se/saol/?id=91609&sok=storlek (en storlek); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2009&cqp=%5Bword%3D%22vilken%22+%25c%5D+%5Bword%3D%22storlek%22+%25c%5D+%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22ha%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2009). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2009): \"Texten lyder Vilken storlek vill du ha ?\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

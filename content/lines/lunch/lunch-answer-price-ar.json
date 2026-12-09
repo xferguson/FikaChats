@@ -4,7 +4,7 @@
   "beat": "answer-price",
   "sv": "{item} är {price} kronor.",
   "glossEn": "{item} is {price} kronor.",
-  "source": "SAOL https://svenska.se/saol/?id=107216&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=47996&sok=krona (en krona, pl. kronor). Free combination of attested words: a price stated with vara, as on a menu board",
+  "source": "SAOL https://svenska.se/saol/?id=107216&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=47996&sok=krona (en krona, pl. kronor): a price stated with vara, as on a menu board; Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2005&cqp=%5Bword%3D%22%C3%A4r%22+%25c%5D+%5Bword%3D%22%5B0-9%5D%2B%22%5D+%5Bword%3D%22kronor%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2005). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "Second variant of the price answer; {item} is filled with the capitalised definite form (e.g. \"Rätten är 119 kronor.\")."
+  "notes": "Korp (BLOGGMIX2005): \"Kostnaden för ett tält är 1200 kronor .\"; also BLOGGMIX2001: \"Priset är 3300 kronor för detta kort\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

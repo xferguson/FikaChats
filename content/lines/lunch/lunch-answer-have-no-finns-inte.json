@@ -1,0 +1,10 @@
+{
+  "id": "lunch-answer-have-no-finns-inte",
+  "scenario": "lunch",
+  "beat": "answer-have-no",
+  "sv": "Nej, tyvärr, det finns inte.",
+  "glossEn": "No, sorry, we do not have it.",
+  "source": "SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=19590&sok=finnas (finns); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=GP2010&cqp=%5Bword%3D%22nej%22+%25c%5D+%5Bword%3D%22%2C%22%5D+%5Bword%3D%22tyv%C3%A4rr%22+%25c%5D+%5Bword%3D%22%2C%22%5D+%5Bword%3D%22det%22+%25c%5D+%5Bword%3D%22finns%22+%25c%5D+%5Bword%3D%22inte%22+%25c%5D+%5Bword%3D%22%5C.%22%5D&cut=5 (whole phrase, GP2010). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (GP2010): \"Social solidaritet ? Nej , tyvärr , det finns inte . De rika romerna\"; also FLASHBACK-SEX: \"Oj , nej , tyvärr , det finns inte men vad sägs om en Coke ?\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
+}

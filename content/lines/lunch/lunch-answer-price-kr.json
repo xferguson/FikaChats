@@ -4,7 +4,7 @@
   "beat": "answer-price",
   "sv": "{item} kostar {price} kr.",
   "glossEn": "{item} costs {price} kr.",
-  "source": "Not confirmed: abbreviation \"kr\" not found in SAOL on svenska.se",
-  "confidence": "uncertain",
-  "notes": "The abbreviation \"kr\" (for kronor) is not listed as an entry in SAOL (svenska.se search for \"kr\" returns no matching entry); kosta and krona are confirmed (see answer-price-kostar). Left uncertain until the abbreviation is confirmed; answer-price-kostar covers this beat. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta); SAOL https://svenska.se/saol/?id=47996&sok=krona (krona); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2002&cqp=%5Bword%3D%22kostar%22+%25c%5D+%5Bword%3D%22%5B0-9%5D%2B%22%5D+%5Bword%3D%22kr%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2002). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (BLOGGMIX2002): \"1 burk kostar 79 kr och innehåller 340 gramm\". Same phrase as cafe/answer-price-kr. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

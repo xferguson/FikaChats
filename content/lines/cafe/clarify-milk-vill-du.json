@@ -4,6 +4,7 @@
   "beat": "milk",
   "sv": "Vill du ha mjölk eller havremjölk?",
   "glossEn": "Would you like milk or oat milk?",
-  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=469396&sok=havremj%C3%B6lk (en havremjölk). Free combination of attested words",
-  "confidence": "verified"
+  "source": "Not confirmed: whole phrase not found in Korp (see notes); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=469396&sok=havremj%C3%B6lk (en havremjölk)",
+  "confidence": "uncertain",
+  "notes": "Korp has \"Vill du ha mjölk eller socker i kaffet ?\" (BLOGGMIX2007) and \"mjölk eller havremjölk\" (BLOGGMIX2013) but no hit for \"vill du ha mjölk eller havremjölk\" as a whole. Left uncertain (T7.1); clarify-milk-vilken covers this beat."
 }

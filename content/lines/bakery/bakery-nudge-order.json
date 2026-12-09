@@ -4,7 +4,7 @@
   "beat": "nudge-order",
   "sv": "Vad vill du ha?",
   "glossEn": "Tell the barista what you would like from the menu.",
-  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "source": "SO https://svenska.se/so/?id=385161&sok=vad (vad); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha) (same Swedish as the verified café line; counter dialogue is identical in a bakery); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=BLOGGMIX2005&cqp=%5Bword%3D%22vad%22+%25c%5D+%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22ha%22+%25c%5D&cut=5 (whole phrase, BLOGGMIX2005). Attested in text, no native check",
   "confidence": "verified",
-  "notes": "sv is the same wording as order-prompt-vad-vill (verified); it was \"Vad får det vara?\" until that formula turned out not to be confirmable (see order-prompt-vad-far). The UI shows only glossEn."
+  "notes": "Korp (BLOGGMIX2005): \"välkommen till Subway vad vill du ha för bröd\". Same phrase as cafe/rephrase-order-vad-vill. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

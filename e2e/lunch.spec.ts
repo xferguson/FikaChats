@@ -19,7 +19,7 @@ test('lunch: a full round with three stars', async ({ page }) => {
   await say(page, 'Hej');
   await say(page, 'Vad kostar rätten?');
   const conversation = page.getByRole('list', { name: 'Samtal' });
-  await expect(conversation).toContainText(/Rätten (kostar|är) \d+ kronor/);
+  await expect(conversation).toContainText(/Rätten (kostar|är) \d+ (kronor|kr)/);
   await say(page, 'Jag vill ha en vegetarisk rätt och en kaffe');
   await expect(conversation).not.toContainText('Förlåt');
   await say(page, 'Jag betalar med kort');

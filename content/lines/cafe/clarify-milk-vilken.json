@@ -4,6 +4,7 @@
   "beat": "milk",
   "sv": "Vilken mjölk vill du ha?",
   "glossEn": "Which milk would you like?",
-  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken, pronomen); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha). Free combination of attested words",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=108831&sok=vilken (vilken, pronomen); SAOL https://svenska.se/saol/?id=58117&sok=mj%C3%B6lk (en mjölk); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=FLASHBACK-KULTUR&cqp=%5Bword%3D%22vilken%22+%25c%5D+%5Bword%3D%22mj%C3%B6lk%22+%25c%5D+%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22ha%22+%25c%5D&cut=5 (whole phrase, FLASHBACK-KULTUR). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (FLASHBACK-KULTUR): \"jag svarar Vilken mjölk vill du ha ?\". Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }

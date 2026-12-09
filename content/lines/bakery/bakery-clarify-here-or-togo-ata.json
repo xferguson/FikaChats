@@ -4,6 +4,7 @@
   "beat": "here-or-togo",
   "sv": "Vill du äta här eller ta med?",
   "glossEn": "Do you want to eat here or take away?",
-  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=113064&sok=%C3%A4ta (äta); SO https://svenska.se/so/?id=402888&sok=%C3%A4ta; SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med). Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
-  "confidence": "verified"
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=113064&sok=%C3%A4ta (äta); SO https://svenska.se/so/?id=402888&sok=%C3%A4ta; SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med) (same Swedish as the verified café line; counter dialogue is identical in a bakery); Korp https://ws.spraakbanken.gu.se/ws/korp/v8/query?corpus=FLASHBACK-DROGER&cqp=%5Bword%3D%22vill%22+%25c%5D+%5Bword%3D%22du%22+%25c%5D+%5Bword%3D%22%C3%A4ta%22+%25c%5D+%5Bword%3D%22h%C3%A4r%22+%25c%5D+%5Bword%3D%22eller%22+%25c%5D+%5Bword%3D%22ta%22+%25c%5D+%5Bword%3D%22med%22+%25c%5D&cut=5 (whole phrase, FLASHBACK-DROGER). Attested in text, no native check",
+  "confidence": "verified",
+  "notes": "Korp (FLASHBACK-DROGER): \"säger tjejen i kassan Vill du äta här eller ta med ?\". Same phrase as cafe/clarify-here-or-togo-ata. Words checked in SAOL/SO; whole phrase found in real Swedish text (T7.1). No native-speaker check."
 }
