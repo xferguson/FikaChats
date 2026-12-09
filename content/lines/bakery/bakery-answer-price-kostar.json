@@ -1,0 +1,9 @@
+{
+  "id": "bakery-answer-price-kostar",
+  "scenario": "bakery",
+  "beat": "answer-price",
+  "sv": "{item} kostar {price} kronor.",
+  "glossEn": "{item} costs {price} kronor.",
+  "source": "SO https://svenska.se/so/?id=216411&sok=kosta (kosta, \"vad kostar skorna?\"); SAOL https://svenska.se/saol/?id=47996&sok=krona (kronor, myntenheten); Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

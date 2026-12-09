@@ -49,6 +49,3 @@ export const cafeScenario: Scenario = {
   goal: { briefEn: 'Greet the barista, order something to eat, and pay.', budget: 80 },
   beats: cafeBeats,
 };
-
-/** Picked up by the playable-scenario registry (`playable.ts`). */
-export const scenario = cafeScenario;

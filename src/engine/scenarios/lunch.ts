@@ -4,8 +4,14 @@
  * live only in content/nouns, keyed by noun id. The goal is budget-based: the main dish ("rätt")
  * is deliberately uncategorised so the café menu and its generator stay untouched.
  */
-import type { Scenario } from '../types';
-import { lunchBeats } from './lunch.entry';
+import type { Scenario, ScenarioBeat } from '../types';
+
+/** The lunch dialogue flow: greet, order, pay (same shape as the café). */
+export const lunchBeats: readonly ScenarioBeat[] = [
+  { beat: 'greet', intent: 'greet' },
+  { beat: 'order', intent: 'order', line: 'order-prompt' },
+  { beat: 'pay', intent: 'pay', line: 'pay-prompt' },
+];
 
 const item = (nounId: string, price: number) => ({ nounId, price, available: true }) as const;
 
@@ -27,6 +33,3 @@ export const lunchScenario: Scenario = {
   },
   beats: lunchBeats,
 };
-
-/** Picked up by the playable-scenario registry (`playable.ts`). */
-export const scenario = lunchScenario;

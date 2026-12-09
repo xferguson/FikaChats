@@ -6,7 +6,7 @@ import { starsFor } from '../../grading/stars';
 import { answerQuestion } from '../questions';
 import { rngFromSeed } from '../rng';
 import { startRound, step, summarise } from '../round';
-import { scenarioEntries } from './index';
+import { scenarioEntries, scenarioFor } from './index';
 import { lunchScenario } from './lunch';
 
 const files = import.meta.glob<unknown>('/content/**/*.json', { eager: true, import: 'default' });
@@ -28,6 +28,7 @@ describe('lunch registry entry', () => {
     expect(entry?.status).toBe('available');
     expect(entry?.order).toBeGreaterThan(1);
     expect(lunchScenario.id).toBe('lunch');
+    expect(scenarioFor('lunch')).toBe(lunchScenario);
   });
 });
 

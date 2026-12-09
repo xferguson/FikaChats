@@ -1,0 +1,9 @@
+{
+  "id": "bakery-anything-else-ar-det-allt",
+  "scenario": "bakery",
+  "beat": "anything-else",
+  "sv": "Är det allt?",
+  "glossEn": "Is that all?",
+  "source": "SAOL https://svenska.se/saol/?id=107344&sok=vara (vara: är); SAOL https://svenska.se/saol/?id=426622&sok=det (det); SAOL https://svenska.se/saol/?id=439523&sok=all (all: allt); SO https://svenska.se/so/?id=102150&sok=all. Free combination of attested words (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

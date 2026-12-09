@@ -1,0 +1,9 @@
+{
+  "id": "bakery-clarify-here-or-togo",
+  "scenario": "bakery",
+  "beat": "here-or-togo",
+  "sv": "Här eller ta med?",
+  "glossEn": "Eat here or take away?",
+  "source": "SAOL https://svenska.se/saol/?id=35543&sok=h%C3%A4r (här, adverb); SAOL https://svenska.se/saol/?id=16653&sok=eller (eller, konjunktion); SAOL https://svenska.se/saol/?id=473616&sok=ta+med (ta med, verb phrase); SO https://svenska.se/so/?id=908607&sok=ta+med. Free combination of attested words (elliptical question) (same Swedish as the verified café line; counter dialogue is identical in a bakery)",
+  "confidence": "verified"
+}

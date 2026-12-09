@@ -1,0 +1,14 @@
+{
+  "id": "formbrod",
+  "lemma": "formbröd",
+  "gender": "neuter",
+  "forms": {
+    "indefSg": "formbröd",
+    "defSg": "formbrödet",
+    "indefPl": "formbröd",
+    "defPl": "formbröden"
+  },
+  "glossEn": "sandwich loaf, tin loaf",
+  "source": "SAOL https://svenska.se/saol/?id=21273&sok=formbr%C3%B6d: ett formbröd, formbrödet, pl. formbröd, formbröden",
+  "confidence": "verified"
+}

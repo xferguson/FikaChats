@@ -20,7 +20,7 @@ describe('App (splash)', () => {
   it('shows the start screen with the app name', () => {
     render(<App useUpdate={fakeUpdate()} />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FikaChats');
-    expect(screen.getAllByRole('button', { name: 'Start' })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Start' })[0] as HTMLElement).toBeInTheDocument();
   });
 
   it('shows an error state when content fails validation', () => {
