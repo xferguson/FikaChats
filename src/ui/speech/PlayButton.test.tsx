@@ -39,7 +39,7 @@ describe('PlayButton', () => {
   it('shows a quiet error state when speech fails', () => {
     supported();
     vi.spyOn(speech, 'speak').mockImplementation((_t, cb) => {
-      cb.onError?.();
+      cb?.onError?.();
       return false;
     });
     render(<PlayButton text="Hej" />);

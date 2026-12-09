@@ -6,6 +6,9 @@ export interface SettingsSheetProps {
   readonly onClearData: () => void;
   /** When provided, shows the "Parser-data" entry. */
   readonly onOpenParserData?: () => void;
+  /** When provided, shows the "Visa uppspelningsknappar" toggle. */
+  readonly showPlayButtons?: boolean;
+  readonly onTogglePlayButtons?: (show: boolean) => void;
   /** Injected so the component stays testable (defaults to window.confirm in App). */
   readonly confirm: (message: string) => boolean;
 }
@@ -17,6 +20,8 @@ export const SettingsSheet = ({
   onCheckUpdate,
   onClearData,
   onOpenParserData,
+  showPlayButtons = true,
+  onTogglePlayButtons,
   confirm,
 }: SettingsSheetProps) => {
   if (!open) return null;
@@ -38,6 +43,16 @@ export const SettingsSheet = ({
           <dt>Version</dt>
           <dd>{buildLabel}</dd>
         </dl>
+        {onTogglePlayButtons ? (
+          <label class="sheet__toggle">
+            <input
+              type="checkbox"
+              checked={showPlayButtons}
+              onChange={(e) => onTogglePlayButtons((e.currentTarget as HTMLInputElement).checked)}
+            />{' '}
+            Visa uppspelningsknappar
+          </label>
+        ) : null}
         <div class="sheet__actions">
           <button type="button" class="button" onClick={onCheckUpdate}>
             Sök efter uppdatering

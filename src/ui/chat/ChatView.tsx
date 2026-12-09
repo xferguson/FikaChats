@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Turn } from '../../engine/types';
+import { PlayButton } from '../speech/PlayButton';
 import { BaristaAvatar } from './BaristaAvatar';
 import './chat.css';
 
@@ -34,6 +35,7 @@ function Bubble({ turn }: BubbleProps) {
       ) : (
         <div class="bubble__body">{text}</div>
       )}
+      {turn.speaker === 'barista' ? <PlayButton text={turn.text} /> : null}
       {glossable && showGloss ? (
         <span class="bubble__gloss" lang="en">
           {turn.glossEn}

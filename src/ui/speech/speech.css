@@ -1,0 +1,18 @@
+.play-button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+.play-button:focus-visible {
+  outline: 3px solid var(--butter);
+}
+.play-button[data-error='true'] {
+  opacity: 0.5;
+}

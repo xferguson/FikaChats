@@ -37,3 +37,5 @@ export const EnvelopeSchema = z.object({ version: z.number().int().min(0), data:
 export const ResultsSchema = z.array(RoundResultSchema);
 export const FlagsSchema = z.array(FlaggedInputSchema);
 export const MissesSchema = z.array(MissedInputSchema);
+
+export const SettingsSchema = z.object({ showPlayButtons: z.boolean().optional() });
