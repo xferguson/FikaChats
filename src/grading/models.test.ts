@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../content/load';
 import type { Content } from '../content/validate';
+import { cafeBeats } from '../engine/scenarios/cafe.entry';
 import type { RoundState } from '../engine/types';
 import { renderModels } from './models';
 
@@ -18,6 +19,7 @@ const state = (over: Partial<RoundState> = {}): RoundState => ({
     seed: 'K7Q2',
     menu: [{ nounId: 'kanelbulle', price: 30, available: true }],
     goal: { briefEn: 'x' },
+    beats: cafeBeats,
   },
   beat: 'done',
   turns: [],

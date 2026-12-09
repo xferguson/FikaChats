@@ -57,7 +57,10 @@ const feasible = (template: GoalTemplate, pool: readonly Candidate[]): boolean =
   template.requirements.every((r) => pool.some((c) => c.category === r.category));
 
 /** Generates a round, or undefined if content cannot support a valid menu and goal. */
-export const generateRound = (rng: RngState, content: Content): Round | undefined => {
+export const generateRound = (
+  rng: RngState,
+  content: Content,
+): Omit<Round, 'beats'> | undefined => {
   const pool = categorised(content);
   if (pool.length < MIN_MENU) return undefined;
 

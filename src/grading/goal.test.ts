@@ -13,6 +13,7 @@ const round: Round = {
     { nounId: 'juice', price: 40, available: true },
     { nounId: 'tart', price: 20, available: false },
   ],
+  beats: [],
   goal: {
     briefEn: 'x',
     budget: 80,
