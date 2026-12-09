@@ -6,6 +6,7 @@ import {
   formatReport,
   includeUncertain,
   MIN_ACCEPT_RATE,
+  MIN_ERROR_RECALL,
   MIN_REJECT_PRECISION,
   type CoverageReport,
 } from './coverage';
@@ -112,5 +113,13 @@ describe('parser coverage on real content', () => {
       report.reject.precision,
       `wrongly understood: ${report.reject.failures.map((f) => f.text).join(' | ')}`,
     ).toBeGreaterThanOrEqual(MIN_REJECT_PRECISION);
+  });
+
+  it(`detects at least ${MIN_ERROR_RECALL * 100}% of corpus grammar errors (T6.3)`, () => {
+    expect(MIN_ERROR_RECALL).toBeGreaterThanOrEqual(0.65);
+    expect(
+      report.errors.recall,
+      `missed: ${report.errors.missed.map((f) => `${f.text} (${f.detail})`).join(' | ')}`,
+    ).toBeGreaterThanOrEqual(MIN_ERROR_RECALL);
   });
 });

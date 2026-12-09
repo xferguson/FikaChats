@@ -1,0 +1,66 @@
+{
+  "id": "adjective-agreement",
+  "intent": "order",
+  "accept": [
+    { "text": "Jag vill ha en stor kanelbulle", "note": "common adjective + en-word" },
+    { "text": "Jag vill ha ett stort äpple", "note": "neuter adjective + ett-word" },
+    { "text": "Jag vill ha en liten kopp te", "note": "liten + en kopp" },
+    { "text": "Jag vill ha ett litet ägg", "note": "litet + ett ägg" },
+    { "text": "Kan jag få en varm kopp te?", "note": "varm + en kopp" },
+    { "text": "Kan jag få ett varmt bröd?", "note": "varmt + ett bröd" },
+    { "text": "Jag tar en kall kanelbulle", "note": "kall + en-word" },
+    { "text": "Jag tar ett sött bröd", "note": "sött + ett-word" },
+    { "text": "Jag vill ha två stora kanelbullar", "note": "plural adjective stora" },
+    { "text": "Jag tar tre varma koppar", "note": "plural adjective varma" },
+    { "text": "Jag vill ha två söta kanelbullar", "note": "plural adjective söta" },
+    { "text": "Jag tar två små bröd", "note": "plural adjective små, neuter noun" },
+    { "text": "Jag tar en vegansk kanelbulle", "note": "vegansk + en-word" },
+    { "text": "Jag tar ett glutenfritt bröd", "note": "glutenfritt + ett-word" }
+  ],
+  "reject": [],
+  "errors": [
+    {
+      "text": "Jag vill ha en stort kanelbulle",
+      "expect": [{ "type": "agreement", "word": "stort" }]
+    },
+    { "text": "Jag vill ha ett stor äpple", "expect": [{ "type": "agreement", "word": "stor" }] },
+    {
+      "text": "Jag vill ha en litet kopp te",
+      "expect": [{ "type": "agreement", "word": "litet" }]
+    },
+    { "text": "Jag vill ha ett liten ägg", "expect": [{ "type": "agreement", "word": "liten" }] },
+    {
+      "text": "Kan jag få en varmt kopp te?",
+      "expect": [{ "type": "agreement", "word": "varmt" }]
+    },
+    { "text": "Kan jag få ett varm bröd?", "expect": [{ "type": "agreement", "word": "varm" }] },
+    { "text": "Jag tar en kallt kanelbulle", "expect": [{ "type": "agreement", "word": "kallt" }] },
+    { "text": "Jag tar ett söt bröd", "expect": [{ "type": "agreement", "word": "söt" }] },
+    {
+      "text": "Jag vill ha två stort kanelbullar",
+      "expect": [{ "type": "agreement", "word": "stort" }]
+    },
+    { "text": "Jag tar tre varm koppar", "expect": [{ "type": "agreement", "word": "varm" }] },
+    {
+      "text": "Jag vill ha två söt kanelbullar",
+      "expect": [{ "type": "agreement", "word": "söt" }]
+    },
+    {
+      "text": "Jag vill ha en stora kanelbulle",
+      "expect": [{ "type": "agreement", "word": "stora" }]
+    },
+    { "text": "Jag tar ett små bröd", "expect": [{ "type": "agreement", "word": "små" }] },
+    {
+      "text": "Jag vill ha ett stor kanelbulle",
+      "expect": [{ "type": "gender", "word": "ett" }]
+    },
+    {
+      "text": "Jag vill ha en stor kanelbullar",
+      "expect": [{ "type": "number", "word": "kanelbullar" }]
+    },
+    {
+      "text": "Jag tar en vegansk kanelbullen",
+      "expect": [{ "type": "definiteness", "word": "kanelbullen" }]
+    }
+  ]
+}

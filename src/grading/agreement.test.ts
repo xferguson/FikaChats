@@ -123,7 +123,75 @@ describe('checkAgreement: robustness', () => {
 });
 
 describe('checkAgreement: adjectives', () => {
-  it.todo('flags adjective agreement (agreement: stor) once adjectives exist (T2.5)');
+  const adj = (id: string) => {
+    const found = content.adjectives.find((a) => a.id === id);
+    if (found === undefined) throw new Error(`fixture adjective missing: ${id}`);
+    return found.forms;
+  };
+  const stor = adj('stor');
+  const varm = adj('varm');
+
+  it('accepts the matching form for each gender', () => {
+    expect(check(`${en} ${stor.common} ${bulle.forms.indefSg}`)).toEqual([]);
+    expect(check(`${ett} ${stor.neuter} ${apple.forms.indefSg}`)).toEqual([]);
+  });
+  it('flags a gender mismatch between adjective and noun', () => {
+    expect(check(`${en} ${stor.neuter} ${bulle.forms.indefSg}`)).toEqual([
+      { type: 'agreement', word: stor.neuter },
+    ]);
+    expect(check(`${ett} ${stor.common} ${apple.forms.indefSg}`)).toEqual([
+      { type: 'agreement', word: stor.common },
+    ]);
+  });
+  it('follows the article for nouns with a serving gender', () => {
+    expect(check(`${en} ${stor.common} ${kaffe.forms.indefSg}`)).toEqual([]);
+    expect(check(`${ett} ${stor.neuter} ${kaffe.forms.indefSg}`)).toEqual([]);
+    expect(check(`${en} ${stor.neuter} ${kaffe.forms.indefSg}`)).toEqual([
+      { type: 'agreement', word: stor.neuter },
+    ]);
+  });
+  it('accepts the plural form after a numeral and flags singular forms', () => {
+    expect(check(`${tva} ${stor.pluralOrDefinite} ${bullePl}`)).toEqual([]);
+    expect(check(`${tva} ${stor.common} ${bullePl}`)).toEqual([
+      { type: 'agreement', word: stor.common },
+    ]);
+    expect(check(`3 ${varm.neuter} ${bullePl}`)).toEqual([
+      { type: 'agreement', word: varm.neuter },
+    ]);
+  });
+  it('flags a plural adjective before a singular noun', () => {
+    expect(check(`${en} ${stor.pluralOrDefinite} ${bulle.forms.indefSg}`)).toEqual([
+      { type: 'agreement', word: stor.pluralOrDefinite },
+    ]);
+  });
+  it('still reports article and noun errors across an adjective', () => {
+    expect(check(`${ett} ${stor.common} ${bulle.forms.indefSg}`)).toEqual([
+      { type: 'gender', word: ett },
+    ]);
+    expect(check(`${en} ${stor.common} ${bullePl}`)).toEqual([{ type: 'number', word: bullePl }]);
+    expect(check(`${en} ${stor.common} ${bulle.forms.defSg}`)).toEqual([
+      { type: 'definiteness', word: bulle.forms.defSg },
+    ]);
+  });
+  it('checks adjectives without a determiner by the noun', () => {
+    expect(check(`${varm.common} ${bulle.forms.indefSg}`)).toEqual([]);
+    expect(check(`${varm.neuter} ${bulle.forms.indefSg}`)).toEqual([
+      { type: 'agreement', word: varm.neuter },
+    ]);
+  });
+  it('produces no errors for any accept phrase in the corpus', () => {
+    const phrases = content.corpus.flatMap((c) => c.accept.map((a) => a.text));
+    const flagged = phrases.filter((t) => check(t).length > 0);
+    expect(flagged).toEqual([]);
+  });
+});
+
+describe('adjective-agreement corpus file', () => {
+  const file = content.corpus.find((c) => c.id === 'adjective-agreement');
+  it('has at least 12 error and 12 correct entries', () => {
+    expect(file?.errors.length ?? 0).toBeGreaterThanOrEqual(12);
+    expect(file?.accept.length ?? 0).toBeGreaterThanOrEqual(12);
+  });
 });
 
 describe('parse wiring', () => {
