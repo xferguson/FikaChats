@@ -107,11 +107,30 @@ export interface Goal {
   readonly requirements?: readonly GoalRequirement[];
 }
 
+export interface ScenarioBeat {
+  readonly beat: string;
+  /** Intent the learner must express to leave this beat. */
+  readonly intent: string;
+  /** Content beat holding the barista line that opens this beat (defaults to `beat`). */
+  readonly line?: string;
+}
+
+/** A playable scenario: declared as data, including its dialogue beats. */
+export interface Scenario {
+  readonly id: string;
+  readonly menu: readonly MenuItem[];
+  readonly goal: Goal;
+  /** Ordered dialogue flow. After the last beat the round completes. */
+  readonly beats: readonly ScenarioBeat[];
+}
+
 export interface Round {
   readonly scenarioId: string;
   readonly seed: string;
   readonly menu: readonly MenuItem[];
   readonly goal: Goal;
+  /** The scenario's beats, carried so stepping needs no scenario lookup. */
+  readonly beats: readonly ScenarioBeat[];
 }
 
 export type Speaker = 'barista' | 'learner';

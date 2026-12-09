@@ -12,29 +12,18 @@ import { escalate } from './misses';
 import { pick, rngAt } from './rng';
 import type {
   GrammarError,
-  Goal,
   MenuItem,
   OrderLine,
   ParsedIntent,
   RngState,
   RoundResult,
   RoundState,
+  Scenario,
+  ScenarioBeat,
   Turn,
 } from './types';
 
-export interface ScenarioBeat {
-  readonly beat: string;
-  /** Intent the learner must express to leave this beat. */
-  readonly intent: string;
-  /** Content beat holding the barista line that opens this beat (defaults to `beat`). */
-  readonly line?: string;
-}
-
-export interface Scenario {
-  readonly id: string;
-  readonly menu: readonly MenuItem[];
-  readonly goal: Goal;
-}
+export type { Scenario, ScenarioBeat };
 
 export interface StepDeps {
   readonly parse: Parse;
@@ -43,26 +32,21 @@ export interface StepDeps {
   readonly twists?: Twists | undefined;
 }
 
-/** The café dialogue flow. After the last beat the round completes. */
-export const CAFE_BEATS: readonly ScenarioBeat[] = [
-  { beat: 'greet', intent: 'greet' },
-  { beat: 'order', intent: 'order', line: 'order-prompt' },
-  { beat: 'pay', intent: 'pay', line: 'pay-prompt' },
-];
-
 const CLOSING_BEAT = 'bye';
 const DONE_BEAT = 'done';
 const ORDER_INTENT = 'order';
 const ITEM_SLOT = 'item';
 
 /** Content beat whose lines open the given dialogue beat. */
-const lineBeat = (beat: string): string => CAFE_BEATS.find((b) => b.beat === beat)?.line ?? beat;
+const lineBeat = (beats: readonly ScenarioBeat[], beat: string): string =>
+  beats.find((b) => b.beat === beat)?.line ?? beat;
 
 const PAY_BEAT = 'pay';
 
 const baristaTurn = (
   content: Content,
   scenarioId: string,
+  beats: readonly ScenarioBeat[],
   beat: string,
   rng: RngState,
   /** The ordered total, stated before the pay prompt (pay beat only). */
@@ -73,7 +57,7 @@ const baristaTurn = (
       ? totalLine(content, scenarioId, total, rng)
       : undefined;
   const candidates = content.lines.filter(
-    (l) => l.scenario === scenarioId && l.beat === lineBeat(beat),
+    (l) => l.scenario === scenarioId && l.beat === lineBeat(beats, beat),
   );
   const [chosen] = pick(rng, candidates);
   const prompt: readonly Turn[] = chosen
@@ -83,14 +67,20 @@ const baristaTurn = (
 };
 
 export const startRound = (scenario: Scenario, rng: RngState, content: Content): RoundState => {
-  const first = CAFE_BEATS[0]?.beat ?? DONE_BEAT;
+  const first = scenario.beats[0]?.beat ?? DONE_BEAT;
   return {
-    round: { scenarioId: scenario.id, seed: rng.seed, menu: scenario.menu, goal: scenario.goal },
+    round: {
+      scenarioId: scenario.id,
+      seed: rng.seed,
+      menu: scenario.menu,
+      goal: scenario.goal,
+      beats: scenario.beats,
+    },
     beat: first,
-    turns: baristaTurn(content, scenario.id, first, rng),
+    turns: baristaTurn(content, scenario.id, scenario.beats, first, rng),
     order: [],
     misses: 0,
-    status: CAFE_BEATS.length === 0 ? 'completed' : 'in-progress',
+    status: scenario.beats.length === 0 ? 'completed' : 'in-progress',
   };
 };
 
@@ -110,17 +100,19 @@ const addToOrder = (
 
 export const step = (state: RoundState, input: string, deps: StepDeps): RoundState => {
   if (state.status === 'completed') return state;
+  const beats = state.round.beats;
   const say = (beat: string, r: RngState) =>
     baristaTurn(
       deps.content,
       state.round.scenarioId,
+      beats,
       beat,
       r,
       orderTotal(state.round, state.order),
     );
   if (isBranchBeat(state.beat)) return stepBranch(state, input, deps, say);
-  const index = CAFE_BEATS.findIndex((b) => b.beat === state.beat);
-  const current = CAFE_BEATS[index];
+  const index = beats.findIndex((b) => b.beat === state.beat);
+  const current = beats[index];
   if (!current) return state;
 
   const rng = rngAt(state.round.seed, state.turns.length);
@@ -179,7 +171,7 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
     if (detour) return detour;
   }
 
-  const next = CAFE_BEATS[index + 1];
+  const next = beats[index + 1];
   const nextBeat = next?.beat ?? DONE_BEAT;
   return {
     ...state,
@@ -193,6 +185,7 @@ export const step = (state: RoundState, input: string, deps: StepDeps): RoundSta
       ...baristaTurn(
         deps.content,
         state.round.scenarioId,
+        beats,
         next ? next.beat : CLOSING_BEAT,
         rng,
         orderTotal(state.round, newOrder),
