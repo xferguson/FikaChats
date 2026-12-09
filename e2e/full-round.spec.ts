@@ -10,7 +10,7 @@ test('full information-gap round: price question, sold out, order for two, pay, 
   page,
 }) => {
   await page.goto('./?twists=out-of-stock');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await expect(page.getByText('Uppdrag')).toBeVisible();
   const conversation = page.getByRole('list', { name: 'Samtal' });
 

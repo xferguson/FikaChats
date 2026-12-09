@@ -7,7 +7,7 @@ const say = async (page: Page, text: string) => {
 
 const start = async (page: Page) => {
   await page.goto('./?seed=PJ&twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await say(page, 'Hej');
 };
 

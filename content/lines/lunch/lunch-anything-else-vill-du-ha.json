@@ -1,0 +1,10 @@
+{
+  "id": "lunch-anything-else-vill-du-ha",
+  "scenario": "lunch",
+  "beat": "anything-else",
+  "sv": "Vill du ha något mer?",
+  "glossEn": "Would you like anything else?",
+  "source": "SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=30812&sok=ha (ha); SAOL https://svenska.se/saol/?id=62531&sok=n%C3%A5gon (något, neuter of någon). Free combination of attested words",
+  "confidence": "verified",
+  "notes": "Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

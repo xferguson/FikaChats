@@ -1,0 +1,12 @@
+{
+  "id": "vegetarisk",
+  "lemma": "vegetarisk",
+  "forms": {
+    "common": "vegetarisk",
+    "neuter": "vegetariskt",
+    "pluralOrDefinite": "vegetariska"
+  },
+  "glossEn": "vegetarian (adjective)",
+  "source": "SAOL https://svenska.se/saol/?id=108065&sok=vegetarisk: en vegetarisk, ett vegetariskt, den/det/de vegetariska (masculine definite vegetariske); checked via svenska.se API /api/search/saol?q=vegetarisk",
+  "confidence": "verified"
+}

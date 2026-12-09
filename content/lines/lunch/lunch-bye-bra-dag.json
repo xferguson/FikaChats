@@ -1,0 +1,10 @@
+{
+  "id": "lunch-bye-bra-dag",
+  "scenario": "lunch",
+  "beat": "bye",
+  "sv": "Ha en bra dag!",
+  "glossEn": "Have a good day!",
+  "source": "Not confirmed: see notes (searched svenska.se SAOL/SO)",
+  "confidence": "uncertain",
+  "notes": "SO ha (https://svenska.se/so/?id=177481&sok=ha) attests the pattern \"ha en trevlig kväll!\", but \"Ha en bra dag!\" is not itself listed in SAOL or SO (searched svenska.se for \"bra dag\", \"trevlig dag\"; SO dag has only \"god dag\"). Left uncertain until a corpus source is found. \"Tack så mycket, hej då!\" covers this beat meanwhile. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

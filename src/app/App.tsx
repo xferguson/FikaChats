@@ -3,8 +3,8 @@ import { loadContent as loadBundledContent } from '../content/load';
 import type { ValidationResult } from '../content/validate';
 import { seedFromNumber } from '../engine/rng';
 import { summarise } from '../engine/round';
-import { cafeScenario } from '../engine/scenarios/cafe';
-import type { RoundResult, RoundState } from '../engine/types';
+import { playableScenario } from '../engine/scenarios/playable';
+import type { RoundResult, RoundState, Scenario } from '../engine/types';
 import { starsFor } from '../grading/stars';
 import { parse } from '../parser/parse';
 import { UpdateBanner } from '../pwa/UpdateBanner';
@@ -27,8 +27,14 @@ import './app.css';
 
 type Screen =
   | { readonly name: 'start' }
-  | { readonly name: 'cafe'; readonly seed: string }
+  | { readonly name: 'cafe'; readonly scenario: Scenario; readonly seed: string }
   | { readonly name: 'end'; readonly result: RoundResult; readonly state: RoundState };
+
+/** The play screen for a finished round's scenario, or the start screen if it is not playable. */
+const replay = (scenarioId: string, seed: string): Screen => {
+  const scenario = playableScenario(scenarioId);
+  return scenario ? { name: 'cafe', scenario, seed } : { name: 'start' };
+};
 
 // Shell-level entropy for a fresh round seed (the pure core never reads Math.random).
 const freshSeed = (): string =>
@@ -92,20 +98,23 @@ export const App = ({
             entries={scenarioEntries}
             playedCount={playedCount}
             results={store.loadResults()}
-            onPick={() => setScreen({ name: 'cafe', seed: newSeed() })}
+            onPick={(id) => {
+              const scenario = playableScenario(id);
+              if (scenario) setScreen({ name: 'cafe', scenario, seed: newSeed() });
+            }}
           />
         ) : screen.name === 'cafe' ? (
           <CafeScreen
             key={screen.seed}
             content={loaded.content}
             parse={parse}
-            scenario={cafeScenario}
+            scenario={screen.scenario}
             seed={screen.seed}
             twists={twistsFromSearch(window.location.search)}
             onFlag={({ text, beat }) => {
               store.saveFlag({
                 text,
-                scenarioId: cafeScenario.id,
+                scenarioId: screen.scenario.id,
                 beat,
                 seed: screen.seed,
                 flaggedAt: now(),
@@ -129,8 +138,8 @@ export const App = ({
           <EndScreen
             result={screen.result}
             models={{ state: screen.state, content: loaded.content }}
-            onRetry={() => setScreen({ name: 'cafe', seed: screen.result.seed })}
-            onNewRound={() => setScreen({ name: 'cafe', seed: newSeed() })}
+            onRetry={() => setScreen(replay(screen.result.scenarioId, screen.result.seed))}
+            onNewRound={() => setScreen(replay(screen.result.scenarioId, newSeed()))}
           />
         )}
         <footer class="footer">{buildLabel}</footer>

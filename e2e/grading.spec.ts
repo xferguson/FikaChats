@@ -18,7 +18,7 @@ test('a gender error shows "gender: ett" and 2 stars; the corrected retry gets 3
   page,
 }) => {
   await page.goto('./?twists=off');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Start' }).first().click();
   await playRound(page, 'Jag vill ha ett kanelbulle');
 
   await expect(page.getByRole('list', { name: 'Fel' })).toContainText('gender: ett');

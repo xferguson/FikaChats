@@ -1,0 +1,15 @@
+{
+  "id": "ratt",
+  "lemma": "rätt",
+  "gender": "common",
+  "forms": {
+    "indefSg": "rätt",
+    "defSg": "rätten",
+    "indefPl": "rätter",
+    "defPl": "rätterna"
+  },
+  "glossEn": "dish",
+  "source": "SAOL https://svenska.se/saol/?id=77499&sok=r%C3%A4tt (rätt, homograph 3, sense \"anrättning, maträtt\"): en rätt, rätten, pl. rätter, rätterna; checked via svenska.se API /api/search/saol?q=rätt",
+  "confidence": "verified",
+  "notes": "Deliberately has no menu category: it is the lunch restaurant's main dish (\"dagens rätt\") and the café menu must stay as it is. The lunch goal is budget-based."
+}

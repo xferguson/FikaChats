@@ -1,0 +1,10 @@
+{
+  "id": "lunch-rephrase-greet-hejsan",
+  "scenario": "lunch",
+  "beat": "rephrase-greet",
+  "sv": "Hejsan! Välkommen in.",
+  "glossEn": "Hello! Welcome in.",
+  "source": "SO https://svenska.se/so/?id=180592&sok=hejsan (\"Hejsan! Mitt namn är ...\"); SO https://svenska.se/so/?id=395416&sok=v%C3%A4lkommen (\"välkommen in och titta!\")",
+  "confidence": "verified",
+  "notes": "Swedish text identical to existing entry greet-hejsan; no new Swedish claim. Beat-specific rephrase of the question. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

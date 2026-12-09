@@ -1,0 +1,10 @@
+{
+  "id": "lunch-nudge-pay",
+  "scenario": "lunch",
+  "beat": "nudge-pay",
+  "sv": "Hur vill du betala?",
+  "glossEn": "Tell the barista how you want to pay.",
+  "source": "SAOL https://svenska.se/saol/?id=352726&sok=hur (hur); SAOL https://svenska.se/saol/?id=108812&sok=vilja (vill); SAOL https://svenska.se/saol/?id=365017&sok=betala (betala). Free combination of attested words",
+  "confidence": "verified",
+  "notes": "sv repeats existing entry pay-prompt-hur (no new Swedish claim); the UI shows only glossEn, an English description of what is expected that does not give the answer. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lunch-nudge-greet",
+  "scenario": "lunch",
+  "beat": "nudge-greet",
+  "sv": "Hej! Välkommen.",
+  "glossEn": "Try greeting the barista.",
+  "source": "SAOL https://svenska.se/saol/?id=32105&sok=hej (hej); SO https://svenska.se/so/?id=395416&sok=v%C3%A4lkommen (välkommen: \"välkommen in och titta!\")",
+  "confidence": "verified",
+  "notes": "sv repeats existing entry greet-hej (no new Swedish claim); the UI shows only glossEn, an English description of what is expected that does not give the answer. Same Swedish as the café line of the same name; reused for the lunch restaurant (no new claim)."
+}

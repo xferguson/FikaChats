@@ -16,7 +16,7 @@ describe('ScenarioPicker', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FikaChats');
     expect(screen.getByText('Kafé')).toBeInTheDocument();
     expect(screen.getByText(/Spelade rundor: 2/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start' })[0] as HTMLElement);
     expect(onPick).toHaveBeenCalledWith('a');
   });
 

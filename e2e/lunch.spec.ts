@@ -19,12 +19,12 @@ test('lunch: a full round with three stars', async ({ page }) => {
   await say(page, 'Hej');
   await say(page, 'Vad kostar rätten?');
   const conversation = page.getByRole('list', { name: 'Samtal' });
-  await expect(conversation).toContainText(/Rätten kostar/);
+  await expect(conversation).toContainText(/Rätten (kostar|är) \d+ kronor/);
   await say(page, 'Jag vill ha en vegetarisk rätt och en kaffe');
   await expect(conversation).not.toContainText('Förlåt');
   await say(page, 'Jag betalar med kort');
   await expect(page.getByRole('heading', { name: 'Klart!' })).toBeVisible();
-  await expect(page.getByText(/3 av 3|★★★/).first()).toBeVisible();
+  await expect(page.getByRole('img', { name: '3 av 3 stjärnor' })).toBeVisible();
 });
 
 test('lunch: a forced sold-out twist lets the learner order again', async ({ page }) => {
