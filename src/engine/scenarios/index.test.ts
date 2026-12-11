@@ -14,4 +14,16 @@ describe('scenario registry', () => {
     expect(scenarioEntries.find((e) => e.id === 'cafe')?.status).toBe('available');
     expect(scenarioEntries.some((e) => e.status === 'soon')).toBe(true);
   });
+
+  it('lists playable scenarios first in a stable order, coming-soon last', () => {
+    const statuses = scenarioEntries.map((e) => e.status);
+    const firstSoon = statuses.indexOf('soon');
+    expect(firstSoon).toBeGreaterThan(-1);
+    expect(statuses.slice(firstSoon).every((s) => s === 'soon')).toBe(true);
+    expect(scenarioEntries.slice(0, firstSoon).map((e) => e.id)).toEqual([
+      'cafe',
+      'lunch',
+      'bakery',
+    ]);
+  });
 });
