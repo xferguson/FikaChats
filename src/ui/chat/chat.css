@@ -182,3 +182,12 @@
   outline: 3px solid var(--butter);
   outline-offset: 2px;
 }
+
+/* "Det var rätt!" flag bar: same 16px gutter as the other chat elements */
+.flag-button,
+.flag-thanks {
+  margin: 8px 16px;
+}
+.flag-button {
+  width: calc(100% - 32px);
+}
