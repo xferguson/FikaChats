@@ -22,7 +22,7 @@ const ScenarioMastery = ({
   return (
     <div class="picker__mastery" lang="sv">
       {m.mastered ? (
-        <strong>Bemästrad</strong>
+        <strong>Avklarad</strong>
       ) : (
         <span>
           {m.threeStarSeeds} av {MASTERY_DISTINCT_SEEDS} fullpoängsrundor
