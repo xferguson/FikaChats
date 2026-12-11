@@ -6,5 +6,5 @@
   "glossEn": "Coffee is included. Anything else?",
   "source": "SAOL https://svenska.se/saol/?id=37759&sok=ing%C3%A5 (ingå, present ingår: \"vara del av något\"); SAOL kaffe (ett kaffe, kaffet)",
   "confidence": "uncertain",
-  "notes": "The idiom \"ingår i priset\" is not attested in the SAOL entry for ingå (only 'a period is included in the course'), and whether a lunch includes coffee is a menu fact we do not model. Left uncertain (excluded from rounds) until a corpus source is found."
+  "notes": "The idiom \"ingår i priset\" is not attested in the SAOL entry for ingå (only 'a period is included in the course'), and whether a lunch includes coffee is a menu fact we do not model. Left uncertain (excluded from rounds) until a corpus source is found. Audit #87 (2026-12, Korp, sampled blog/forum/news corpora): \"Kaffet ingår\" is attested (e.g. \"Kaffet ingår på vardagar om man är Ikea medlem\", 8 hits) and \"ingår i priset\" has 523 hits, so the wording is natural Swedish. Still uncertain because it states a menu fact (coffee included) that the lunch model does not represent, and the whole two-sentence line is not attested."
 }

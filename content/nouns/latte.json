@@ -12,5 +12,5 @@
   "category": "hot-drink",
   "source": "SAOL https://svenska.se/saol/?id=421192&sok=latte: en latte, latten, pl. lattar, lattarna",
   "confidence": "verified",
-  "notes": "SAOL: en latte, latten, plural lattar, lattarna. Filled in the plural forms (were null). So \"ett latte\" is a gender error."
+  "notes": "SAOL: en latte, latten, plural lattar, lattarna. Filled in the plural forms (were null). So \"ett latte\" is a gender error. Audit #87 (2026-12, Korp, sampled blog/forum/news corpora): Korp forms check: latte 4728, latten 290, lattar 25 hits; \"lattarna\" had 0 hits in the sample (rare; SAOL lists it)."
 }

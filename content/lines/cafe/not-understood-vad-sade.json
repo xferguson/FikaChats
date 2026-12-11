@@ -5,5 +5,6 @@
   "sv": "Vad sade du?",
   "glossEn": "What did you say?",
   "source": "SO https://svenska.se/so/?id=385161&sok=vad (exact example \"vad sade du?\")",
-  "confidence": "verified"
+  "confidence": "verified",
+  "notes": "Audit #87 (2026-12, Korp, sampled blog/forum/news corpora): \"vad sade du\" 58 hits vs \"vad sa du\" 3031: correct (SO example) but the older, more formal past form; the beat also has the common \"sa\" variant, so kept."
 }
