@@ -42,7 +42,7 @@ describe('ScenarioPicker', () => {
         onPick={vi.fn()}
       />,
     );
-    expect(screen.queryByText('Bemästrad')).not.toBeInTheDocument();
+    expect(screen.queryByText('Avklarad')).not.toBeInTheDocument();
     expect(screen.getByText('2 av 3 fullpoängsrundor')).toBeInTheDocument();
     expect(screen.getByText('Bästa: 3 av 3 stjärnor')).toBeInTheDocument();
     unmount();
@@ -54,7 +54,7 @@ describe('ScenarioPicker', () => {
         onPick={vi.fn()}
       />,
     );
-    expect(screen.getByText('Bemästrad')).toBeInTheDocument();
+    expect(screen.getByText('Avklarad')).toBeInTheDocument();
   });
 
   it('shows an empty state with no scenarios', () => {

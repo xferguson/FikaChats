@@ -6,5 +6,5 @@
   "glossEn": "No, sorry, we do not have it today.",
   "source": "Not confirmed: whole phrase not attested in Korp in this pass; SAOL https://svenska.se/saol/?id=102270&sok=tyv%C3%A4rr (tyvärr); SAOL https://svenska.se/saol/?id=19590&sok=finnas (finns); SAOL https://svenska.se/saol/?id=36480&sok=i%20dag (i dag); SAOL https://svenska.se/saol/?id=61267&sok=nej (nej)",
   "confidence": "uncertain",
-  "notes": "T7.1: no whole-phrase attestation was found in Korp for this line (only its words are dictionary-checked in SAOL/SO), so it is left uncertain rather than verified as a free combination of words."
+  "notes": "T7.1: no whole-phrase attestation was found in Korp for this line (only its words are dictionary-checked in SAOL/SO), so it is left uncertain rather than verified as a free combination of words. Audit #87 (2026-12, Korp, sampled blog/forum/news corpora): \"finns inte i dag\" 29 hits and \"det finns inte idag\" 18 hits, so \"i dag\" and the clause are fine, but the whole line \"Nej, tyvärr, det finns inte i dag\" is still not attested; kept uncertain."
 }
